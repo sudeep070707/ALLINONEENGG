@@ -1,0 +1,20 @@
+{
+  "name": "allinone-engg",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AllInOne Engg — Engineering Mini Projects, Major Projects, DIY Kits & Electronic Components storefront with Supabase enquiry backend.",
+  "scripts": {
+    "dev": "npx --yes serve . -l 8765",
+    "start": "npx --yes serve . -l 8765",
+    "build": "node -e \"console.log('Static site ready — no build step required.')\""
+  },
+  "keywords": [
+    "allinone-engg",
+    "engineering-projects",
+    "arduino",
+    "esp32",
+    "diy-kits",
+    "supabase"
+  ],
+  "author": "AllInOne Engg <sudeepsh19@gmail.com>"
+}
