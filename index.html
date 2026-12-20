@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AllInOne Engg — Engineering Mini Projects, DIY Kits &amp; Electronics</title>
+  <meta name="description" content="Shop ready-made engineering mini projects, DIY kits, Arduino Uno Mini, ESP32, sensors, and power modules. Fast dispatch &amp; WhatsApp project support." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="site-header" id="top">
+    <!-- Top Contact Strip -->
+    <div class="contact-strip">
+      <div class="container contact-strip-inner">
+        <div class="contact-links">
+          <a href="tel:+918050667825" class="contact-link">
+            <span aria-hidden="true">📞</span> 8050667825
+          </a>
+          <a href="mailto:sudeepsh19@gmail.com" class="contact-link">
+            <span aria-hidden="true">✉️</span> sudeepsh19@gmail.com
+          </a>
+          <a href="https://t.me/+918050667825" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <span aria-hidden="true">✈️</span> Telegram: 8050667825
+          </a>
+        </div>
+        <span class="contact-strip-note">Order via Enquiry or WhatsApp &bull; Fast Dispatch Across India</span>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-inner">
+        <!-- Brand Logo -->
+        <button type="button" class="brand-logo" id="brandHomeBtn" aria-label="AllInOne Engg Home — Reset filters">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <rect x="2" y="2" width="28" height="28" rx="7" fill="#FFE500" />
+              <rect x="9" y="9" width="14" height="14" rx="2.5" stroke="#172337" stroke-width="2.2" fill="#FFFFFF" />
+              <circle cx="16" cy="16" r="2.6" fill="#2874F0" />
+              <path d="M12 4V9M16 4V9M20 4V9M12 23V28M16 23V28M20 23V28M4 12H9M4 16H9M4 20H9M23 12H28M23 16H28M23 20H28" stroke="#172337" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">AllInOne <strong>Engg</strong></span>
+            <span class="brand-sub">Explore <span class="brand-plus">ProjectHub</span></span>
+          </span>
+        </button>
+
+        <!-- Instant Search Bar -->
+        <form class="search-bar" id="searchForm" role="search" aria-label="Search projects, kits, and components">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search Arduino, ESP32, Smart Plant, HC-SR04, DIY Kits..."
+            autocomplete="off"
+            aria-label="Search products by title, category, or tags"
+          />
+          <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Clear search" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+          <button type="submit" class="search-submit-btn" aria-label="Search catalog">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7.5" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+          </button>
+        </form>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <button type="button" class="btn-enquiry-header" id="openEnquiryBtn" aria-label="Send Enquiry">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span class="enq-label">Send Enquiry</span>
+          </button>
+
+          <a
+            href="https://wa.me/918050667825?text=Hi%20AllInOne%20Engg%2C%20I%20need%20help%20with%20a%20project%20or%20component"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp-header"
+            aria-label="WhatsApp Support"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.38 1.29-1.91 1.37-.49.07-1.1.1-1.78-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.37.26-.29.57-.36.76-.36.19 0 .38 0 .54.01.17.01.41-.07.64.49.24.58.81 1.99.88 2.13.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.29.14.48.21.55.33.07.12.07.69-.17 1.37z" />
+            </svg>
+            <span class="wa-label">WhatsApp Order</span>
+          </a>
+
+          <button type="button" class="btn-cart-trigger" id="openCartBtn" aria-label="Open shopping cart" hidden>
+            <span class="cart-icon-wrap" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="20" r="1.5" />
+                <circle cx="18" cy="20" r="1.5" />
+                <path d="M2.5 3h2.8l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.95-1.56L22 7H6.2" />
+              </svg>
+              <span class="cart-badge" id="headerCartBadge">0</span>
+            </span>
+            <span class="cart-label">Cart</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Category Quick-Filter Bar -->
+    <nav class="quick-filter-bar" aria-label="Quick category filters">
+      <div class="container quick-filter-inner" id="quickFilterBar">
+        <button type="button" class="quick-filter-link active" data-quick-type="All" data-quick-cat="All">
+          <span class="qf-dot qf-all"></span> All Store
+        </button>
+        <button type="button" class="quick-filter-link" data-quick-type="Mini Projects" data-quick-cat="All">
+          <span class="qf-dot qf-projects"></span> Mini Projects (45)
+        </button>
+        <button type="button" class="quick-filter-link" data-quick-type="Major Projects" data-quick-cat="All">
+          <span class="qf-dot qf-major"></span> Major Projects (10)
+        </button>
+        <button type="button" class="quick-filter-link" data-quick-type="DIY Kits" data-quick-cat="All">
+          <span class="qf-dot qf-kits"></span> DIY Kits (30)
+        </button>
+        <button type="button" class="quick-filter-link" data-quick-type="Components" data-quick-cat="All">
+          <span class="qf-dot qf-components"></span> Components
+        </button>
+        <span class="qf-divider" aria-hidden="true"></span>
+        <button type="button" class="quick-filter-link" data-quick-type="All" data-quick-cat="IoT & ESP32">
+          IoT &amp; ESP32
+        </button>
+        <button type="button" class="quick-filter-link" data-quick-type="All" data-quick-cat="Arduino & Robotics">
+          Arduino &amp; Robotics
+        </button>
+        <button type="button" class="quick-filter-link" data-quick-type="All" data-quick-cat="Sensors & Modules">
+          Sensors &amp; Modules
+        </button>
+        <button type="button" class="quick-filter-link" data-quick-type="All" data-quick-cat="Power & Basics">
+          Power &amp; Basics
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero Banner Strip -->
+    <section class="hero-section" aria-label="Featured promotions">
+      <div class="container">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <div class="hero-pill-row">
+              <span class="hero-badge">STUDENT PROJECT SEASON</span>
+              <span class="hero-dispatch">24-Hr Tested Dispatch</span>
+            </div>
+            <h1>Ready-Made Engineering Mini Projects, Major Projects, DIY Kits &amp; Components</h1>
+            <p>
+              Pre-tested hardware builds with circuit diagrams, commented code, and viva-ready documentation for ECE, EEE, CSE, and Robotics students. Send an enquiry or message us on WhatsApp / Telegram for instant pricing &amp; ordering.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-hero-primary" id="heroBrowseProjectsBtn">
+                Explore 45 Mini Projects
+              </button>
+              <button type="button" class="btn-hero-secondary" id="heroBrowseKitsBtn">
+                Shop DIY Kits
+              </button>
+              <button type="button" class="btn-hero-enquiry" id="heroEnquiryBtn">
+                Send Enquiry
+              </button>
+              <a
+                href="https://wa.me/918050667825?text=Hi%20AllInOne%20Engg%2C%20I%20would%20like%20to%20request%20a%20custom%20engineering%20project%20quote."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-hero-outline"
+              >
+                Request Custom Build
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-highlights" aria-label="Store highlights">
+            <div class="highlight-card">
+              <div class="highlight-icon hi-blue" aria-hidden="true">⚡</div>
+              <div>
+                <strong>Pre-Tested Builds</strong>
+                <span>Every project checked before dispatch</span>
+              </div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon hi-green" aria-hidden="true">🚚</div>
+              <div>
+                <strong>Fast Student Dispatch</strong>
+                <span>Pan-India shipping &amp; instant quote</span>
+              </div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon hi-orange" aria-hidden="true">🛠️</div>
+              <div>
+                <strong>Custom Build Support</strong>
+                <span>Tailored college mini &amp; major projects</span>
+              </div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon hi-purple" aria-hidden="true">💬</div>
+              <div>
+                <strong>WhatsApp Tech Help</strong>
+                <span>Direct wiring &amp; code guidance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Filter Controls & Product Grid -->
+    <section class="catalog-section" id="catalogSection" aria-label="Product catalog">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <!-- Type Tabs -->
+          <div class="type-tabs" id="typeTabs" role="tablist" aria-label="Product types">
+            <button type="button" class="type-tab active" role="tab" aria-selected="true" data-type="All">
+              All <span class="tab-count" id="countAll">0</span>
+            </button>
+            <button type="button" class="type-tab" role="tab" aria-selected="false" data-type="Mini Projects">
+              Mini Projects <span class="tab-count" id="countMiniProjects">0</span>
+            </button>
+            <button type="button" class="type-tab" role="tab" aria-selected="false" data-type="Major Projects">
+              Major Projects <span class="tab-count" id="countMajorProjects">0</span>
+            </button>
+            <button type="button" class="type-tab" role="tab" aria-selected="false" data-type="DIY Kits">
+              DIY Kits <span class="tab-count" id="countDiyKits">0</span>
+            </button>
+            <button type="button" class="type-tab" role="tab" aria-selected="false" data-type="Components">
+              Components <span class="tab-count" id="countComponents">0</span>
+            </button>
+          </div>
+
+          <!-- Sort & Result Count -->
+          <div class="toolbar-right">
+            <span class="results-summary" id="resultsSummary">Showing 0 items</span>
+            <label class="sort-control" for="sortSelect">
+              <span class="sort-label">Sort By</span>
+              <select id="sortSelect" class="sort-select">
+                <option value="featured">Featured</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="category-pills-row" id="categoryPills" aria-label="Filter by engineering domain">
+          <button type="button" class="cat-pill active" data-category="All">All Categories</button>
+          <button type="button" class="cat-pill" data-category="IoT & ESP32">IoT &amp; ESP32</button>
+          <button type="button" class="cat-pill" data-category="Arduino & Robotics">Arduino &amp; Robotics</button>
+          <button type="button" class="cat-pill" data-category="Sensors & Modules">Sensors &amp; Modules</button>
+          <button type="button" class="cat-pill" data-category="Power & Basics">Power &amp; Basics</button>
+          <button type="button" class="cat-pill-reset" id="toolbarResetBtn" hidden>Reset Filters</button>
+        </div>
+
+        <!-- Active Filter Banner (only visible when filtering/searching) -->
+        <div class="active-filter-strip" id="activeFilterStrip" hidden>
+          <span id="activeFilterText"></span>
+          <button type="button" class="link-reset-inline" id="inlineResetBtn">Clear all</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="28" fill="#EEF4FF" />
+              <circle cx="29" cy="29" r="11" stroke="#2874F0" stroke-width="2.5" />
+              <path d="M37 37L46 46" stroke="#2874F0" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M25 29H33" stroke="#FB641B" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>No matching projects or components found</h3>
+          <p id="emptyStateHint">Try adjusting your search keyword, category pill, or product type filter.</p>
+          <button type="button" class="btn-primary" id="emptyResetBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>AllInOne Engg</h4>
+        <p>Your one-stop engineering lab store for tested student mini projects, DIY maker kits, and authentic electronics components across India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Catalog</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" data-footer-type="Mini Projects">45 Engineering Mini Projects</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-type="Major Projects">10 Final-Year Major Projects</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-type="DIY Kits">30 Student DIY Project Kits</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-type="Components">Arduino, ESP32 &amp; Sensors</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>How to Order</h4>
+        <ul>
+          <li>1. Pick any Mini, Major, DIY Kit or Component</li>
+          <li>2. Click <strong>Send Enquiry</strong> for custom quote</li>
+          <li>3. Or message directly on WhatsApp / Telegram</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact-list">
+          <li><strong>Phone / Call:</strong> <a href="tel:+918050667825">8050667825</a></li>
+          <li><strong>WhatsApp:</strong> <a href="https://wa.me/918050667825?text=Hi%20AllInOne%20Engg%2C%20I%20need%20help%20with%20a%20project%20or%20component" target="_blank" rel="noopener noreferrer">+91 80506 67825</a></li>
+          <li><strong>Email:</strong> <a href="mailto:sudeepsh19@gmail.com">sudeepsh19@gmail.com</a></li>
+          <li><strong>Telegram:</strong> <a href="https://t.me/+918050667825" target="_blank" rel="noopener noreferrer">8050667825</a></li>
+        </ul>
+        <div class="footer-cta-row">
+          <a
+            href="https://wa.me/918050667825?text=Hi%20AllInOne%20Engg%2C%20I%20need%20help%20with%20a%20project%20or%20component"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp-footer"
+          >
+            WhatsApp
+          </a>
+          <a
+            href="https://t.me/+918050667825"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-telegram-footer"
+          >
+            Telegram
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 AllInOne Engg. Built for Engineering Students &amp; Makers.</span>
+        <span>Phone: 8050667825 &bull; Email: sudeepsh19@gmail.com &bull; Telegram: 8050667825</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop Overlay for Drawers & Modals -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Product Quick-View Details Modal -->
+  <div
+    class="modal-dialog"
+    id="productModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header-meta">
+          <span class="modal-type-badge" id="modalTypeBadge">Mini Project</span>
+          <span class="modal-cat-label" id="modalCategory">IoT &amp; ESP32</span>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeProductModalBtn" aria-label="Close product details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="productModalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    hidden
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 id="cartDrawerTitle">My Cart <span class="drawer-count" id="drawerItemCount">(0)</span></h2>
+        <p class="drawer-sub">Free delivery on orders ₹999 and above</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Close cart drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-progress-banner" id="shippingBanner">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Cart items or empty cart state -->
+    </div>
+
+    <div class="drawer-footer" id="cartDrawerFooter" hidden>
+      <div class="price-breakdown">
+        <div class="price-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="price-row">
+          <span>Shipping Fee</span>
+          <span id="cartShipping">₹79</span>
+        </div>
+        <div class="price-row price-total">
+          <span>Total Amount</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+      </div>
+      <div class="drawer-footer-actions">
+        <button type="button" class="btn-checkout" id="proceedCheckoutBtn">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Checkout & Simulated Payment Modal -->
+  <div
+    class="modal-dialog modal-lg"
+    id="checkoutModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkoutModalTitle"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="checkoutModalTitle">Checkout &amp; Simulated Payment</h2>
+          <p class="modal-subtitle" id="checkoutSubtitle">Complete your delivery and payment details</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeCheckoutModalBtn" aria-label="Close checkout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="checkoutModalBody">
+        <!-- Step 1: Checkout Form -->
+        <form id="checkoutForm" class="checkout-layout" novalidate>
+          <div class="checkout-form-col">
+            <div class="form-section">
+              <h3>1. Delivery Details</h3>
+              <div class="form-group">
+                <label for="custName">Full Name <span class="req">*</span></label>
+                <input type="text" id="custName" name="custName" placeholder="e.g. Aarav Sharma" required />
+                <span class="field-error" id="errCustName"></span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="custPhone">Mobile Number <span class="req">*</span></label>
+                  <input type="tel" id="custPhone" name="custPhone" placeholder="10-digit mobile number" maxlength="13" required />
+                  <span class="field-error" id="errCustPhone"></span>
+                </div>
+                <div class="form-group">
+                  <label for="custPincode">Delivery Pincode <span class="req">*</span></label>
+                  <input type="text" id="custPincode" name="custPincode" placeholder="e.g. 560001" maxlength="6" inputmode="numeric" required />
+                  <span class="field-error" id="errCustPincode"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="custAddress">Full Delivery Address <span class="req">*</span></label>
+                <textarea id="custAddress" name="custAddress" rows="3" placeholder="House / Hostel / Dept, Street, Landmark, City, State" required></textarea>
+                <span class="field-error" id="errCustAddress"></span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>2. Select Payment Method</h3>
+              <div class="payment-options" role="radiogroup" aria-label="Payment method">
+                <label class="payment-option selected">
+                  <input type="radio" name="paymentMethod" value="UPI" checked />
+                  <span class="po-content">
+                    <strong>UPI (GPay / PhonePe / Paytm)</strong>
+                    <small>Instant simulated verification &bull; Zero extra fee</small>
+                  </span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="Card" />
+                  <span class="po-content">
+                    <strong>Credit / Debit Card</strong>
+                    <small>Visa, Mastercard, RuPay supported</small>
+                  </span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="Net Banking" />
+                  <span class="po-content">
+                    <strong>Net Banking</strong>
+                    <small>All major Indian banks supported</small>
+                  </span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="Cash on Delivery" />
+                  <span class="po-content">
+                    <strong>Cash on Delivery (COD)</strong>
+                    <small>Pay via cash or UPI QR on delivery</small>
+                  </span>
+                </label>
+              </div>
+              <span class="field-error" id="errPaymentMethod"></span>
+            </div>
+          </div>
+
+          <!-- Order Summary Sidebar -->
+          <div class="checkout-summary-col">
+            <div class="order-summary-box">
+              <h3>Order Summary</h3>
+              <div class="summary-items-list" id="checkoutSummaryItems"></div>
+              <div class="price-breakdown">
+                <div class="price-row">
+                  <span>Items Subtotal</span>
+                  <span id="checkoutSubtotal">₹0</span>
+                </div>
+                <div class="price-row">
+                  <span>Shipping</span>
+                  <span id="checkoutShipping">₹79</span>
+                </div>
+                <div class="price-row price-total">
+                  <span>Total Payable</span>
+                  <span id="checkoutTotal">₹0</span>
+                </div>
+              </div>
+              <button type="submit" class="btn-place-order" id="placeOrderBtn">
+                Pay &amp; Place Order
+              </button>
+              <p class="checkout-note">Simulated checkout for instant demo &amp; WhatsApp order dispatch.</p>
+            </div>
+          </div>
+        </form>
+
+        <!-- Step 2: Processing Spinner State -->
+        <div class="checkout-processing" id="checkoutProcessing" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <h3 id="processingTitle">Processing your payment...</h3>
+          <p id="processingSub">Verifying order details and generating your AllInOne Engg receipt.</p>
+        </div>
+
+        <!-- Step 3: Order Confirmed Receipt -->
+        <div class="checkout-receipt" id="checkoutReceipt" hidden>
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Store Catalog Manager Modal (Add / Delete / Upload Real Images) -->
+  <div
+    class="modal-dialog modal-xl"
+    id="adminModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminModalTitle"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="adminModalTitle">Manage Store Catalog &amp; Real Project Images</h2>
+          <p class="modal-subtitle">Add products, upload real photos from your device, delete items, or export updated <code>data.js</code></p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeAdminModalBtn" aria-label="Close catalog manager">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body admin-layout">
+        <!-- Left: Add / Edit Product Form -->
+        <section class="admin-panel" aria-label="Add or edit product">
+          <h3 id="adminFormTitle">Add New Project / Kit / Component</h3>
+          <form id="adminAddForm" novalidate>
+            <div class="form-group">
+              <label for="admName">Product Name <span class="req">*</span></label>
+              <input type="text" id="admName" placeholder="e.g. IoT Smart Garage Door Opener" required />
+              <span class="field-error" id="errAdmName"></span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="admType">Catalog Type</label>
+                <select id="admType" class="form-select">
+                  <option value="Mini Projects">Mini Projects</option>
+                  <option value="Major Projects">Major Projects</option>
+                  <option value="DIY Kits">DIY Kits</option>
+                  <option value="Components">Components</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="admCategory">Category</label>
+                <select id="admCategory" class="form-select">
+                  <option value="IoT & ESP32">IoT &amp; ESP32</option>
+                  <option value="Arduino & Robotics">Arduino &amp; Robotics</option>
+                  <option value="Sensors & Modules">Sensors &amp; Modules</option>
+                  <option value="Power & Basics">Power &amp; Basics</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="admPrice">Selling Price (₹) <span class="req">*</span></label>
+                <input type="number" id="admPrice" min="1" placeholder="1299" required />
+                <span class="field-error" id="errAdmPrice"></span>
+              </div>
+              <div class="form-group">
+                <label for="admMrp">MRP (₹)</label>
+                <input type="number" id="admMrp" min="1" placeholder="1699" />
+              </div>
+              <div class="form-group">
+                <label for="admBadge">Badge</label>
+                <input type="text" id="admBadge" placeholder="New / Ready-Made" value="New Build" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="admDesc">Short Description <span class="req">*</span></label>
+              <textarea id="admDesc" rows="2" placeholder="Describe how the project or component works..." required></textarea>
+              <span class="field-error" id="errAdmDesc"></span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="admTags">Component Tags (comma separated)</label>
+                <input type="text" id="admTags" placeholder="ESP32, Relay, Ultrasonic" />
+              </div>
+              <div class="form-group">
+                <label for="admStock">Availability</label>
+                <input type="text" id="admStock" value="In Stock" placeholder="In Stock" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="admBom">Bill of Materials (one item per line)</label>
+              <textarea id="admBom" rows="2" placeholder="ESP32 DevKit&#10;HC-SR04 Ultrasonic Sensor&#10;5V Relay Module"></textarea>
+            </div>
+
+            <!-- Real Image Upload -->
+            <div class="form-group">
+              <label for="admImageFile">Real Project Photo (Upload or File Path)</label>
+              <div class="image-upload-box">
+                <div class="image-preview-thumb" id="admImagePreview">
+                  <span>No photo</span>
+                </div>
+                <div class="image-upload-controls">
+                  <input type="file" id="admImageFile" accept="image/*" class="file-input-compact" />
+                  <input type="text" id="admImageUrl" placeholder="Or paste path/URL (e.g. images/my-project.jpg)" />
+                  <button type="button" class="btn-clear-img" id="admClearImageBtn" hidden>Remove Photo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-form-submit-row">
+              <button type="submit" class="btn-primary btn-full" id="adminFormSubmitBtn">Add Item to Store</button>
+              <button type="button" class="btn-details" id="adminCancelEditBtn" hidden>Cancel Edit</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right: Manage Existing Items (Upload Photo / Delete) -->
+        <section class="admin-panel" aria-label="Existing catalog items">
+          <div class="admin-list-header">
+            <h3>Catalog Items (<span id="adminTotalCount">0</span>)</h3>
+            <input type="search" id="adminFilterInput" class="admin-search-input" placeholder="Filter catalog items..." />
+          </div>
+          <div class="admin-items-list" id="adminItemsList"></div>
+          <input type="file" id="adminRowFileInput" accept="image/*" hidden />
+        </section>
+      </div>
+
+      <div class="modal-footer admin-footer">
+        <div class="admin-footer-info">
+          Changes save automatically in this browser. Export <code>data.js</code> to save permanently to your project folder.
+        </div>
+        <div class="admin-footer-actions">
+          <button type="button" class="btn-details" id="adminLockBtn">Lock &amp; Hide</button>
+          <button type="button" class="btn-danger-outline" id="adminResetDefaultsBtn">Reset to Default 97</button>
+          <button type="button" class="btn-primary" id="adminExportDataBtn">Export data.js</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Access Passcode Modal (Hidden from regular shoppers) -->
+  <div
+    class="modal-dialog modal-sm"
+    id="ownerAuthModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ownerAuthTitle"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="ownerAuthTitle">Owner Store Access</h2>
+          <p class="modal-subtitle">Enter your owner passcode to open Catalog Manager</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeOwnerAuthBtn" aria-label="Close owner login">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="ownerAuthForm" novalidate>
+          <div class="form-group">
+            <label for="ownerPasscodeInput">Owner Passcode <span class="req">*</span></label>
+            <input type="password" id="ownerPasscodeInput" placeholder="Enter owner passcode" autocomplete="current-password" required />
+            <span class="field-error" id="errOwnerPasscode"></span>
+          </div>
+          <button type="submit" class="btn-primary btn-full">Unlock Catalog Manager</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Send Enquiry Modal (Saves to Supabase Backend) -->
+  <div
+    class="modal-dialog modal-sm modal-enquiry"
+    id="enquiryModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="enquiryModalTitle"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="enquiryModalTitle">Send Enquiry</h2>
+          <p class="modal-subtitle">Share your details — our team will contact you soon</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeEnquiryModalBtn" aria-label="Close enquiry form">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="enquiryForm" novalidate>
+          <div class="form-group">
+            <label for="enqName">Full Name <span class="req">*</span></label>
+            <input type="text" id="enqName" placeholder="e.g. Rohan Patil" required />
+            <span class="field-error" id="errEnqName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="enqEmail">Gmail / Email <span class="req">*</span></label>
+            <input type="email" id="enqEmail" placeholder="e.g. rohan@gmail.com" required />
+            <span class="field-error" id="errEnqEmail"></span>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="enqWhatsapp">WhatsApp Number <span class="req">*</span></label>
+              <input type="tel" id="enqWhatsapp" placeholder="10-digit WhatsApp no." maxlength="13" required />
+              <span class="field-error" id="errEnqWhatsapp"></span>
+            </div>
+            <div class="form-group">
+              <label for="enqPlace">Place / City <span class="req">*</span></label>
+              <input type="text" id="enqPlace" placeholder="e.g. Bengaluru" required />
+              <span class="field-error" id="errEnqPlace"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="enqProduct">Project / Component (Optional)</label>
+            <input type="text" id="enqProduct" placeholder="e.g. Smart Plant Watering System" />
+          </div>
+
+          <div class="form-group">
+            <label for="enqMessage">Message / Requirement (Optional)</label>
+            <textarea id="enqMessage" rows="2" placeholder="Any custom changes, quantity, or college deadline..."></textarea>
+          </div>
+
+          <div class="enquiry-status-error" id="enquirySubmitError" hidden></div>
+
+          <button type="submit" class="btn-checkout" id="submitEnquiryBtn">
+            Submit Enquiry
+          </button>
+        </form>
+
+        <div class="enquiry-success" id="enquirySuccessView" hidden>
+          <div class="receipt-check-icon" aria-hidden="true">&#10003;</div>
+          <h3>Enquiry Received!</h3>
+          <p id="enquirySuccessText">Thank you! Your details have been saved securely.</p>
+          <div class="receipt-actions">
+            <a href="https://wa.me/918050667825" id="enquiryWaFollowupLink" target="_blank" rel="noopener noreferrer" class="btn-wa-order">
+              Chat on WhatsApp Too
+            </a>
+            <button type="button" class="btn-continue-shopping" id="enquiryDoneBtn">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/supabase-config.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

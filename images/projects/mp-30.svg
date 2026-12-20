@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <linearGradient id="bg_mp-30" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c2340"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <radialGradient id="glow_mp-30" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="260" fill="url(#bg_mp-30)"/>
+  <g opacity="0.18" stroke="#7dd3fc" stroke-width="2" fill="none">
+    <path d="M0 44h68l18 18h40M400 54h-74l-16 16h-32M0 198h76l20-20h28M400 202h-66l-22-22h-30"/>
+    <circle cx="126" cy="62" r="4" fill="#7dd3fc"/><circle cx="278" cy="70" r="4" fill="#7dd3fc"/>
+    <circle cx="124" cy="178" r="4" fill="#7dd3fc"/><circle cx="282" cy="180" r="4" fill="#7dd3fc"/>
+    <circle cx="48" cy="128" r="18"/><circle cx="352" cy="128" r="24"/>
+  </g>
+  <circle cx="200" cy="116" r="88" fill="url(#glow_mp-30)"/>
+  <rect x="160" y="68" width="80" height="98" rx="10" fill="#0f172a" stroke="#e2e8f0" stroke-width="3"/><rect x="175" y="80" width="50" height="34" rx="4" fill="#cbd5e1"/><path d="M178 58c12-10 32-10 44 0M187 48c7-6 19-6 26 0" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="182" cy="138" r="6" fill="#22c55e"/><circle cx="218" cy="138" r="6" fill="#fb923c"/><path d="M148 86h12M148 102h12M148 118h12M148 134h12M240 86h12M240 102h12M240 118h12M240 134h12" stroke="#facc15" stroke-width="4" stroke-linecap="round"/><text x="200" y="102" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800" font-family="Segoe UI,Arial,sans-serif">ESP32</text>
+  <rect x="20" y="186" width="360" height="56" rx="10" fill="rgba(15,23,42,0.58)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+  <text x="36" y="206" fill="#facc15" font-size="11" font-weight="800" letter-spacing="0.8" font-family="Segoe UI,Arial,sans-serif">MP-30  &#8226;  MINI PROJECT</text>
+  <text x="36" y="228" fill="#ffffff" font-size="15" font-weight="700" font-family="Segoe UI,Arial,sans-serif">ESP32 Smart Medicine Reminder...</text>
+</svg>
