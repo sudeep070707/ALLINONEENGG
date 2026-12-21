@@ -9,7 +9,7 @@
     // =====================================================
     {
       id: "mp-01",
-      image: "images/projects/mp-01.svg",
+      image: "images/projects/mp-01.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Smart Plant Watering System",
@@ -39,7 +39,7 @@
     },
     {
       id: "mp-02",
-      image: "images/projects/mp-02.svg",
+      image: "images/projects/mp-02.jpg",
       type: "Mini Projects",
       category: "Arduino & Robotics",
       name: "Ultrasonic Obstacle Avoiding Robot",
@@ -69,7 +69,7 @@
     },
     {
       id: "mp-03",
-      image: "images/projects/mp-03.svg",
+      image: "images/projects/mp-03.jpg",
       type: "Mini Projects",
       category: "IoT & ESP32",
       name: "ESP32 Weather & Air Quality Monitor",
@@ -99,7 +99,7 @@
     },
     {
       id: "mp-04",
-      image: "images/projects/mp-04.svg",
+      image: "images/projects/mp-04.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Smart Street Light Automation",
@@ -129,7 +129,7 @@
     },
     {
       id: "mp-05",
-      image: "images/projects/mp-05.svg",
+      image: "images/projects/mp-05.jpg",
       type: "Mini Projects",
       category: "IoT & ESP32",
       name: "Bluetooth Home Automation Relay Control",
@@ -159,7 +159,7 @@
     },
     {
       id: "mp-06",
-      image: "images/projects/mp-06.svg",
+      image: "images/projects/mp-06.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Fire & Smoke Alert System",
@@ -189,7 +189,7 @@
     },
     {
       id: "mp-07",
-      image: "images/projects/mp-07.svg",
+      image: "images/projects/mp-07.jpg",
       type: "Mini Projects",
       category: "Arduino & Robotics",
       name: "Line Follower Autonomous Bot",
@@ -219,7 +219,7 @@
     },
     {
       id: "mp-08",
-      image: "images/projects/mp-08.svg",
+      image: "images/projects/mp-08.jpg",
       type: "Mini Projects",
       category: "Arduino & Robotics",
       name: "RFID Smart Door Lock Prototype",
@@ -249,7 +249,7 @@
     },
     {
       id: "mp-09",
-      image: "images/projects/mp-09.svg",
+      image: "images/projects/mp-09.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Digital Distance Measuring Tape",
@@ -279,7 +279,7 @@
     },
     {
       id: "mp-10",
-      image: "images/projects/mp-10.svg",
+      image: "images/projects/mp-10.jpg",
       type: "Mini Projects",
       category: "Arduino & Robotics",
       name: "Smart Dustbin with Lid Control",
@@ -309,7 +309,7 @@
     },
     {
       id: "mp-11",
-      image: "images/projects/mp-11.svg",
+      image: "images/projects/mp-11.jpg",
       type: "Mini Projects",
       category: "IoT & ESP32",
       name: "IoT Energy & Voltage Monitor",
@@ -339,7 +339,7 @@
     },
     {
       id: "mp-12",
-      image: "images/projects/mp-12.svg",
+      image: "images/projects/mp-12.jpg",
       type: "Mini Projects",
       category: "Arduino & Robotics",
       name: "Gesture Controlled Rover",
@@ -369,7 +369,7 @@
     },
     {
       id: "mp-13",
-      image: "images/projects/mp-13.svg",
+      image: "images/projects/mp-13.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Biometric / Keypad Access Control Box",
@@ -399,7 +399,7 @@
     },
     {
       id: "mp-14",
-      image: "images/projects/mp-14.svg",
+      image: "images/projects/mp-14.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Water Level Indicator & Tank Controller",
@@ -429,7 +429,7 @@
     },
     {
       id: "mp-15",
-      image: "images/projects/mp-15.svg",
+      image: "images/projects/mp-15.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Smart Parking Slot Detector",
@@ -459,7 +459,7 @@
     },
     {
       id: "mp-16",
-      image: "images/projects/mp-16.svg",
+      image: "images/projects/mp-16.jpg",
       type: "Mini Projects",
       category: "IoT & ESP32",
       name: "Heartbeat & Pulse Monitor Prototype",
@@ -488,7 +488,7 @@
     },
     {
       id: "mp-17",
-      image: "images/projects/mp-17.svg",
+      image: "images/projects/mp-17.jpg",
       type: "Mini Projects",
       category: "Power & Basics",
       name: "Solar Tracker Dual-Axis Model",
@@ -518,7 +518,7 @@
     },
     {
       id: "mp-18",
-      image: "images/projects/mp-18.svg",
+      image: "images/projects/mp-18.jpg",
       type: "Mini Projects",
       category: "IoT & ESP32",
       name: "Voice-Activated Desk Lamp",
@@ -548,7 +548,7 @@
     },
     {
       id: "mp-19",
-      image: "images/projects/mp-19.svg",
+      image: "images/projects/mp-19.jpg",
       type: "Mini Projects",
       category: "Arduino & Robotics",
       name: "Radar Object Scanner Display",
@@ -578,7 +578,7 @@
     },
     {
       id: "mp-20",
-      image: "images/projects/mp-20.svg",
+      image: "images/projects/mp-20.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Automatic Hand Sanitizer Dispenser",
@@ -1080,7 +1080,7 @@
     // =====================================================
     {
       id: "mp-21",
-      image: "images/projects/mp-21.svg",
+      image: "images/projects/mp-21.jpg",
       type: "Mini Projects",
       category: "IoT & ESP32",
       name: "IoT Smart Doorbell with Telegram Alert",
@@ -1098,7 +1098,7 @@
     },
     {
       id: "mp-22",
-      image: "images/projects/mp-22.svg",
+      image: "images/projects/mp-22.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Automatic Rain Sensing Wiper System",
@@ -1116,7 +1116,7 @@
     },
     {
       id: "mp-23",
-      image: "images/projects/mp-23.svg",
+      image: "images/projects/mp-23.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Alcohol Detection & Engine Lockout Model",
@@ -1134,7 +1134,7 @@
     },
     {
       id: "mp-24",
-      image: "images/projects/mp-24.svg",
+      image: "images/projects/mp-24.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Earthquake Vibration & Tilt Alarm",
@@ -1152,7 +1152,7 @@
     },
     {
       id: "mp-25",
-      image: "images/projects/mp-25.svg",
+      image: "images/projects/mp-25.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Digital Soil NPK & Moisture Tester",
@@ -1170,7 +1170,7 @@
     },
     {
       id: "mp-26",
-      image: "images/projects/mp-26.svg",
+      image: "images/projects/mp-26.jpg",
       type: "Mini Projects",
       category: "Arduino & Robotics",
       name: "Bluetooth Controlled RC Car (4WD)",
@@ -1188,7 +1188,7 @@
     },
     {
       id: "mp-27",
-      image: "images/projects/mp-27.svg",
+      image: "images/projects/mp-27.jpg",
       type: "Mini Projects",
       category: "Power & Basics",
       name: "Automatic Night Lamp with LDR & Relay",
@@ -1206,7 +1206,7 @@
     },
     {
       id: "mp-28",
-      image: "images/projects/mp-28.svg",
+      image: "images/projects/mp-28.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Smart Blind Stick with Ultrasonic Alert",
@@ -1224,7 +1224,7 @@
     },
     {
       id: "mp-29",
-      image: "images/projects/mp-29.svg",
+      image: "images/projects/mp-29.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Bi-Directional Visitor Counter (IR + LCD)",
@@ -1242,7 +1242,7 @@
     },
     {
       id: "mp-30",
-      image: "images/projects/mp-30.svg",
+      image: "images/projects/mp-30.jpg",
       type: "Mini Projects",
       category: "IoT & ESP32",
       name: "ESP32 Smart Medicine Reminder Box",
@@ -1260,7 +1260,7 @@
     },
     {
       id: "mp-31",
-      image: "images/projects/mp-31.svg",
+      image: "images/projects/mp-31.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "LPG Gas Leakage Auto-Shutoff Valve Demo",
@@ -1278,7 +1278,7 @@
     },
     {
       id: "mp-32",
-      image: "images/projects/mp-32.svg",
+      image: "images/projects/mp-32.jpg",
       type: "Mini Projects",
       category: "Arduino & Robotics",
       name: "Voice Controlled Home Light (Bluetooth)",
@@ -1314,7 +1314,7 @@
     },
     {
       id: "mp-34",
-      image: "images/projects/mp-34.svg",
+      image: "images/projects/mp-34.jpg",
       type: "Mini Projects",
       category: "IoT & ESP32",
       name: "WiFi Motion Security Camera Trigger",
@@ -1332,7 +1332,7 @@
     },
     {
       id: "mp-35",
-      image: "images/projects/mp-35.svg",
+      image: "images/projects/mp-35.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Digital Weighing Scale Prototype (HX711)",
@@ -1350,7 +1350,7 @@
     },
     {
       id: "mp-36",
-      image: "images/projects/mp-36.svg",
+      image: "images/projects/mp-36.jpg",
       type: "Mini Projects",
       category: "Arduino & Robotics",
       name: "Smart Railway Crossing Gate Controller",
@@ -1368,7 +1368,7 @@
     },
     {
       id: "mp-37",
-      image: "images/projects/mp-37.svg",
+      image: "images/projects/mp-37.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Color Sorting Conveyor Sensor Model",
@@ -1386,7 +1386,7 @@
     },
     {
       id: "mp-38",
-      image: "images/projects/mp-38.svg",
+      image: "images/projects/mp-38.jpg",
       type: "Mini Projects",
       category: "Power & Basics",
       name: "Digital Voltmeter & Ammeter OLED Panel",
@@ -1404,7 +1404,7 @@
     },
     {
       id: "mp-39",
-      image: "images/projects/mp-39.svg",
+      image: "images/projects/mp-39.jpg",
       type: "Mini Projects",
       category: "IoT & ESP32",
       name: "IoT Smart Greenhouse Mini Controller",
@@ -1422,7 +1422,7 @@
     },
     {
       id: "mp-40",
-      image: "images/projects/mp-40.svg",
+      image: "images/projects/mp-40.jpg",
       type: "Mini Projects",
       category: "Sensors & Modules",
       name: "Noise Level Meter & Decibel Monitor",
