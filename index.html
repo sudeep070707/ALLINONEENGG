@@ -137,6 +137,10 @@
         <button type="button" class="quick-filter-link" data-quick-type="All" data-quick-cat="Power & Basics">
           Power &amp; Basics
         </button>
+        <span class="qf-divider" aria-hidden="true"></span>
+        <a href="#aboutSection" class="quick-filter-link qf-about-link">
+          About Us
+        </a>
       </div>
     </nav>
   </header>
@@ -282,6 +286,85 @@
         </div>
       </div>
     </section>
+
+    <!-- About Us / Founder Section -->
+    <section class="about-section" id="aboutSection" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-media">
+            <div class="founder-photo-frame">
+              <img
+                src="images/sudeep-profile.jpg"
+                alt="Sudeep S. Hippargi — Founder &amp; Team Leader, AllInOne Engg"
+                class="founder-photo"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              />
+              <div class="founder-avatar-fallback" aria-hidden="true" style="display:none;">
+                <span>SH</span>
+              </div>
+            </div>
+            <div class="founder-caption">
+              <strong>Sudeep S. Hippargi</strong>
+              <span>Founder &amp; Team Leader</span>
+              <span class="founder-college">ECE &bull; KLE Institute of Technology, Hubballi</span>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <span class="about-eyebrow">ABOUT US &amp; FOUNDER</span>
+            <h2 id="aboutHeading">Built by a Hackathon-Winning Hardware Prototype Team Leader</h2>
+            <p class="about-lead">
+              <strong>AllInOne Engg</strong> was started by <strong>Sudeep S. Hippargi</strong>, an Electronics &amp; Communication Engineering (ECE) student and <strong>Hackathon Winner for Hardware Prototyping</strong>. As Team Leader, he has designed, built, and demonstrated real-world embedded systems, IoT prototypes, and microcontroller projects from concept to working hardware.
+            </p>
+            <p class="about-desc">
+              Every mini project, major project, DIY kit, and component featured here is curated with practical student needs in mind — clean wiring, reliable sensors, tested code, and direct guidance so you can learn, present confidently in your viva, and win competitions.
+            </p>
+
+            <div class="about-highlights">
+              <div class="about-stat">
+                <strong>Hackathon Winner</strong>
+                <span>Hardware Prototype Category</span>
+              </div>
+              <div class="about-stat">
+                <strong>Team Leader</strong>
+                <span>Led <em>CrashSense</em> — IoT Road Safety System (ESP32, ESP-NOW, GPS &amp; SIM800L)</span>
+              </div>
+              <div class="about-stat">
+                <strong>Hands-On Support</strong>
+                <span>Direct wiring, code &amp; custom project mentorship</span>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <a
+                href="https://www.linkedin.com/in/sudeep-hippargi-520763367/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-linkedin"
+              >
+                Connect on LinkedIn
+              </a>
+              <a
+                href="https://wa.me/918050667825?text=Hi%20Sudeep%2C%20I%20saw%20AllInOne%20Engg%20and%20would%20like%20to%20connect%20about%20a%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-wa-card"
+                style="padding:10px 16px;"
+              >
+                Chat on WhatsApp
+              </a>
+              <a
+                href="mailto:sudeepsh19@gmail.com"
+                class="btn-details"
+                style="display:inline-flex;align-items:center;padding:10px 16px;"
+              >
+                Email Sudeep
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -298,6 +381,7 @@
           <li><button type="button" class="footer-link-btn" data-footer-type="Major Projects">10 Final-Year Major Projects</button></li>
           <li><button type="button" class="footer-link-btn" data-footer-type="DIY Kits">30 Student DIY Project Kits</button></li>
           <li><button type="button" class="footer-link-btn" data-footer-type="Components">Arduino, ESP32 &amp; Sensors</button></li>
+          <li><a href="#aboutSection" class="footer-link-btn" style="display:inline-block;">About Us &amp; Founder</a></li>
         </ul>
       </div>
       <div class="footer-col">
