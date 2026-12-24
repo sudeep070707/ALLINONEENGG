@@ -32,7 +32,7 @@
       ],
       specs: {
         "Operating Voltage": "5V DC (USB or Power Bank)",
-        "Pump Flow Rate": "80ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ120 L/hr (Mini Submersible)",
+        "Pump Flow Rate": "80ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“120 L/hr (Mini Submersible)",
         "Trigger Threshold": "Adjustable via Potentiometer / Code",
         "Build Format": "Pre-assembled & Tested Prototype"
       }
@@ -61,9 +61,9 @@
         "2x 18650 Battery Holder & Jumper Set"
       ],
       specs: {
-        "Detection Range": "2 cm ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 300 cm",
+        "Detection Range": "2 cm ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 300 cm",
         "Motor Driver": "L298N (2A per channel)",
-        "Power Source": "7.4V ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 9V Battery Pack (cells optional)",
+        "Power Source": "7.4V ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 9V Battery Pack (cells optional)",
         "Deliverables": "Tested Bot + Source Code + Report"
       }
     },
@@ -182,7 +182,7 @@
       ],
       specs: {
         "Gases Detected": "LPG, Smoke, Methane, Alcohol",
-        "Flame Wavelength": "760 nm ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 1100 nm IR",
+        "Flame Wavelength": "760 nm ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 1100 nm IR",
         "Alarm Output": "85 dB Piezo Buzzer + Visual LED",
         "Warm-up Time": "~20 seconds sensor preheat"
       }
@@ -212,9 +212,9 @@
       ],
       specs: {
         "Track Type": "Black tape on white surface",
-        "Motor Speed": "150ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ200 RPM Geared BO Motors",
+        "Motor Speed": "150ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“200 RPM Geared BO Motors",
         "Control Logic": "Differential Left/Right Correction",
-        "Operating Voltage": "7.4V ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 9V DC"
+        "Operating Voltage": "7.4V ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 9V DC"
       }
     },
     {
@@ -272,7 +272,7 @@
       ],
       specs: {
         "Range": "2 cm to 400 cm",
-        "Resolution": "ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±0.3 cm typical",
+        "Resolution": "ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±0.3 cm typical",
         "Units": "Centimeters & Inches",
         "Power": "5V USB / 9V Battery Clip"
       }
@@ -301,9 +301,9 @@
         "Tested Firmware & Report Summary"
       ],
       specs: {
-        "Trigger Distance": "15ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ25 cm configurable",
+        "Trigger Distance": "15ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“25 cm configurable",
         "Lid Hold Delay": "3 seconds auto-close",
-        "Actuator": "180ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° PWM Micro Servo",
+        "Actuator": "180ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° PWM Micro Servo",
         "Application": "Hygiene & Smart City Demo"
       }
     },
@@ -444,14 +444,14 @@
       tags: ["IR Sensors", "16x2 LCD", "Servo Gate", "Arduino"],
       bom: [
         "Arduino Uno Board",
-        "3xÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ4x IR Obstacle/Slot Sensors",
+        "3xÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“4x IR Obstacle/Slot Sensors",
         "16x2 I2C LCD Slot Counter Display",
         "SG90 Servo Boom Barrier Gate",
         "Red/Green Slot Indicator LEDs",
         "Pre-loaded Parking Counter Code"
       ],
       specs: {
-        "Slot Capacity": "3ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ4 Parking Bays + Entry/Exit Logic",
+        "Slot Capacity": "3ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“4 Parking Bays + Entry/Exit Logic",
         "Gate Action": "Opens only if slots > 0",
         "Display": "Live Free Slot Count on 16x2 LCD",
         "Operating Voltage": "5V DC"
@@ -512,7 +512,7 @@
       specs: {
         "Tracking Axes": "Azimuth (Horizontal) + Elevation (Vertical)",
         "Sensing": "4-Quadrant Differential LDR Bridge",
-        "Efficiency Gain": "Demonstrates ~25ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ35% higher output",
+        "Efficiency Gain": "Demonstrates ~25ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“35% higher output",
         "Power": "5V USB / External Supply"
       }
     },
@@ -552,7 +552,7 @@
       type: "Mini Projects",
       category: "Arduino & Robotics",
       name: "Radar Object Scanner Display",
-      shortDesc: "180ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° sweeping ultrasonic sonar scanner plotting detected object angles and distances on a live Processing UI / LCD.",
+      shortDesc: "180ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° sweeping ultrasonic sonar scanner plotting detected object angles and distances on a live Processing UI / LCD.",
       price: 1679,
       mrp: 2099,
       badge: "CSE / ECE Hit",
@@ -564,13 +564,13 @@
       bom: [
         "Arduino Uno Board",
         "HC-SR04 Ultrasonic Sensor + Servo Mount",
-        "SG90 Micro Servo (15ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ165ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° Sweep)",
+        "SG90 Micro Servo (15ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“165ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° Sweep)",
         "TFT/OLED or Live Processing Radar App",
         "USB Serial Data Cable & Base",
         "Arduino + Processing Radar Source Code"
       ],
       specs: {
-        "Sweep Angle": "15ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° to 165ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° Continuous Sweep",
+        "Sweep Angle": "15ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° to 165ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° Continuous Sweep",
         "Scan Range": "Up to 200 cm visual radar arc",
         "Interface": "USB Serial (115200 baud) + Live UI",
         "Alerts": "Red target blip + optional buzzer"
@@ -600,7 +600,7 @@
         "Circuit Schematic & Explanation Sheet"
       ],
       specs: {
-        "Trigger Distance": "3ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ8 cm adjustable",
+        "Trigger Distance": "3ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“8 cm adjustable",
         "Dispense Control": "Active while hand detected / timed",
         "Power Supply": "5V USB / Mobile Charger",
         "Assembly": "Pre-wired & leak-tested pump"
@@ -719,12 +719,12 @@
         "1x 830-Point & 1x 400-Point Breadboard",
         "MB102 Dual 3.3V / 5V Breadboard Power Module",
         "120x Jumper Wires (40 M-M, 40 M-F, 40 F-F)",
-        "100x Assorted Resistors (220ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â© to 100kÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â©)",
+        "100x Assorted Resistors (220ÃƒÆ’Ã†â€™Ãƒâ€¦Ã‚Â½ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â© to 100kÃƒÆ’Ã†â€™Ãƒâ€¦Ã‚Â½ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â©)",
         "30x 5mm LEDs (Red, Green, Yellow, Blue) + Switches"
       ],
       specs: {
         "Power Output": "Switchable 3.3V / 5V DC (700mA max)",
-        "Input": "6.5VÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ12V Barrel Jack or USB",
+        "Input": "6.5VÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“12V Barrel Jack or USB",
         "Wire Length": "20 cm Rainbow Ribbon",
         "Ideal For": "1st & 2nd Year Lab Prototyping"
       }
@@ -768,7 +768,7 @@
       type: "Components",
       category: "Arduino & Robotics",
       name: "Arduino Uno Mini (USB-C Compact Board)",
-      shortDesc: "Ultra-compact ATmega328P microcontroller board with modern USB-C interfaceÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âfull Uno compatibility in a pocket-sized footprint.",
+      shortDesc: "Ultra-compact ATmega328P microcontroller board with modern USB-C interfaceÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Âfull Uno compatibility in a pocket-sized footprint.",
       price: 504,
       mrp: 630,
       badge: "Original Spec",
@@ -837,8 +837,8 @@
       ],
       specs: {
         "Working Voltage": "5V DC",
-        "Range": "2 cm ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 400 cm",
-        "Measuring Angle": "15ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° Effective",
+        "Range": "2 cm ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 400 cm",
+        "Measuring Angle": "15ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° Effective",
         "Interface": "VCC, Trig, Echo, GND"
       }
     },
@@ -862,10 +862,10 @@
         "Onboard 5V Enable Jumper Installed"
       ],
       specs: {
-        "Drive Voltage": "5V ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 35V DC",
+        "Drive Voltage": "5V ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 35V DC",
         "Peak Current": "2A per Bridge",
         "Channels": "Dual DC / 1 Bipolar Stepper",
-        "Control": "IN1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œIN4 + ENA/ENB PWM"
+        "Control": "IN1ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“IN4 + ENA/ENB PWM"
       }
     },
     {
@@ -888,10 +888,10 @@
         "1x 3-Pin Female-to-Female Dupont Lead"
       ],
       specs: {
-        "Temp Range": "0ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C to 50ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C (ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±2ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C)",
-        "Humidity Range": "20% to 90% RH (ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±5%)",
+        "Temp Range": "0ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C to 50ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C (ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±2ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C)",
+        "Humidity Range": "20% to 90% RH (ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±5%)",
         "Protocol": "Single-Bus Digital",
-        "Supply": "3.3V ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 5.5V DC"
+        "Supply": "3.3V ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 5.5V DC"
       }
     },
     {
@@ -917,7 +917,7 @@
         "Resolution": "128 x 64 Pixels",
         "Driver IC": "SSD1306",
         "Interface": "I2C (Address 0x3C)",
-        "Voltage": "3.3V ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 5V Compatible"
+        "Voltage": "3.3V ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 5V Compatible"
       }
     },
     {
@@ -992,7 +992,7 @@
       ],
       specs: {
         "Tie Points": "630 Terminal + 200 Power Distribution",
-        "Wire Gauge": "20ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ29 AWG Supported",
+        "Wire Gauge": "20ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“29 AWG Supported",
         "Material": "White ABS with Printed Grid",
         "Dimensions": "165 x 55 x 9 mm"
       }
@@ -1028,7 +1028,7 @@
       image: "images/projects/cmp-11.svg",
       type: "Components",
       category: "Arduino & Robotics",
-      name: "SG90 Micro Servo Motor (9g 180ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°)",
+      name: "SG90 Micro Servo Motor (9g 180ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°)",
       shortDesc: "Lightweight high-precision PWM servo motor for smart dustbins, radar scanners, RFID locks, and solar trackers.",
       price: 134,
       mrp: 168,
@@ -1037,15 +1037,15 @@
       stockStatus: "In Stock",
       stockCount: 64,
       iconType: "robot",
-      tags: ["SG90", "Servo", "180ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°", "PWM"],
+      tags: ["SG90", "Servo", "180ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°", "PWM"],
       bom: [
         "1x SG90 9g Micro Servo Motor",
         "3x Servo Horns & Mounting Screws"
       ],
       specs: {
-        "Rotation": "0ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° to 180ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°",
-        "Stall Torque": "1.8 kgÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·cm @ 4.8V",
-        "Operating Voltage": "4.8V ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 6.0V",
+        "Rotation": "0ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° to 180ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°",
+        "Stall Torque": "1.8 kgÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·cm @ 4.8V",
+        "Operating Voltage": "4.8V ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 6.0V",
         "Weight": "9 grams"
       }
     },
@@ -1130,7 +1130,7 @@
       iconType: "sensor",
       tags: ["MQ-3 Sensor", "Relay", "DC Motor", "Buzzer"],
       bom: ["Arduino Uno Board", "MQ-3 Alcohol Gas Sensor", "5V Relay + Mini DC Motor", "16x2 I2C LCD + Buzzer", "Wiring Harness & Code"],
-      specs: { "Gas": "Ethanol / Breath Alcohol", "Action": "Auto Engine Cut-Off", "Display": "Live Alert on LCD", "Voltage": "5VÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ9V DC" }
+      specs: { "Gas": "Ethanol / Breath Alcohol", "Action": "Auto Engine Cut-Off", "Display": "Live Alert on LCD", "Voltage": "5VÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“9V DC" }
     },
     {
       id: "mp-24",
@@ -1184,7 +1184,7 @@
       iconType: "robot",
       tags: ["HC-05", "L298N", "Bluetooth", "RC Car"],
       bom: ["Arduino Uno Board", "HC-05 Bluetooth Module", "L298N Motor Driver", "Chassis + BO Motors + Wheels", "Battery Holder & App Guide"],
-      specs: { "Control": "Android Bluetooth RC App", "Range": "~10m Wireless", "Drive": "Differential Steering", "Voltage": "7.4VÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ9V DC" }
+      specs: { "Control": "Android Bluetooth RC App", "Range": "~10m Wireless", "Drive": "Differential Steering", "Voltage": "7.4VÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“9V DC" }
     },
     {
       id: "mp-27",
@@ -1220,7 +1220,7 @@
       iconType: "meter",
       tags: ["HC-SR04", "Vibration Motor", "Buzzer", "Water Sensor"],
       bom: ["Arduino Nano", "HC-SR04 Ultrasonic Sensor", "Water Puddle Detection Sensor", "Coin Vibration Motor + Buzzer", "9V Battery Clip & Mount"],
-      specs: { "Obstacle Range": "5 cm ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 120 cm", "Feedback": "Haptic Vibration + Audio Beep", "Extra": "Water/Puddle Alert", "Weight": "Lightweight Portable" }
+      specs: { "Obstacle Range": "5 cm ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 120 cm", "Feedback": "Haptic Vibration + Audio Beep", "Extra": "Water/Puddle Alert", "Weight": "Lightweight Portable" }
     },
     {
       id: "mp-29",
@@ -1274,7 +1274,7 @@
       iconType: "sensor",
       tags: ["MQ-6", "Servo Valve", "LCD", "Exhaust Fan"],
       bom: ["Arduino Uno", "MQ-6 LPG Gas Sensor", "SG90 Valve Shutoff Servo", "5V Mini Exhaust Fan + Relay", "Buzzer & Alert LEDs"],
-      specs: { "Gas": "LPG / Isobutane / Propane", "Safety Action": "Auto Valve Close + Fan ON", "Voltage": "5VÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ9V DC", "Build": "Pre-tested Demo" }
+      specs: { "Gas": "LPG / Isobutane / Propane", "Safety Action": "Auto Valve Close + Fan ON", "Voltage": "5VÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“9V DC", "Build": "Pre-tested Demo" }
     },
     {
       id: "mp-32",
@@ -1310,7 +1310,7 @@
       iconType: "power",
       tags: ["DHT11 / LM35", "PWM Fan", "LCD", "MOSFET"],
       bom: ["Arduino Nano / Uno", "DHT11 / LM35 Temp Sensor", "IRF520 MOSFET Driver", "5V/12V Brushless Cooling Fan", "16x2 I2C LCD"],
-      specs: { "Control": "Closed-Loop PWM Speed", "Display": "Temp (ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C) & Fan %", "Power": "5VÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ12V DC", "Application": "Smart Cooling / HVAC" }
+      specs: { "Control": "Closed-Loop PWM Speed", "Display": "Temp (ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C) & Fan %", "Power": "5VÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“12V DC", "Application": "Smart Cooling / HVAC" }
     },
     {
       id: "mp-34",
@@ -1346,7 +1346,7 @@
       iconType: "meter",
       tags: ["Load Cell", "HX711", "I2C LCD", "Arduino"],
       bom: ["Arduino Uno / Nano", "5kg Aluminum Load Cell", "HX711 24-Bit ADC Module", "16x2 I2C LCD + Tare Button", "Acrylic Platform & Code"],
-      specs: { "Capacity": "0 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 5 kg", "ADC Resolution": "24-Bit HX711", "Feature": "One-Touch Tare/Zero", "Power": "5V USB" }
+      specs: { "Capacity": "0 ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 5 kg", "ADC Resolution": "24-Bit HX711", "Feature": "One-Touch Tare/Zero", "Power": "5V USB" }
     },
     {
       id: "mp-36",
@@ -1400,7 +1400,7 @@
       iconType: "power",
       tags: ["INA219 / ACS712", "OLED", "Voltage", "Current"],
       bom: ["Arduino Nano", "INA219 / Voltage Divider + ACS712", "0.96\" I2C OLED Display", "Screw Terminals & Jumpers", "Calibrated Sketch"],
-      specs: { "Voltage Range": "0 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 26V DC", "Metrics": "Voltage (V), Current (mA), Power (W)", "Display": "Real-time OLED", "Power": "5V USB" }
+      specs: { "Voltage Range": "0 ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 26V DC", "Metrics": "Voltage (V), Current (mA), Power (W)", "Display": "Real-time OLED", "Power": "5V USB" }
     },
     {
       id: "mp-39",
@@ -1588,7 +1588,7 @@
     },
     {
       id: "maj-04",
-      image: "images/projects/maj-04.svg",
+      image: "images/projects/maj-04.jpg",
       type: "Major Projects",
       category: "IoT & ESP32",
       name: "Real-Time Patient Health Monitoring & SOS System",
@@ -1602,7 +1602,7 @@
       iconType: "iot",
       tags: ["ESP32", "MAX30102", "DS18B20", "MPU6050"],
       bom: ["ESP32 Controller Board", "MAX30102 Heart Rate & SpO2 Sensor", "DS18B20 Digital Body Temp Probe", "MPU6050 Fall Detection IMU", "OLED + SOS Push Button + Cloud UI"],
-      specs: { "Level": "Final-Year Biomedical / ECE", "Vitals": "BPM, SpO2 %, Temp (ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C), Fall", "Alerts": "Local Buzzer + Cloud SOS Alert", "Note": "Educational prototype (non-clinical)" }
+      specs: { "Level": "Final-Year Biomedical / ECE", "Vitals": "BPM, SpO2 %, Temp (ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C), Fall", "Alerts": "Local Buzzer + Cloud SOS Alert", "Note": "Educational prototype (non-clinical)" }
     },
     {
       id: "maj-05",
@@ -1642,7 +1642,7 @@
     },
     {
       id: "maj-07",
-      image: "images/projects/maj-07.svg",
+      image: "images/projects/maj-07.jpg",
       type: "Major Projects",
       category: "Power & Basics",
       name: "Hybrid Solar-Wind Renewable Microgrid Monitor",
@@ -1660,7 +1660,7 @@
     },
     {
       id: "maj-08",
-      image: "images/projects/maj-08.svg",
+      image: "images/projects/maj-08.jpg",
       type: "Major Projects",
       category: "Sensors & Modules",
       name: "Automatic Toll Plaza & Vehicle Access System",
@@ -1732,7 +1732,7 @@
       iconType: "robot",
       tags: ["Arduino", "HC-SR04", "L298N", "2WD Kit"],
       bom: ["Arduino Uno + USB Cable", "2WD Acrylic Chassis + Motors + Wheels", "HC-SR04 + SG90 Bracket + L298N", "Battery Case + Jumper Pack", "Illustrated Build Manual"],
-      specs: { "Skill Level": "Beginner", "Build Time": "~45ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ60 mins", "Tools": "Screwdriver Included", "Code": "Downloadable Arduino Sketch" }
+      specs: { "Skill Level": "Beginner", "Build Time": "~45ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“60 mins", "Tools": "Screwdriver Included", "Code": "Downloadable Arduino Sketch" }
     },
     {
       id: "kit-07",
@@ -1750,11 +1750,11 @@
       iconType: "robot",
       tags: ["IR Array", "BO Motors", "L298N", "Arduino"],
       bom: ["Arduino Uno Compatible", "Dual IR Line Sensors", "L298N Motor Driver + 2WD Chassis", "Test Track Tape Strip", "Step-by-Step Guide"],
-      specs: { "Skill Level": "BeginnerÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œIntermediate", "Build Time": "~45 mins", "Learning": "Sensor Logic & PWM Control", "Power": "7.4VÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ9V DC" }
+      specs: { "Skill Level": "BeginnerÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“Intermediate", "Build Time": "~45 mins", "Learning": "Sensor Logic & PWM Control", "Power": "7.4VÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“9V DC" }
     },
     {
       id: "kit-08",
-      image: "images/projects/kit-08.svg",
+      image: "images/projects/kit-08.jpg",
       type: "DIY Kits",
       category: "IoT & ESP32",
       name: "DIY ESP32 Weather Station Kit",
@@ -1772,7 +1772,7 @@
     },
     {
       id: "kit-09",
-      image: "images/projects/kit-09.svg",
+      image: "images/projects/kit-09.jpg",
       type: "DIY Kits",
       category: "Sensors & Modules",
       name: "DIY Automatic Plant Watering Kit",
@@ -1790,7 +1790,7 @@
     },
     {
       id: "kit-10",
-      image: "images/projects/kit-10.svg",
+      image: "images/projects/kit-10.jpg",
       type: "DIY Kits",
       category: "Arduino & Robotics",
       name: "DIY Smart Dustbin Kit (Ultrasonic + Servo)",
@@ -1808,7 +1808,7 @@
     },
     {
       id: "kit-11",
-      image: "images/projects/kit-11.svg",
+      image: "images/projects/kit-11.jpg",
       type: "DIY Kits",
       category: "IoT & ESP32",
       name: "DIY Bluetooth Home Automation Kit (4-Ch)",
@@ -1822,11 +1822,11 @@
       iconType: "relay",
       tags: ["HC-05", "4-Ch Relay", "Arduino", "App"],
       bom: ["Arduino Uno", "HC-05 Bluetooth Module", "4-Ch 5V Relay Board", "4x Test LEDs + Jumpers", "Android Control Guide"],
-      specs: { "Skill Level": "BeginnerÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œIntermediate", "Load": "4 Independent Channels", "Range": "10m Bluetooth", "Power": "5V USB" }
+      specs: { "Skill Level": "BeginnerÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“Intermediate", "Load": "4 Independent Channels", "Range": "10m Bluetooth", "Power": "5V USB" }
     },
     {
       id: "kit-12",
-      image: "images/projects/kit-12.svg",
+      image: "images/projects/kit-12.jpg",
       type: "DIY Kits",
       category: "Sensors & Modules",
       name: "DIY Fire & Gas Safety Alarm Kit",
@@ -1844,7 +1844,7 @@
     },
     {
       id: "kit-13",
-      image: "images/projects/kit-13.svg",
+      image: "images/projects/kit-13.jpg",
       type: "DIY Kits",
       category: "Arduino & Robotics",
       name: "DIY RFID Smart Door Lock Kit",
@@ -1858,7 +1858,7 @@
       iconType: "lock",
       tags: ["RC522", "Servo", "Arduino", "RFID Cards"],
       bom: ["Arduino Uno", "MFRC522 RFID Reader + Card + Tag", "SG90 Servo + Buzzer + LEDs", "Jumpers + USB Cable", "UID Reader Sketch"],
-      specs: { "Skill Level": "BeginnerÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œIntermediate", "Build Time": "~30 mins", "Frequency": "13.56 MHz", "Docs": "Full Wiring & Code" }
+      specs: { "Skill Level": "BeginnerÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“Intermediate", "Build Time": "~30 mins", "Frequency": "13.56 MHz", "Docs": "Full Wiring & Code" }
     },
     {
       id: "kit-14",
@@ -1866,7 +1866,7 @@
       type: "DIY Kits",
       category: "Sensors & Modules",
       name: "DIY Ultrasonic Radar Scanner Kit",
-      shortDesc: "Build a live 180ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° sweeping sonar radar that plots nearby targets on your laptop screen using Processing IDE visualization.",
+      shortDesc: "Build a live 180ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° sweeping sonar radar that plots nearby targets on your laptop screen using Processing IDE visualization.",
       price: 1343,
       mrp: 1679,
       badge: "DIY Cool",
@@ -1876,7 +1876,7 @@
       iconType: "meter",
       tags: ["HC-SR04", "SG90", "Processing UI", "Arduino"],
       bom: ["Arduino Uno + USB Cable", "HC-SR04 Ultrasonic Sensor", "SG90 Servo + Mount", "Jumper Harness", "Arduino + Processing Radar Code"],
-      specs: { "Skill Level": "Intermediate", "Sweep": "15ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° to 165ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°", "Interface": "Live PC Radar UI", "Power": "5V USB" }
+      specs: { "Skill Level": "Intermediate", "Sweep": "15ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° to 165ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°", "Interface": "Live PC Radar UI", "Power": "5V USB" }
     },
     {
       id: "kit-15",
@@ -1912,7 +1912,7 @@
       iconType: "meter",
       tags: ["HC-SR04", "I2C LCD", "Arduino Nano", "Button"],
       bom: ["Arduino Nano", "HC-SR04 Ultrasonic Sensor", "16x2 I2C LCD Module", "Tactile Button + Jumpers", "Sketch & Schematic"],
-      specs: { "Skill Level": "Beginner", "Range": "2 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ 400 cm", "Build Time": "~25 mins", "Power": "5V USB" }
+      specs: { "Skill Level": "Beginner", "Range": "2 ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ 400 cm", "Build Time": "~25 mins", "Power": "5V USB" }
     },
     {
       id: "kit-17",
@@ -1966,7 +1966,7 @@
       iconType: "lock",
       tags: ["4x4 Keypad", "I2C LCD", "Arduino", "Buzzer"],
       bom: ["Arduino Uno", "4x4 Membrane Keypad", "16x2 I2C LCD", "Buzzer + Status LEDs + Jumpers", "PIN Logic Firmware"],
-      specs: { "Skill Level": "BeginnerÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œIntermediate", "Security": "Editable 4-Digit PIN", "Build Time": "~35 mins", "Power": "5V USB" }
+      specs: { "Skill Level": "BeginnerÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“Intermediate", "Security": "Editable 4-Digit PIN", "Build Time": "~35 mins", "Power": "5V USB" }
     },
     {
       id: "kit-20",
@@ -2110,7 +2110,7 @@
       iconType: "robot",
       tags: ["2x SG90", "Pan-Tilt", "Joystick", "Arduino"],
       bom: ["Pan-Tilt Acrylic Bracket Set", "2x SG90 Micro Servos", "Dual-Axis Analog Joystick", "Arduino Nano + Jumpers", "Control Sketch"],
-      specs: { "Skill Level": "BeginnerÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œIntermediate", "Axes": "180ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° X & Y Axis", "Build Time": "~30 mins", "Power": "5V USB" }
+      specs: { "Skill Level": "BeginnerÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“Intermediate", "Axes": "180ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° X & Y Axis", "Build Time": "~30 mins", "Power": "5V USB" }
     },
     {
       id: "kit-28",

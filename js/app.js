@@ -7,7 +7,7 @@
   }
 
   var STORAGE_KEY = "allinone_engg_cart_v1";
-  var PRODUCTS_STORAGE_KEY = "allinone_engg_products_v8";
+  var PRODUCTS_STORAGE_KEY = "allinone_engg_products_v9";
   var OWNER_SESSION_KEY = "allinone_engg_owner_v1";
   var ENQUIRY_COMPLETED_KEY = "allinone_engg_enquiry_done_v1";
   // FNV-1a hash of owner passcode ("allinone2026").
