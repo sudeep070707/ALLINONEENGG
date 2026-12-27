@@ -638,6 +638,68 @@
       color: var(--text-muted);
     }
 
+    /* Branch & Year Prompt Inside Notes Hub */
+    .notes-picker-bar {
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .picker-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .picker-title-row strong {
+      font-size: 0.88rem;
+      color: #1e1b4b;
+    }
+    .picker-title-row span {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .picker-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .picker-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .picker-field label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .picker-field select {
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .year-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    @media (max-width: 600px) {
+      .picker-controls { grid-template-columns: 1fr; }
+    }
+
     /* ============ Bottom Utility Strip ============ */
     .utility-strip {
       position: fixed;
@@ -1020,6 +1082,40 @@
             <span class="subj-meta" id="notesSubtitle">Module-wise M1&ndash;M5</span>
           </div>
           <div class="panel-body">
+            <!-- Branch & Year Selector directly in Notes -->
+            <div class="notes-picker-bar" aria-label="Select Engineering Branch and Year">
+              <div class="picker-title-row">
+                <strong>&#127891; Select Your Branch &amp; Year for Matching Notes</strong>
+                <span id="pickerActiveLabel">CSE &bull; 2nd Year (Sem 3&ndash;4)</span>
+              </div>
+              <div class="picker-controls">
+                <div class="picker-field">
+                  <label for="notesBranchSel">Engineering Branch</label>
+                  <select id="notesBranchSel">
+                    <option value="CSE">CSE — Computer Science</option>
+                    <option value="ISE">ISE — Information Science</option>
+                    <option value="ECE">ECE — Electronics &amp; Comm.</option>
+                    <option value="ME">ME — Mechanical Engineering</option>
+                    <option value="CV">CV — Civil Engineering</option>
+                  </select>
+                </div>
+                <div class="picker-field">
+                  <label for="notesYearSel">Engineering Year</label>
+                  <select id="notesYearSel">
+                    <option value="1">1st Year (Sem 1 &amp; 2)</option>
+                    <option value="2" selected>2nd Year (Sem 3 &amp; 4)</option>
+                    <option value="3">3rd Year (Sem 5 &amp; 6)</option>
+                    <option value="4">4th Year (Sem 7 &amp; 8)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="year-chips" id="yearQuickChips">
+                <button type="button" class="chip" data-ypick="1">1st Year</button>
+                <button type="button" class="chip active" data-ypick="2">2nd Year</button>
+                <button type="button" class="chip" data-ypick="3">3rd Year</button>
+                <button type="button" class="chip" data-ypick="4">4th Year</button>
+              </div>
+            </div>
             <div class="subjects-grid" id="subjectsList"></div>
           </div>
         </section>
@@ -1641,6 +1737,269 @@ interface VtuSubject {
             { exp: "Exp 1", title: "Python Plotting of Polar Curves", vivaQ: "What library plots 2D curves in Python?" },
             { exp: "Exp 2", title: "Eigenvalues using NumPy", vivaQ: "Command to compute determinant?" }
           ]
+        },
+        {
+          id: "s-fy-102",
+          code: "BPHYS102",
+          title: "Applied Physics (Physics Cycle)",
+          scheme: "2022",
+          branch: "ALL",
+          sem: 1,
+          credits: 4,
+          lastUpdated: "Dec 21, 2026",
+          totalPages: 118,
+          totalSize: "10.2 MB",
+          modules: makeModules(
+            ["Quantum Mechanics", "Electrical Properties of Solids", "Lasers & Optical Fibers", "Oscillations & Shock Waves", "Nanomaterials & Sensors"],
+            ["Wave function, Schrodinger equation, particle in box.", "Fermi-Dirac statistics, Hall effect, superconductors.", "Einstein coefficients, He-Ne & CO2 lasers, NA.", "Damped/forced SHM, Mach number, Reddy tube.", "Quantum dots, CNT, smart sensor principles."],
+            ["E_n = n^2 h^2 / (8 m L^2).", "R_H = 1 / (n e).", "NA = sqrt(n1^2 - n2^2).", "Q-factor = omega_0 / (2*gamma).", "Surface-to-volume ratio increases at nanoscale."],
+            [1, 3, 4],
+            ["1D infinite well derivation (Dec 2025)", "Derive Numerical Aperture (Jul 2025)", "Hall effect expression (Dec 2024)", "Reddy shock tube diagram (Jun 2025)", "Superconductivity Type I vs II (Dec 2024)"]
+          ),
+          pyqs: [
+            { session: "Dec 2025 / Jan 2026", marks: "100M", note: "Quantum & Optical Fibers", url: "https://vtuadda.com/" }
+          ],
+          labs: [
+            { exp: "Exp 1", title: "Laser Wavelength using Diffraction Grating", vivaQ: "Define coherent light." },
+            { exp: "Exp 2", title: "Fermi Energy of Copper Wire", vivaQ: "What is Fermi level?" }
+          ]
+        },
+        {
+          id: "s-fy-202",
+          code: "BCHES202",
+          title: "Applied Chemistry (Chemistry Cycle)",
+          scheme: "2022",
+          branch: "ALL",
+          sem: 2,
+          credits: 4,
+          lastUpdated: "Dec 20, 2026",
+          totalPages: 110,
+          totalSize: "9.1 MB",
+          modules: makeModules(
+            ["Electrochemistry & Sensors", "Energy Systems & Batteries", "Corrosion & Metal Finishing", "Polymers & Green Fuel", "E-Waste & Water Chemistry"],
+            ["Nernst equation, ion-selective & pH electrodes.", "Li-ion batteries, fuel cells, solar PV cells.", "Electrochemical corrosion, anodizing, electroplating.", "Conducting polymers, biodiesel, hydrogen fuel.", "RO desalination, BOD/COD, e-waste recycling."],
+            ["E = E0 - (0.0591/n) log Q.", "Anode = oxidation; Cathode = reduction.", "Pilling-Bedworth ratio predicts oxide film.", "COD > BOD always for water samples.", "E-waste contains Au, Cu, Pb recovery."],
+            [1, 2, 3],
+            ["Nernst derivation + numerical (Dec 2025)", "Li-ion battery working (Jul 2025)", "Corrosion control methods (Dec 2024)", "COD determination numerical (Jul 2024)", "Biodiesel synthesis steps (Dec 2025)"]
+          ),
+          pyqs: [
+            { session: "Jun / Jul 2025", marks: "100M", note: "Batteries & Corrosion", url: "https://vtusync.in" }
+          ],
+          labs: [
+            { exp: "Exp 1", title: "Potentiometric Estimation of FAS", vivaQ: "Why use potassium dichromate?" }
+          ]
+        },
+        {
+          id: "s-cse-501",
+          code: "BCS501",
+          title: "Software Engineering & Project Mgmt",
+          scheme: "2022",
+          branch: "CSE",
+          sem: 5,
+          credits: 3,
+          lastUpdated: "Dec 23, 2026",
+          totalPages: 98,
+          totalSize: "7.8 MB",
+          modules: makeModules(
+            ["Process Models & Agile", "Requirements Engineering", "System Design & UML", "Software Testing Strategies", "Project Planning & Quality"],
+            ["Waterfall, Spiral, Scrum, XP practices.", "SRS structure, functional vs non-functional.", "Cohesion, coupling, class & sequence diagrams.", "Unit, integration, black-box, white-box testing.", "COCOMO estimation, risk matrix, ISO/CMMI."],
+            ["High cohesion + low coupling = good design.", "V(G) = E - N + 2P (Cyclomatic Complexity).", "COCOMO Effort = a * (KLOC)^b.", "SRS must be unambiguous & verifiable.", "Sprint = 2-4 week Scrum iteration."],
+            [1, 3, 4],
+            ["Scrum workflow diagram (Dec 2025)", "Draw SRS & Use Case (Jul 2025)", "Cyclomatic complexity problem (Dec 2024)", "COCOMO estimation (Jul 2024)", "White vs Black box testing (Dec 2025)"]
+          ),
+          pyqs: [
+            { session: "Dec 2025 / Jan 2026", marks: "100M", note: "Agile, UML & Testing", url: "https://vtuadda.com/" }
+          ],
+          labs: [{ exp: "Exp 1", title: "UML Modeling & Test Case Suite", vivaQ: "Difference between verification and validation?" }]
+        },
+        {
+          id: "s-cse-701",
+          code: "BCS701",
+          title: "Internet of Things & Cloud Systems",
+          scheme: "2022",
+          branch: "CSE",
+          sem: 7,
+          credits: 4,
+          lastUpdated: "Dec 24, 2026",
+          totalPages: 112,
+          totalSize: "9.3 MB",
+          modules: makeModules(
+            ["IoT Architecture & Sensors", "Communication Protocols", "Edge & Gateway Computing", "Cloud Platforms & Analytics", "IoT Security & Case Studies"],
+            ["IoT stack, actuators, smart-city sensing.", "MQTT, CoAP, LoRaWAN, BLE, Zigbee.", "ESP32/Raspberry Pi gateways, preprocessing.", "AWS IoT, ThingSpeak, REST/WebSocket APIs.", "TLS, device auth, OTA updates, EMTRACK-style cases."],
+            ["MQTT uses Pub/Sub over TCP port 1883/8883.", "CoAP runs over UDP for low-power nodes.", "LoRaWAN = long range, low bitrate.", "OTA requires dual-partition rollback.", "TLS mutual auth protects edge nodes."],
+            [1, 2, 4],
+            ["MQTT vs CoAP comparison (Dec 2025)", "IoT 4-layer architecture (Jul 2025)", "LoRaWAN class A/B/C (Dec 2024)", "Cloud REST API pipeline (Jul 2025)", "IoT security threats (Dec 2024)"]
+          ),
+          pyqs: [{ session: "Dec 2025 / Jan 2026", marks: "100M", note: "Protocols & Cloud", url: "https://vtudeveloper.in" }],
+          labs: [{ exp: "Exp 1", title: "MQTT Telemetry using ESP32", vivaQ: "What is QoS 0, 1, 2 in MQTT?" }]
+        },
+        {
+          id: "s-ise-501",
+          code: "BIS501",
+          title: "Computer Networks & Security",
+          scheme: "2022",
+          branch: "ISE",
+          sem: 5,
+          credits: 4,
+          lastUpdated: "Dec 22, 2026",
+          totalPages: 124,
+          totalSize: "10.7 MB",
+          modules: makeModules(
+            ["Application Layer Protocols", "Transport Layer (TCP/UDP)", "Network Layer & Routing", "Data Link & Error Control", "Network Security Basics"],
+            ["HTTP, DNS, SMTP, FTP, socket programming.", "TCP 3-way handshake, flow & congestion control.", "IPv4 subnetting, CIDR, Dijkstra/OSPF, BGP.", "CRC, CSMA/CD, sliding window, ARP.", "Symmetric/asymmetric crypto, RSA, firewalls."],
+            ["Subnet hosts = 2^(host bits) - 2.", "TCP uses AIMD congestion control.", "CRC remainder appended to frame.", "RSA: e*d ≡ 1 mod phi(n).", "DNS primarily uses UDP port 53."],
+            [2, 3, 5],
+            ["TCP handshake & congestion (Dec 2025)", "CIDR subnetting numerical (Jul 2025)", "CRC calculation (Dec 2024)", "RSA key generation (Jul 2025)", "OSPF vs RIP routing (Dec 2024)"]
+          ),
+          pyqs: [{ session: "Dec 2025 / Jan 2026", marks: "100M", note: "Subnetting & TCP", url: "https://vtuadda.com/" }],
+          labs: [{ exp: "Exp 1", title: "Packet Tracer Subnetting Lab", vivaQ: "Difference between hub, switch, router?" }]
+        },
+        {
+          id: "s-ise-701",
+          code: "BIS701",
+          title: "Big Data & Cloud Analytics",
+          scheme: "2022",
+          branch: "ISE",
+          sem: 7,
+          credits: 4,
+          lastUpdated: "Dec 21, 2026",
+          totalPages: 106,
+          totalSize: "8.9 MB",
+          modules: makeModules(
+            ["Hadoop Ecosystem & HDFS", "MapReduce Programming", "NoSQL Databases (Mongo/Cassandra)", "Apache Spark & Streaming", "Cloud Analytics Deployment"],
+            ["NameNode, DataNode, block replication.", "Mapper, Combiner, Reducer word count.", "CAP theorem, key-value & document stores.", "RDD transformations vs actions, DataFrames.", "Data lakes, IAM, autoscaling pipelines."],
+            ["Default HDFS block size = 128 MB.", "Replication factor default = 3.", "CAP: choose max 2 of C, A, P.", "Spark executes lazily on actions.", "MapReduce runs batch; Spark handles stream."],
+            [1, 2, 4],
+            ["HDFS read/write architecture (Dec 2025)", "MapReduce word count trace (Jul 2025)", "CAP theorem examples (Dec 2024)", "Spark RDD vs DataFrame (Jul 2025)", "NoSQL vs RDBMS (Dec 2024)"]
+          ),
+          pyqs: [{ session: "Jun / Jul 2025", marks: "100M", note: "HDFS & Spark", url: "https://vtusync.in" }],
+          labs: [{ exp: "Exp 1", title: "WordCount using PySpark", vivaQ: "Define lazy evaluation." }]
+        },
+        {
+          id: "s-ece-501",
+          code: "BEC501",
+          title: "Digital Signal Processing",
+          scheme: "2022",
+          branch: "ECE",
+          sem: 5,
+          credits: 4,
+          lastUpdated: "Dec 25, 2026",
+          totalPages: 138,
+          totalSize: "12.4 MB",
+          modules: makeModules(
+            ["DFT & Properties", "FFT Algorithms (DIT & DIF)", "FIR Filter Design", "IIR Filter Design", "DSP Processors & Applications"],
+            ["Circular convolution, linearity, Parseval's theorem.", "Radix-2 butterfly diagram, bit reversal.", "Window methods (Hamming/Hanning), linear phase.", "Butterworth, Chebyshev, bilinear transform.", "MAC unit, Harvard architecture, audio DSP."],
+            ["N-pt DFT needs N^2 mults; FFT needs (N/2)log2(N).", "Linear conv len = L + M - 1.", "Bilinear: s = (2/T)*(1-z^-1)/(1+z^-1).", "Linear phase requires symmetric h(n).", "DIT reverses input; DIF reverses output."],
+            [1, 2, 4],
+            ["8-pt DIT-FFT butterfly problem (Dec 2025)", "Circular vs linear convolution (Jul 2025)", "FIR Hamming window design (Dec 2024)", "Butterworth IIR bilinear (Jul 2025)", "DSP MAC architecture (Dec 2024)"]
+          ),
+          pyqs: [{ session: "Dec 2025 / Jan 2026", marks: "100M", note: "DIT-FFT & IIR filters", url: "https://vtudeveloper.in" }],
+          labs: [{ exp: "Exp 1", title: "DFT & FFT using MATLAB / Python", vivaQ: "Why use windowing in FIR design?" }]
+        },
+        {
+          id: "s-ece-701",
+          code: "BEC701",
+          title: "VLSI Design & Embedded Systems",
+          scheme: "2022",
+          branch: "ECE",
+          sem: 7,
+          credits: 4,
+          lastUpdated: "Dec 23, 2026",
+          totalPages: 130,
+          totalSize: "11.9 MB",
+          modules: makeModules(
+            ["MOS Transistor Theory", "CMOS Inverter & DC Curves", "Fabrication & Stick Diagrams", "Combinational & Sequential CMOS", "Verilog HDL & FPGA Flow"],
+            ["Enhancement/depletion MOSFET, threshold voltage.", "Noise margins, switching threshold, delay.", "n-well CMOS process, Euler path, lambda rules.", "Pass transistor, transmission gate, dynamic logic.", "RTL synthesis, testbench, timing closure."],
+            ["ID(sat) = (k/2)(Vgs - Vt)^2.", "NM_H = VOH - VIH ; NM_L = VIL - VOL.", "Size PMOS ~2x-3x NMOS for symmetric rise/fall.", "Dynamic power P = alpha * C * Vdd^2 * f.", "Always avoid latch inference in combo blocks."],
+            [1, 2, 3],
+            ["CMOS inverter DC characteristics (Dec 2025)", "Stick diagram NAND/NOR (Jul 2025)", "n-well fabrication steps (Dec 2024)", "Dynamic power derivation (Jul 2025)", "Verilog FSM coding (Dec 2024)"]
+          ),
+          pyqs: [{ session: "Dec 2025 / Jan 2026", marks: "100M", note: "CMOS inverter & Stick diagrams", url: "https://vtuadda.com/" }],
+          labs: [{ exp: "Exp 1", title: "CMOS Inverter Simulation & Layout", vivaQ: "Why is PMOS wider than NMOS?" }]
+        },
+        {
+          id: "s-me-501",
+          code: "BME501",
+          title: "Design of Machine Elements",
+          scheme: "2022",
+          branch: "ME",
+          sem: 5,
+          credits: 4,
+          lastUpdated: "Dec 21, 2026",
+          totalPages: 126,
+          totalSize: "11.1 MB",
+          modules: makeModules(
+            ["Static Strength & Failure Theories", "Fatigue & Endurance Limit", "Shafts & Keys Design", "Couplings & Welded Joints", "Spur & Helical Gears"],
+            ["Stress concentration, Tresca, von Mises.", "S-N curve, Goodman & Soderberg equations.", "ASME code for combined bending & torsion.", "Flange coupling, eccentrically loaded welds.", "Lewis beam equation, dynamic wear load."],
+            ["FOS = sigma_yield / sigma_allowable.", "Soderberg: sm/sy + sa/se = 1/FOS.", "T_eq = sqrt(M^2 + T^2).", "sigma_t = Mc/I ; tau = Tr/J.", "Lewis strength depends on form factor Y."],
+            [1, 2, 3],
+            ["von Mises vs Tresca (Dec 2025)", "Soderberg shaft fatigue problem (Jul 2025)", "ASME shaft diameter (Dec 2024)", "Flange coupling design (Jul 2025)", "Spur gear Lewis equation (Dec 2024)"]
+          ),
+          pyqs: [{ session: "Dec 2025 / Jan 2026", marks: "100M", note: "Shaft & Fatigue numericals", url: "https://vtusync.in" }],
+          labs: [{ exp: "Exp 1", title: "Fatigue & Hardness Test Lab", vivaQ: "What is endurance limit?" }]
+        },
+        {
+          id: "s-me-701",
+          code: "BME701",
+          title: "Heat Transfer & Thermal Systems",
+          scheme: "2022",
+          branch: "ME",
+          sem: 7,
+          credits: 4,
+          lastUpdated: "Dec 20, 2026",
+          totalPages: 122,
+          totalSize: "10.8 MB",
+          modules: makeModules(
+            ["Conduction & Critical Insulation", "Fins & Extended Surfaces", "Free & Forced Convection", "Heat Exchangers (LMTD/NTU)", "Radiation Heat Transfer"],
+            ["Fourier law, composite walls, hollow cylinders.", "Fin efficiency, effectiveness, insulated tip.", "Nu, Re, Pr dimensionless numbers.", "Parallel vs counter-flow LMTD & NTU.", "Stefan-Boltzmann law, view factor, shields."],
+            ["Q = -k A dT/dx.", "r_cr (cylinder) = k / h.", "Nu = h L / k ; Re = rho v D / mu.", "Q = U A * LMTD.", "E = sigma * epsilon * T^4."],
+            [1, 3, 4],
+            ["Critical radius derivation (Dec 2025)", "Pin fin temperature profile (Jul 2025)", "Counter-flow LMTD problem (Dec 2024)", "NTU effectiveness problem (Jul 2025)", "Radiation shield factor (Dec 2024)"]
+          ),
+          pyqs: [{ session: "Jun / Jul 2025", marks: "100M", note: "Conduction & LMTD", url: "https://vtugo.in" }],
+          labs: [{ exp: "Exp 1", title: "Thermal Conductivity of Metal Rod", vivaQ: "Define thermal diffusivity." }]
+        },
+        {
+          id: "s-cv-501",
+          code: "BCV501",
+          title: "Design of RC Structural Elements",
+          scheme: "2022",
+          branch: "CV",
+          sem: 5,
+          credits: 4,
+          lastUpdated: "Dec 21, 2026",
+          totalPages: 132,
+          totalSize: "11.5 MB",
+          modules: makeModules(
+            ["Limit State Method (IS 456)", "Singly & Doubly Reinforced Beams", "Shear, Bond & Torsion", "One-Way & Two-Way Slabs", "Columns & Footings"],
+            ["Partial safety factors, balanced/under-reinforced.", "Flexural capacity, moment of resistance.", "Stirrup spacing, development length Ld.", "Effective span, deflection check, steel spacing.", "Short axially loaded columns & isolated footing."],
+            ["gamma_c = 1.5 ; gamma_s = 1.15 (IS 456).", "xu,max/d = 0.48 (Fe415), 0.46 (Fe500).", "tau_v = Vu / (b*d).", "Two-way slab if Ly/Lx < 2.", "Pu = 0.4*fck*Ac + 0.67*fy*Asc."],
+            [2, 4, 5],
+            ["Singly reinforced beam design (Dec 2025)", "Two-way slab design IS 456 (Jul 2025)", "Shear stirrups design (Dec 2024)", "Short column + footing (Jul 2025)", "Doubly reinforced MoR (Dec 2024)"]
+          ),
+          pyqs: [{ session: "Dec 2025 / Jan 2026", marks: "100M", note: "IS 456 beam & slab design", url: "https://vtusync.in" }],
+          labs: [{ exp: "Exp 1", title: "Rebar Tension & Slump Cone Test", vivaQ: "Why avoid over-reinforced sections?" }]
+        },
+        {
+          id: "s-cv-701",
+          code: "BCV701",
+          title: "Design of Steel Structures (IS 800)",
+          scheme: "2022",
+          branch: "CV",
+          sem: 7,
+          credits: 4,
+          lastUpdated: "Dec 19, 2026",
+          totalPages: 118,
+          totalSize: "10.0 MB",
+          modules: makeModules(
+            ["Bolted & Welded Connections", "Tension Members", "Compression Members & Columns", "Steel Beams & Plate Girders", "Roof Trusses & Bracings"],
+            ["Bearing/HSFG bolts, fillet/butt weld strength.", "Gross yielding, net rupture, block shear.", "Buckling classes, effective length, lacing.", "Laterally supported beams, web buckling.", "Wind load estimation, purlin design."],
+            ["Vdsb = Vnsb / gamma_mb (1.25).", "Tdg = Ag * fy / 1.10.", "Slenderness ratio lambda = KL / r.", "Web shear check: Vd = Av*fyw/(sqrt(3)*1.1).", "Deflection limit = Span / 300."],
+            [1, 2, 3],
+            ["Bolted eccentric connection (Dec 2025)", "Angle tension member check (Jul 2025)", "Laced column design (Dec 2024)", "Laterally supported beam (Jul 2025)", "Fillet weld capacity (Dec 2024)"]
+          ),
+          pyqs: [{ session: "Jun / Jul 2025", marks: "100M", note: "IS 800 connections & columns", url: "https://vtugo.in" }],
+          labs: [{ exp: "Exp 1", title: "Shear & Bolt Strength Lab", vivaQ: "What is gauge and pitch distance?" }]
         }
       ];
 
@@ -1713,22 +2072,30 @@ interface VtuSubject {
       function allUpdates() { return state.customUpdates.concat(SEED_UPDATES); }
       function allSubjects() { return state.customSubjects.concat(SEED_SUBJECTS); }
 
+      function yearFromSem(sem) {
+        return Math.max(1, Math.min(4, Math.ceil(sem / 2)));
+      }
+      function yearLabel(y) {
+        if (y === 1) return "1st Year (Sem 1–2)";
+        if (y === 2) return "2nd Year (Sem 3–4)";
+        if (y === 3) return "3rd Year (Sem 5–6)";
+        return "4th Year (Sem 7–8)";
+      }
+
       function getVisibleSubjects() {
         var q = state.search.trim().toLowerCase();
-        var exact = allSubjects().filter(function (s) {
-          var branchOk = s.branch === "ALL" || s.branch === state.branch;
-          var semOk = (state.sem <= 2 && s.sem <= 2) || s.sem === state.sem || (!q && branchOk);
-          if (q) {
+        var activeYear = yearFromSem(state.sem);
+        if (q) {
+          return allSubjects().filter(function (s) {
             var hay = (s.code + " " + s.title + " " + s.branch + " " + s.modules.map(function (m) { return m.title + " " + m.summary; }).join(" ")).toLowerCase();
             return hay.indexOf(q) !== -1;
-          }
-          return branchOk && semOk;
-        });
-        // If no exact branch+sem match during browse, show all for that branch (or all seed)
-        if (!exact.length && !q) {
-          return allSubjects();
+          });
         }
-        return exact;
+        return allSubjects().filter(function (s) {
+          var sYear = yearFromSem(s.sem);
+          if (activeYear === 1) return sYear === 1;
+          return (s.branch === state.branch || s.branch === "ALL") && sYear === activeYear;
+        });
       }
 
       function getVisibleUpdates() {
@@ -1787,11 +2154,19 @@ interface VtuSubject {
 
       // ---- Render Functions ----
       function renderHeader() {
+        var yr = yearFromSem(state.sem);
         document.getElementById("selScheme").value = state.scheme;
         document.getElementById("selBranch").value = state.branch;
         document.getElementById("selSem").value = String(state.sem);
+        document.getElementById("notesBranchSel").value = state.branch;
+        document.getElementById("notesYearSel").value = String(yr);
+        document.getElementById("pickerActiveLabel").textContent =
+          (yr === 1 ? "Common P/C Cycle" : state.branch) + " \u2022 " + yearLabel(yr);
+        document.querySelectorAll("#yearQuickChips .chip").forEach(function (c) {
+          c.classList.toggle("active", parseInt(c.getAttribute("data-ypick"), 10) === yr);
+        });
         document.getElementById("heroScopeTitle").textContent =
-          "VTU " + state.scheme + " Scheme \u2022 " + state.branch + " \u2022 Semester " + state.sem;
+          "VTU " + state.scheme + " Scheme \u2022 " + (yr === 1 ? "1st Year (P/C Cycle)" : state.branch + " \u2022 " + yearLabel(yr));
         document.getElementById("utilTrackerPct").textContent = overallCompletion() + "%";
 
         var tBtn = document.getElementById("qjTriageBtn");
@@ -2133,6 +2508,30 @@ interface VtuSubject {
           writeUrlParams();
           renderAll();
         });
+      });
+
+      document.getElementById("notesBranchSel").addEventListener("change", function () {
+        state.branch = this.value;
+        writeUrlParams();
+        renderAll();
+        toast("Showing " + state.branch + " notes");
+      });
+
+      document.getElementById("notesYearSel").addEventListener("change", function () {
+        var yr = parseInt(this.value, 10) || 1;
+        state.sem = yr * 2 - 1; // 1st->1, 2nd->3, 3rd->5, 4th->7
+        writeUrlParams();
+        renderAll();
+        toast("Showing " + yearLabel(yr) + " notes");
+      });
+
+      document.getElementById("yearQuickChips").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-ypick]");
+        if (!btn) return;
+        var yr = parseInt(btn.getAttribute("data-ypick"), 10) || 1;
+        state.sem = yr * 2 - 1;
+        writeUrlParams();
+        renderAll();
       });
 
       document.getElementById("globalSearch").addEventListener("input", function () {
