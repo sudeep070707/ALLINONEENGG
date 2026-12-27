@@ -1,0 +1,42 @@
+name: Daily VTU Circulars Scanner
+
+on:
+  schedule:
+    # Runs daily at 08:00 AM IST (02:30 UTC)
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-vtu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run VTU scanner worker
+        env:
+          # Optional secrets — leave unset to use deterministic classification & repo storage
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python workers/vtu_scanner.py
+
+      - name: Commit mirrored PDFs and updated feed.json
+        run: |
+          if [ -n "$(git status --porcelain public/circulars)" ]; then
+            git config user.name "allinoneengg-bot"
+            git config user.email "bot@allinoneengg.in"
+            git add public/circulars
+            git commit -m "chore(vtu): sync mirrored official circulars feed"
+            git push
+          else
+            echo "No new VTU circulars found."
+          fi

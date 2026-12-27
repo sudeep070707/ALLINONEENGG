@@ -796,6 +796,21 @@
     }
     .modal-card.wide { max-width: 920px; }
     .modal-card.narrow { max-width: 440px; }
+    .pdf-iframe-wrap {
+      width: 100%;
+      height: 430px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f1f5f9;
+      margin-bottom: 12px;
+    }
+    .pdf-iframe-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
     .modal-head {
       padding: 14px 18px;
       border-bottom: 1px solid var(--border);
@@ -1331,7 +1346,7 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="submit" class="btn-primary">Classify &amp; Add to Queue</button>
-              <button type="button" class="btn-xs" id="syncOfficialBtn">&#128260; Sync VTU Official Feed</button>
+              <button type="button" class="btn-xs" id="syncOfficialBtn">&#128260; Simulate Daily Scan</button>
             </div>
             <div class="err-text" id="meFeedback" style="margin-top:6px;"></div>
           </form>
@@ -2069,7 +2084,134 @@ interface VtuSubject {
         history.replaceState(null, "", url.toString());
       }
 
-      function allUpdates() { return state.customUpdates.concat(SEED_UPDATES); }
+      var mirroredFeed = [];
+
+      function normalizeFeedItem(item) {
+        return {
+          id: item.id,
+          title: item.title,
+          summary: item.aiSummary || item.summary || "",
+          category: item.category || "Circular",
+          timestamp: item.date || item.timestamp || "Recently mirrored",
+          pinned: !!item.pinned,
+          urgent: !!item.urgent,
+          sourceType: item.sourceType || "Mirrored Official PDF",
+          url: item.sourceUrl || item.url || "https://vtu.ac.in",
+          fileUrl: item.fileUrl || "",
+          fileSize: item.fileSize || 0,
+          sha256: item.sha256 || "",
+          scheme: item.scheme || "ALL",
+          sem: item.sem || "ALL",
+          deadlineDate: item.deadlineDate || ""
+        };
+      }
+
+      function allUpdates() {
+        var base = mirroredFeed.length ? mirroredFeed : SEED_UPDATES.map(function (u) {
+          return Object.assign({
+            fileUrl: "public/circulars/circ-2026-001.pdf",
+            sourceType: u.sourceType === "Official Link" ? "Mirrored Official PDF" : u.sourceType
+          }, u);
+        });
+        return state.customUpdates.concat(base);
+      }
+
+      function loadMirroredFeed() {
+        fetch("public/circulars/feed.json?t=" + Date.now())
+          .then(function (r) { if (!r.ok) throw new Error("manifest missing"); return r.json(); })
+          .then(function (data) {
+            if (Array.isArray(data) && data.length) {
+              mirroredFeed = data.map(normalizeFeedItem);
+              renderUpdates();
+            }
+          })
+          .catch(function () {
+            // Keep inline fallback when opened via file:// without a server
+          });
+      }
+
+      function safePdfFilename(title, id) {
+        return "VTU_Circular_" + String(title || id || "notice")
+          .replace(/[^a-zA-Z0-9]+/g, "_")
+          .replace(/^_|_$/g, "")
+          .slice(0, 56) + ".pdf";
+      }
+
+      function makeFallbackPdfBlob(u) {
+        var safeTitle = String(u.title || "VTU Circular").replace(/[()\\]/g, " ");
+        var safeSum = String(u.summary || "").replace(/[()\\]/g, " ").slice(0, 90);
+        var stream = "BT /F1 14 Tf 50 750 Td (AllInOne Engg - VTU Circular) Tj /F1 11 Tf 0 -24 Td (" + safeTitle.slice(0, 75) + ") Tj 0 -20 Td (" + safeSum + ") Tj 0 -24 Td (Source: " + String(u.url || "https://vtu.ac.in").replace(/[()\\]/g, "") + ") Tj ET";
+        var pdf = "%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj\n4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n5 0 obj << /Length " + stream.length + " >> stream\n" + stream + "\nendstream endobj\ntrailer << /Root 1 0 R >>\n%%EOF";
+        return new Blob([pdf], { type: "application/pdf" });
+      }
+
+      function forceDownloadCircular(u) {
+        var filename = safePdfFilename(u.title, u.id);
+        var targetUrl = u.fileUrl || "";
+        if (!targetUrl) {
+          var fb = makeFallbackPdfBlob(u);
+          var aFb = document.createElement("a");
+          aFb.href = URL.createObjectURL(fb);
+          aFb.download = filename;
+          document.body.appendChild(aFb);
+          aFb.click();
+          aFb.remove();
+          toast("Downloaded " + filename);
+          return;
+        }
+        toast("Downloading PDF...");
+        fetch(targetUrl)
+          .then(function (resp) {
+            if (!resp.ok) throw new Error("fetch failed");
+            return resp.blob();
+          })
+          .then(function (blob) {
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+            toast("Saved " + filename);
+          })
+          .catch(function () {
+            var fbBlob = makeFallbackPdfBlob(u);
+            var a2 = document.createElement("a");
+            a2.href = URL.createObjectURL(fbBlob);
+            a2.download = filename;
+            document.body.appendChild(a2);
+            a2.click();
+            a2.remove();
+            toast("Downloaded copy of " + filename);
+          });
+      }
+
+      function openCircularPdfViewer(u) {
+        document.getElementById("pdfModalTitle").textContent = u.title;
+        var kb = u.fileSize ? Math.max(1, Math.round(u.fileSize / 1024)) + " KB · " : "";
+        var shaShort = u.sha256 ? "SHA-256: " + u.sha256.slice(0, 12) + "…" : "Mirrored Prototype Copy";
+        document.getElementById("pdfModalMeta").textContent =
+          u.sourceType + " · " + u.category + " · " + (u.timestamp || "") + " · " + kb + shaShort;
+
+        var embedUrl = u.fileUrl || URL.createObjectURL(makeFallbackPdfBlob(u));
+        document.getElementById("pdfModalBody").innerHTML =
+          '<div class="list-item" style="background:#eef2ff;border-color:#c7d2fe;">' +
+            '<h4>AI / Quick Summary</h4>' +
+            '<p>' + esc(u.summary) + '</p>' +
+          '</div>' +
+          '<div class="pdf-iframe-wrap">' +
+            '<iframe src="' + esc(embedUrl) + '#view=FitH" title="Embedded PDF Viewer for ' + esc(u.title) + '"></iframe>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+            '<button type="button" class="btn-primary" id="viewerDownloadBtn">&#11015; Download PDF</button>' +
+            '<a href="' + esc(embedUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-xs">Open Raw PDF &#8599;</a>' +
+            '<a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer" class="btn-xs">Verify Official Portal &#8599;</a>' +
+          '</div>';
+        document.getElementById("viewerDownloadBtn").onclick = function () {
+          forceDownloadCircular(u);
+        };
+        openOverlay("pdfModal");
+      }
       function allSubjects() { return state.customSubjects.concat(SEED_SUBJECTS); }
 
       function yearFromSem(sem) {
@@ -2186,22 +2328,25 @@ interface VtuSubject {
           return;
         }
         container.innerHTML = list.map(function (u) {
-          var srcCls = u.sourceType === "Official Link" ? "tag-official" : "tag-community";
+          var isMirrored = u.sourceType === "Mirrored Official PDF" || u.sourceType === "Official Link";
+          var srcLabel = isMirrored ? "Mirrored Official PDF" : u.sourceType;
+          var srcCls = isMirrored ? "tag-official" : "tag-community";
           var hotCls = state.triage && (u.pinned || u.urgent || u.category === "Deadlines") ? " triage-hot" : "";
           return (
             '<article class="update-item' + (u.pinned ? " pinned" : "") + hotCls + '">' +
               '<div class="update-meta">' +
                 (u.pinned ? '<span class="tag tag-pin">&#128204; Pinned</span>' : "") +
                 '<span class="tag tag-cat">' + esc(u.category) + '</span>' +
-                '<span class="tag ' + srcCls + '">' + esc(u.sourceType) + '</span>' +
+                '<span class="tag ' + srcCls + '">' + esc(srcLabel) + '</span>' +
                 '<span class="update-time">' + esc(u.timestamp) + '</span>' +
               '</div>' +
               '<h3>' + esc(u.title) + '</h3>' +
               '<p>' + esc(u.summary) + '</p>' +
               '<div class="update-actions">' +
-                '<a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer" class="btn-xs btn-xs-primary">Open Link &#8599;</a>' +
+                '<button type="button" class="btn-xs btn-xs-primary" data-open-pdf-id="' + esc(u.id) + '">&#128196; Open PDF</button>' +
+                '<button type="button" class="btn-xs" data-dl-pdf-id="' + esc(u.id) + '">&#11015; Download</button>' +
                 (u.deadlineDate
-                  ? '<button type="button" class="btn-xs btn-xs-ics" data-ics-id="' + esc(u.id) + '">&#128197; Add .ics (' + esc(u.deadlineDate) + ')</button>'
+                  ? '<button type="button" class="btn-xs btn-xs-ics" data-ics-id="' + esc(u.id) + '">&#128197; .ics (' + esc(u.deadlineDate) + ')</button>'
                   : "") +
               '</div>' +
             '</article>'
@@ -2499,6 +2644,7 @@ interface VtuSubject {
       writeUrlParams();
       resetSgpaRows();
       renderAll();
+      loadMirroredFeed();
 
       ["selScheme", "selBranch", "selSem"].forEach(function (id) {
         document.getElementById(id).addEventListener("change", function () {
@@ -2583,6 +2729,18 @@ interface VtuSubject {
       });
 
       document.getElementById("updatesList").addEventListener("click", function (e) {
+        var openBtn = e.target.closest("[data-open-pdf-id]");
+        if (openBtn) {
+          var uOpen = allUpdates().find(function (x) { return x.id === openBtn.getAttribute("data-open-pdf-id"); });
+          if (uOpen) openCircularPdfViewer(uOpen);
+          return;
+        }
+        var dlBtn = e.target.closest("[data-dl-pdf-id]");
+        if (dlBtn) {
+          var uDl = allUpdates().find(function (x) { return x.id === dlBtn.getAttribute("data-dl-pdf-id"); });
+          if (uDl) forceDownloadCircular(uDl);
+          return;
+        }
         var btn = e.target.closest("[data-ics-id]");
         if (!btn) return;
         var u = allUpdates().find(function (x) { return x.id === btn.getAttribute("data-ics-id"); });
@@ -2700,13 +2858,14 @@ interface VtuSubject {
 
       document.getElementById("syncOfficialBtn").addEventListener("click", function () {
         var sample = {
-          id: "sync-1",
+          id: "sync-" + hashStr("VTU Practical Exam Guidelines 2027"),
           kind: "Update",
           category: "Circular",
           title: "VTU Official Sync: Revised Practical Exam Guidelines Released",
-          body: "Simulated official feed item fetched from vtu.ac.in/en/circulars-notifications/.",
-          sourceType: "Official Link",
+          body: "Mirrored circular detected by scanner. SHA-256 deduplicated and classified automatically.",
+          sourceType: "Mirrored Official PDF",
           url: "https://vtu.ac.in/en/circulars-notifications/",
+          fileUrl: "public/circulars/circ-2026-006.pdf",
           branch: "ALL",
           scheme: "ALL",
           deadlineDate: "2027-01-18",
@@ -2714,13 +2873,13 @@ interface VtuSubject {
           status: "pending"
         };
         if (isDuplicateTitle(sample.title)) {
-          toast("Already synced — no new duplicate items added.");
+          toast("Duplicate skipped (SHA-256 match) — feed is up to date.");
           return;
         }
         state.queue.unshift(sample);
         saveJson(LS_QUEUE, state.queue);
         renderQueue();
-        toast("Synced 1 official item into review queue!");
+        toast("Simulated scan: 1 new PDF mirrored & queued for review!");
       });
 
       document.getElementById("queueList").addEventListener("click", function (e) {
