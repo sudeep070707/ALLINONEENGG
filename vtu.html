@@ -3,729 +3,2394 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VTU Notes, PYQs, Model Papers &amp; Daily Updates — AllInOne Engg</title>
+  <title>VTU Pulse &amp; Notes — AllInOne Engg</title>
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon.png" />
   <link rel="apple-touch-icon" href="images/favicon.png" />
-  <meta name="theme-color" content="#2874F0" />
-  <meta name="description" content="Complete VTU Student Hub with module-wise notes (2022 &amp; 2025 Scheme), previous year question papers, model papers, lab manuals, SGPA calculator, and daily VTU updates." />
-  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="description" content="VTU Pulse & Notes: Module-wise VTU notes (M1-M5), daily updates, exam timetables, results, PYQs, Lab Vault, SGPA Calculator, and 24h Exam Triage." />
+  <style>
+    /* =====================================================================
+       VTU Pulse & Notes — Light Academic Theme (#F8FAFC / #FFFFFF / Indigo)
+       TypeScript Payload Types (also viewable in-app via "API Types" button)
+
+       type VtuScheme = "2022" | "2025" | "2018";
+       type VtuBranch = "CSE" | "ISE" | "ECE" | "ME" | "CV";
+       type UpdateCategory = "Results" | "TT" | "Circular" | "Revaluation" | "Deadlines";
+       type SourceType = "Official Link" | "Community Forward";
+
+       interface VtuUpdate {
+         id: string;
+         title: string;
+         summary: string;
+         category: UpdateCategory;
+         timestamp: string;
+         pinned?: boolean;
+         urgent?: boolean;
+         sourceType: SourceType;
+         url: string;
+         branches: Array<VtuBranch | "ALL">;
+         schemes: Array<VtuScheme | "ALL">;
+         deadlineDate?: string; // ISO YYYY-MM-DD for .ics download
+       }
+
+       interface VtuModule {
+         num: 1 | 2 | 3 | 4 | 5;
+         title: string;
+         pages: number;
+         sizeMb: number;
+         summary: string;
+         highWeightage?: boolean;
+         formulaHint: string;
+         repeatedPyq?: string;
+         pdfUrl: string;
+       }
+
+       interface VtuSubject {
+         id: string;
+         code: string;
+         title: string;
+         scheme: VtuScheme;
+         branch: VtuBranch | "ALL";
+         sem: number;
+         credits: number;
+         lastUpdated: string;
+         totalPages: number;
+         totalSize: string;
+         modules: VtuModule[];
+         pyqs: Array<{ session: string; marks: string; note: string; url: string }>;
+         labs: Array<{ exp: string; title: string; vivaQ: string }>;
+       }
+
+       interface QueueItem {
+         id: string;
+         kind: "Update" | "Note";
+         title: string;
+         body: string;
+         category: UpdateCategory | "Notes";
+         sourceType: SourceType;
+         url: string;
+         branch: VtuBranch | "ALL";
+         scheme: VtuScheme | "ALL";
+         sem?: number;
+         code?: string;
+         deadlineDate?: string;
+         createdAt: string;
+         status: "pending" | "approved" | "rejected";
+       }
+    ===================================================================== */
+
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-dark: #4338ca;
+      --cobalt: #2563eb;
+      --accent-soft: #eef2ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.18);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ============ Top Bar ============ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--cobalt));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .selectors-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sel-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .sel-wrap select {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .search-wrap {
+      flex: 1 1 240px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 10px;
+      height: 36px;
+    }
+    .search-wrap:focus-within {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .search-wrap input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.86rem;
+      color: var(--text);
+      min-width: 0;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .swamiji-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #f59e0b;
+      flex: 0 0 34px;
+      display: inline-flex;
+    }
+    .swamiji-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* ============ Hero / Quick Jump Strip ============ */
+    .hero-strip {
+      background: linear-gradient(125deg, #1e1b4b 0%, #3730a3 52%, #1d4ed8 100%);
+      color: #fff;
+      padding: 16px 0;
+    }
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-title-group h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-title-group p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .quick-jump {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .qj-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .qj-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .qj-btn.triage-btn.active {
+      background: #facc15;
+      border-color: #facc15;
+      color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.3);
+    }
+    .triage-banner {
+      margin-top: 10px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fef9c3;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ============ Mobile Segmented Tabs ============ */
+    .mobile-tabs {
+      display: none;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      gap: 6px;
+      position: sticky;
+      top: 56px;
+      z-index: 80;
+    }
+    .m-tab {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+    }
+    .m-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ============ Split Workspace (38% / 62%) ============ */
+    .workspace {
+      padding: 18px 0 92px;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 38%) minmax(0, 62%);
+      gap: 18px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #fcfdff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .count-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .panel-body { padding: 14px 16px; }
+
+    /* ============ Filter Chips ============ */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ============ VTU Updates Column ============ */
+    .updates-list { display: grid; gap: 10px; }
+    .update-item {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cobalt);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      background: #fff;
+      transition: box-shadow 0.14s ease;
+    }
+    .update-item:hover { box-shadow: var(--shadow-sm); }
+    .update-item.pinned {
+      border-left-color: var(--red);
+      background: #fffafa;
+    }
+    .update-item.triage-hot {
+      border-color: #facc15;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.28);
+    }
+    .update-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tag-pin { background: var(--red-soft); color: var(--red); }
+    .tag-cat { background: var(--accent-soft); color: var(--accent); }
+    .tag-official { background: var(--green-soft); color: var(--green); }
+    .tag-community { background: var(--amber-soft); color: var(--amber); }
+    .update-time {
+      margin-left: auto;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .update-item h3 {
+      margin: 0 0 4px;
+      font-size: 0.92rem;
+      line-height: 1.32;
+    }
+    .update-item p {
+      margin: 0 0 9px;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+    }
+    .update-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn-xs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+    .btn-xs:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-xs-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-xs-primary:hover { background: var(--accent-dark); color: #fff; }
+    .btn-xs-ics {
+      background: var(--amber-soft);
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    /* ============ VTU Notes Hub Column ============ */
+    .subjects-grid { display: grid; gap: 14px; }
+    .subject-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      overflow: hidden;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .subject-card:hover { box-shadow: var(--shadow-md); border-color: #cbd5e1; }
+    .subject-head {
+      padding: 13px 15px 10px;
+      border-bottom: 1px solid var(--border);
+      background: #fafbff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .subj-code-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+    .subj-code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #0f172a;
+      color: #e0e7ff;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .subj-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .subject-head h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .subj-pct-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid #a7f3d0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .module-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 10px 15px 0;
+      flex-wrap: wrap;
+    }
+    .mod-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 7px 7px 0 0;
+    }
+    .mod-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .mod-tab.hot::after {
+      content: " ★";
+      color: #facc15;
+    }
+    .mod-pane {
+      margin: 0 15px 12px;
+      border: 1px solid var(--border);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) var(--radius-sm);
+      padding: 12px 13px;
+      background: #fcfdff;
+    }
+    .mod-pane.triage-highlight {
+      background: #fefce8;
+      border-color: #facc15;
+    }
+    .mod-pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .mod-pane-head strong { font-size: 0.9rem; color: var(--text); }
+    .mod-pane-head span { font-size: 0.74rem; color: var(--text-muted); font-family: var(--mono); }
+    .mod-pane p { margin: 0 0 8px; font-size: 0.82rem; color: var(--text-secondary); }
+    .triage-box {
+      background: #fff;
+      border: 1px dashed #eab308;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: #713f12;
+      margin-bottom: 9px;
+    }
+    .triage-box strong { color: #854d0e; }
+    .subj-footer {
+      padding: 0 15px 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .subj-footer .btn-report {
+      margin-left: auto;
+      color: var(--text-muted);
+    }
+
+    /* ============ Bottom Utility Strip ============ */
+    .utility-strip {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 85;
+      background: #0f172a;
+      color: #fff;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.18);
+    }
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 9px;
+      padding-bottom: 9px;
+      overflow-x: auto;
+    }
+    .utility-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+    .util-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .util-meta {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    /* ============ Footer Disclaimer ============ */
+    .site-footer {
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      padding: 20px 0 90px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .footer-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .footer-links a { color: var(--accent); font-weight: 700; }
+
+    /* ============ Modals & Drawers ============ */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.54);
+      z-index: 200;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 210;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      pointer-events: none;
+    }
+    .modal-card {
+      pointer-events: auto;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .modal-card.wide { max-width: 920px; }
+    .modal-card.narrow { max-width: 440px; }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.05rem; }
+    .modal-head p { margin: 2px 0 0; font-size: 0.78rem; color: var(--text-muted); }
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #e2e8f0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .modal-body { padding: 18px; overflow-y: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      z-index: 220;
+      background: #fff;
+      box-shadow: -8px 0 28px rgba(15, 23, 42, 0.2);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 15px;
+      border-radius: 8px;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .err-text { color: var(--red); font-size: 0.76rem; font-weight: 600; margin-top: 3px; }
+
+    /* SGPA / Tracker / Queue Helpers */
+    .sgpa-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--accent-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+    .sgpa-summary strong { font-size: 1.65rem; color: var(--accent); font-family: var(--mono); }
+    .sgpa-row {
+      display: grid;
+      grid-template-columns: 1.5fr 0.6fr 0.75fr 58px 30px;
+      gap: 6px;
+      margin-bottom: 7px;
+      align-items: center;
+    }
+    .sgpa-row input { border: 1px solid var(--border-strong); border-radius: 6px; padding: 6px 8px; font-size: 0.82rem; }
+    .sgpa-gp { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; text-align: center; color: var(--accent); }
+    .prog-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+    .prog-fill { height: 100%; background: var(--green); transition: width 0.2s ease; }
+    .tracker-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .tracker-checks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .tracker-checks label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-muted);
+      padding: 5px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      background: #fcfdff;
+    }
+    .list-item h4 { margin: 0 0 4px; font-size: 0.88rem; }
+    .list-item p { margin: 0; font-size: 0.8rem; color: var(--text-secondary); }
+    .code-pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      overflow-x: auto;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .queue-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; }
+    .empty-box {
+      text-align: center;
+      padding: 26px 14px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+    .toast-wrap {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      display: grid;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 980px) {
+      .split-grid { grid-template-columns: 1fr; }
+      .mobile-tabs { display: flex; }
+      .panel.m-hidden { display: none; }
+      .queue-grid { grid-template-columns: 1fr; }
+      .util-meta { display: none; }
+    }
+    @media (max-width: 600px) {
+      .field-row-2 { grid-template-columns: 1fr; }
+      .tracker-checks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sgpa-row { grid-template-columns: 1fr 1fr; }
+      .sgpa-sub { grid-column: 1 / -1; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Sticky Top Header -->
-  <header class="site-header" id="top">
-    <div class="contact-strip">
-      <div class="container contact-strip-inner">
-        <div class="contact-links">
-          <a href="tel:+918050667825" class="contact-link">
-            <span aria-hidden="true">📞</span> 8050667825
-          </a>
-          <a href="mailto:sudeepsh19@gmail.com" class="contact-link">
-            <span aria-hidden="true">✉️</span> sudeepsh19@gmail.com
-          </a>
-          <a href="https://t.me/+918050667825" target="_blank" rel="noopener noreferrer" class="contact-link">
-            <span aria-hidden="true">✈️</span> Telegram: 8050667825
-          </a>
-        </div>
-        <span class="contact-strip-note">VTU Student Hub &bull; Notes, PYQs, SGPA Calculator &amp; Daily Updates</span>
+  <!-- TOP BAR: Logo | Scheme/Branch/Sem Selector | Search -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand" aria-label="Back to AllInOne Engg Store">
+        <span class="brand-icon" aria-hidden="true">VP</span>
+        <span class="brand-text">
+          <strong>VTU Pulse &amp; Notes</strong>
+          <span>by AllInOne Engg &larr; Store</span>
+        </span>
+      </a>
+
+      <div class="selectors-group" aria-label="Scheme, Branch and Semester selectors">
+        <label class="sel-wrap">
+          <span>Scheme</span>
+          <select id="selScheme" aria-label="Select Scheme">
+            <option value="2022">2022</option>
+            <option value="2025">2025</option>
+            <option value="2018">2018</option>
+          </select>
+        </label>
+        <label class="sel-wrap">
+          <span>Branch</span>
+          <select id="selBranch" aria-label="Select Branch">
+            <option value="CSE">CSE</option>
+            <option value="ISE">ISE</option>
+            <option value="ECE">ECE</option>
+            <option value="ME">ME</option>
+            <option value="CV">CV</option>
+          </select>
+        </label>
+        <label class="sel-wrap">
+          <span>Sem</span>
+          <select id="selSem" aria-label="Select Semester">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="search-wrap" role="search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="globalSearch" placeholder="Search subjects, codes, circulars, PYQs..." aria-label="Search updates and notes" />
+      </div>
+
+      <div class="topbar-right">
+        <a href="index.html" class="btn-ghost">Projects Store</a>
+        <a href="index.html#swamijiSection" class="swamiji-mini" title="With Blessings of Sri Siddharoodha Swamiji">
+          <img src="images/swamiji.webp" alt="Sri Siddharoodha Swamiji" width="34" height="34" />
+        </a>
       </div>
     </div>
-
-    <div class="header-main">
-      <div class="container header-inner">
-        <a href="index.html" class="brand-logo" aria-label="AllInOne Engg Home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-              <rect x="2" y="2" width="28" height="28" rx="7" fill="#FFE500" />
-              <rect x="9" y="9" width="14" height="14" rx="2.5" stroke="#172337" stroke-width="2.2" fill="#FFFFFF" />
-              <circle cx="16" cy="16" r="2.6" fill="#2874F0" />
-              <path d="M12 4V9M16 4V9M20 4V9M12 23V28M16 23V28M20 23V28M4 12H9M4 16H9M4 20H9M23 12H28M23 16H28M23 20H28" stroke="#172337" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </span>
-          <span class="brand-text">
-            <span class="brand-name">AllInOne <strong>Engg</strong></span>
-            <span class="brand-sub">Explore <span class="brand-plus">VTU Hub</span></span>
-          </span>
-        </a>
-
-        <div class="vtu-search-wrap">
-          <input
-            type="search"
-            id="vtuSearchInput"
-            class="search-input vtu-search-input"
-            placeholder="Search branch (CSE, ECE, AIML), 2022/2025 scheme, notes, PYQs..."
-            autocomplete="off"
-            aria-label="Search VTU notes and question papers"
-          />
-        </div>
-
-        <div class="header-actions">
-          <a
-            href="https://wa.me/918050667825?text=Hi%20AllInOne%20Engg%2C%20I%20need%20VTU%20notes%20or%20a%20previous%20year%20question%20paper."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-whatsapp-header"
-            aria-label="Request Notes on WhatsApp"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.38 1.29-1.91 1.37-.49.07-1.1.1-1.78-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.09.99-2.37.26-.29.57-.36.76-.36.19 0 .38 0 .54.01.17.01.41-.07.64.49.24.58.81 1.99.88 2.13.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.29.14.48.21.55.33.07.12.07.69-.17 1.37z" />
-            </svg>
-            <span class="wa-label">Request Notes</span>
-          </a>
-
-          <div class="header-quick-pills" aria-label="Primary sections">
-            <a href="index.html#catalogSection" class="header-pill-link">Projects</a>
-            <span class="header-pill-sep" aria-hidden="true">:</span>
-            <a href="#notesSection" class="header-pill-link">Notes</a>
-            <span class="header-pill-sep" aria-hidden="true">:</span>
-            <a href="#updatesSection" class="header-pill-link">VTU Updates</a>
-          </div>
-
-          <a href="index.html#swamijiSection" class="header-swamiji-frame" title="With Blessings of Sri Siddharoodha Swamiji" aria-label="About Sri Siddharoodha Swamiji">
-            <img src="images/swamiji.webp" alt="Sri Siddharoodha Swamiji" class="header-swamiji-img" width="40" height="40" />
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Two-Page Navigation Bar -->
-    <nav class="quick-filter-bar" aria-label="Site navigation">
-      <div class="container quick-filter-inner">
-        <a href="index.html" class="quick-filter-link">
-          &#128722; Projects &amp; Kits Store
-        </a>
-        <a href="vtu.html" class="quick-filter-link active">
-          &#128218; VTU Notes &amp; PYQs
-        </a>
-        <span class="qf-divider" aria-hidden="true"></span>
-        <a href="#notesSection" class="quick-filter-link">Branch Hubs</a>
-        <a href="#pyqSection" class="quick-filter-link">PYQs &amp; Model Papers</a>
-        <a href="#sgpaSection" class="quick-filter-link">SGPA Calculator</a>
-        <a href="#updatesSection" class="quick-filter-link">Daily VTU Updates</a>
-        <a href="index.html#swamijiSection" class="quick-filter-link">Swamiji</a>
-        <a href="index.html#aboutSection" class="quick-filter-link qf-about-link">About Us</a>
-      </div>
-    </nav>
   </header>
 
-  <main class="main-content">
-    <!-- Modern VTUAdda-Style Hero & Quick-Action Tiles -->
-    <section class="vtu-modern-hero" aria-label="VTU Academic Hub">
-      <div class="container">
-        <div class="vtu-modern-hero-inner">
-          <div class="vtu-hero-badge-row">
-            <span class="vtu-pill-tag">2022 &amp; 2025 SCHEME</span>
-            <span class="vtu-pill-tag vtu-pill-soft">Open-Access Student Hub</span>
-          </div>
-          <h1>Everything VTU Students Need — All in One Clean Hub</h1>
-          <p>
-            Module-wise Notes (M1&ndash;M5), Previous Year Question Papers, Official Model Papers, Lab Manuals, Syllabus, SGPA Calculator &amp; Daily VTU Circulars.
-          </p>
-
-          <div class="vtu-quick-tiles">
-            <a href="#notesSection" class="vtu-tile tile-blue">
-              <span class="vtu-tile-icon" aria-hidden="true">📘</span>
-              <div>
-                <strong>Module Notes</strong>
-                <span>M1&ndash;M5 &bull; All Branches</span>
-              </div>
-            </a>
-            <a href="#pyqSection" class="vtu-tile tile-purple">
-              <span class="vtu-tile-icon" aria-hidden="true">📄</span>
-              <div>
-                <strong>Question Papers</strong>
-                <span>Past SEE Exams (PYQs)</span>
-              </div>
-            </a>
-            <a href="#sgpaSection" class="vtu-tile tile-green">
-              <span class="vtu-tile-icon" aria-hidden="true">🧮</span>
-              <div>
-                <strong>SGPA Calculator</strong>
-                <span>Instant Grade Compute</span>
-              </div>
-            </a>
-            <a href="#updatesSection" class="vtu-tile tile-orange">
-              <span class="vtu-tile-icon" aria-hidden="true">🔔</span>
-              <div>
-                <strong>Daily Updates</strong>
-                <span>Circulars &amp; Results</span>
-              </div>
-            </a>
-          </div>
-
-          <div class="vtu-scheme-bar" id="schemeSwitchBar" role="group" aria-label="Select VTU Scheme">
-            <span class="scheme-label">Active Scheme:</span>
-            <button type="button" class="scheme-chip active" data-scheme-select="all">All Schemes</button>
-            <button type="button" class="scheme-chip" data-scheme-select="2022">2022 Scheme (NEP)</button>
-            <button type="button" class="scheme-chip" data-scheme-select="2025">2025 Scheme (Latest)</button>
-            <button type="button" class="scheme-chip" data-scheme-select="2018">2018 Scheme (CBCS)</button>
-          </div>
+  <!-- HERO: Quick Jump ("Notes", "Updates", "24h Triage") -->
+  <section class="hero-strip">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-title-group">
+          <h1 id="heroScopeTitle">VTU 2022 Scheme &bull; CSE &bull; Semester 4</h1>
+          <p>Live URL-synced workspace for module-wise notes (M1&ndash;M5), official circulars, PYQs, and lab prep.</p>
+        </div>
+        <div class="quick-jump">
+          <button type="button" class="qj-btn" id="qjNotesBtn">&#128218; Notes</button>
+          <button type="button" class="qj-btn" id="qjUpdatesBtn">&#128276; Updates</button>
+          <button type="button" class="qj-btn triage-btn" id="qjTriageBtn" aria-pressed="false">&#9889; 24h Triage</button>
         </div>
       </div>
-    </section>
-
-    <!-- SECTION 1: BRANCH HUBS (VTU NOTES) -->
-    <section class="vtu-section" id="notesSection" aria-labelledby="notesHeading">
-      <div class="container">
-        <div class="vtu-section-header">
-          <div>
-            <span class="about-eyebrow">SECTION 1 &bull; BRANCH HUBS</span>
-            <h2 id="notesHeading">Explore VTU Notes by Engineering Branch</h2>
-            <p>Clean module-wise notes (M1&ndash;M5), lab manuals, handwritten PDFs, PPTs, and syllabus across every VTU stream.</p>
-          </div>
-          <div class="vtu-filter-pills" id="notesBranchPills">
-            <button type="button" class="cat-pill active" data-branch="all">All Branches</button>
-            <button type="button" class="cat-pill" data-branch="first-year">1st Year</button>
-            <button type="button" class="cat-pill" data-branch="cse">CSE / ISE</button>
-            <button type="button" class="cat-pill" data-branch="aiml">AI &amp; ML</button>
-            <button type="button" class="cat-pill" data-branch="ece">ECE</button>
-            <button type="button" class="cat-pill" data-branch="eee">EEE</button>
-            <button type="button" class="cat-pill" data-branch="mech">Mechanical</button>
-            <button type="button" class="cat-pill" data-branch="civil">Civil</button>
-          </div>
-        </div>
-
-        <div class="branch-hub-grid" id="notesGrid">
-          <!-- 1st Year -->
-          <article class="branch-card branch-blue" data-branch="first-year" data-search="first year physics chemistry cycle sem 1 sem 2 maths applied physics chemistry pop c programming caed idt">
-            <div class="branch-card-head">
-              <span class="branch-icon" aria-hidden="true">🎓</span>
-              <div>
-                <span class="branch-sem">Sem 1 &amp; 2 &bull; All Streams</span>
-                <h3>First Year (P / C Cycle)</h3>
-              </div>
-            </div>
-            <p>Maths, Applied Physics, Applied Chemistry, POP/C Programming, CAED, Electronics, Electrical, Constitution &amp; IDT.</p>
-            <div class="branch-tags">
-              <span>M1&ndash;M5 Notes</span><span>Lab Manuals</span><span>Model Sets</span>
-            </div>
-            <div class="branch-links">
-              <a href="https://vtuadda.com/" target="_blank" rel="noopener noreferrer" class="btn-branch-primary">Open on VTU Adda</a>
-              <a href="https://vtusync.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU Sync</a>
-              <a href="https://futurewell.co.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">FutureWell</a>
-            </div>
-          </article>
-
-          <!-- CSE -->
-          <article class="branch-card branch-indigo" data-branch="cse" data-search="cse computer science engineering sem 3 4 5 6 7 8 dsa os dbms cn java python algorithms">
-            <div class="branch-card-head">
-              <span class="branch-icon" aria-hidden="true">💻</span>
-              <div>
-                <span class="branch-sem">Sem 3 &ndash; 8</span>
-                <h3>Computer Science (CSE)</h3>
-              </div>
-            </div>
-            <p>Data Structures, ADA, Operating Systems, DBMS, Computer Networks, Java, Python, Software Engg &amp; Cloud.</p>
-            <div class="branch-tags">
-              <span>M1&ndash;M5 Notes</span><span>Lab Programs</span><span>VIMP</span>
-            </div>
-            <div class="branch-links">
-              <a href="https://vtuadda.com/" target="_blank" rel="noopener noreferrer" class="btn-branch-primary">Open on VTU Adda</a>
-              <a href="https://vtudeveloper.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU Dev</a>
-              <a href="https://vtucircle.com" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU Circle</a>
-            </div>
-          </article>
-
-          <!-- ISE -->
-          <article class="branch-card branch-teal" data-branch="cse" data-search="ise information science engineering web dev dbms cn os cloud security java">
-            <div class="branch-card-head">
-              <span class="branch-icon" aria-hidden="true">🌐</span>
-              <div>
-                <span class="branch-sem">Sem 3 &ndash; 8</span>
-                <h3>Information Science (ISE)</h3>
-              </div>
-            </div>
-            <p>Web Technology, Software Testing, DBMS, Computer Networks, Operating Systems, File Structures &amp; Security.</p>
-            <div class="branch-tags">
-              <span>PDF Notes</span><span>PPT Slides</span><span>PYQs</span>
-            </div>
-            <div class="branch-links">
-              <a href="https://vtuadda.com/" target="_blank" rel="noopener noreferrer" class="btn-branch-primary">Open on VTU Adda</a>
-              <a href="https://vtusync.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU Sync</a>
-              <a href="https://vtucircle.com" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU Circle</a>
-            </div>
-          </article>
-
-          <!-- AI & ML -->
-          <article class="branch-card branch-purple" data-branch="aiml" data-search="ai ml aiml artificial intelligence machine learning data science nlp deep learning python">
-            <div class="branch-card-head">
-              <span class="branch-icon" aria-hidden="true">🤖</span>
-              <div>
-                <span class="branch-sem">Sem 3 &ndash; 8</span>
-                <h3>AI &amp; Machine Learning</h3>
-              </div>
-            </div>
-            <p>Machine Learning, Deep Learning, NLP, Big Data Analytics, Computer Vision, Neural Networks &amp; Python Labs.</p>
-            <div class="branch-tags">
-              <span>Module PDFs</span><span>Lab Manuals</span><span>PYQs</span>
-            </div>
-            <div class="branch-links">
-              <a href="https://vtuadda.com/" target="_blank" rel="noopener noreferrer" class="btn-branch-primary">Open on VTU Adda</a>
-              <a href="https://vtudeveloper.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU Dev</a>
-              <a href="https://vtusync.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU Sync</a>
-            </div>
-          </article>
-
-          <!-- ECE -->
-          <article class="branch-card branch-orange" data-branch="ece" data-search="ece electronics communication vlsi dsp embedded microcontrollers signals analog digital network">
-            <div class="branch-card-head">
-              <span class="branch-icon" aria-hidden="true">📡</span>
-              <div>
-                <span class="branch-sem">Sem 3 &ndash; 8</span>
-                <h3>Electronics &amp; Comm. (ECE)</h3>
-              </div>
-            </div>
-            <p>Digital Electronics, Network Analysis, Analog Circuits, Signals &amp; Systems, DSP, VLSI, Microcontrollers &amp; IoT.</p>
-            <div class="branch-tags">
-              <span>M1&ndash;M5 Notes</span><span>Solved Sets</span><span>Labs</span>
-            </div>
-            <div class="branch-links">
-              <a href="https://vtuadda.com/" target="_blank" rel="noopener noreferrer" class="btn-branch-primary">Open on VTU Adda</a>
-              <a href="https://vtudeveloper.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU Dev</a>
-              <a href="https://vtugo.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU GO</a>
-            </div>
-          </article>
-
-          <!-- EEE -->
-          <article class="branch-card branch-amber" data-branch="eee" data-search="eee electrical electronics power systems transformers machines control circuits high voltage">
-            <div class="branch-card-head">
-              <span class="branch-icon" aria-hidden="true">⚡</span>
-              <div>
-                <span class="branch-sem">Sem 3 &ndash; 8</span>
-                <h3>Electrical &amp; Electronics (EEE)</h3>
-              </div>
-            </div>
-            <p>Circuit Analysis, Transformers &amp; Generators, Power Systems, Control Systems, Power Electronics &amp; Drives.</p>
-            <div class="branch-tags">
-              <span>M1&ndash;M5 Notes</span><span>Formulas</span><span>PYQs</span>
-            </div>
-            <div class="branch-links">
-              <a href="https://vtusync.in" target="_blank" rel="noopener noreferrer" class="btn-branch-primary">VTU Sync Notes</a>
-              <a href="https://vtugo.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU GO</a>
-              <a href="https://vtucircle.com" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU Circle</a>
-            </div>
-          </article>
-
-          <!-- Mechanical -->
-          <article class="branch-card branch-red" data-branch="mech" data-search="mechanical thermodynamics fluid mechanics machine design manufacturing heat transfer cad cam">
-            <div class="branch-card-head">
-              <span class="branch-icon" aria-hidden="true">⚙️</span>
-              <div>
-                <span class="branch-sem">Sem 3 &ndash; 8</span>
-                <h3>Mechanical Engineering</h3>
-              </div>
-            </div>
-            <p>Thermodynamics, Fluid Mechanics, Mechanics of Materials, Manufacturing, Machine Design, Heat Transfer &amp; CAD.</p>
-            <div class="branch-tags">
-              <span>M1&ndash;M5 Notes</span><span>Lab Manuals</span><span>PYQs</span>
-            </div>
-            <div class="branch-links">
-              <a href="https://vtuadda.com/" target="_blank" rel="noopener noreferrer" class="btn-branch-primary">Open on VTU Adda</a>
-              <a href="https://vtusync.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU Sync</a>
-              <a href="https://vtugo.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU GO</a>
-            </div>
-          </article>
-
-          <!-- Civil -->
-          <article class="branch-card branch-green" data-branch="civil" data-search="civil structural analysis surveying concrete geotechnical hydraulics transportation environment">
-            <div class="branch-card-head">
-              <span class="branch-icon" aria-hidden="true">🏗️</span>
-              <div>
-                <span class="branch-sem">Sem 3 &ndash; 8</span>
-                <h3>Civil Engineering</h3>
-              </div>
-            </div>
-            <p>Strength of Materials, Surveying, Structural Analysis, Concrete Tech, Geotechnical, Hydraulics &amp; Highway Engg.</p>
-            <div class="branch-tags">
-              <span>Module PDFs</span><span>Design Codes</span><span>PYQs</span>
-            </div>
-            <div class="branch-links">
-              <a href="https://vtusync.in" target="_blank" rel="noopener noreferrer" class="btn-branch-primary">VTU Sync Notes</a>
-              <a href="https://vtugo.in" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU GO</a>
-              <a href="https://vtucircle.com" target="_blank" rel="noopener noreferrer" class="btn-branch-sub">VTU Circle</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: PYQs, MODEL PAPERS, LAB MANUALS & SYLLABUS -->
-    <section class="vtu-section vtu-pyq-section" id="pyqSection" aria-labelledby="pyqHeading">
-      <div class="container">
-        <div class="vtu-section-header">
-          <div>
-            <span class="about-eyebrow">SECTION 2 &bull; EXAM PREPARATION</span>
-            <h2 id="pyqHeading">Question Papers (PYQs), Model Papers &amp; Syllabus</h2>
-            <p>Filter past semester exam papers, official model sets, and solved question banks by VTU scheme.</p>
-          </div>
-          <div class="vtu-filter-pills" id="pyqSchemePills">
-            <button type="button" class="cat-pill active" data-scheme="all">All</button>
-            <button type="button" class="cat-pill" data-scheme="2022">2022 Scheme</button>
-            <button type="button" class="cat-pill" data-scheme="2025">2025 Scheme</button>
-            <button type="button" class="cat-pill" data-scheme="2018">2018 Scheme</button>
-            <button type="button" class="cat-pill" data-scheme="model">Model Papers</button>
-          </div>
-        </div>
-
-        <div class="vtu-grid" id="pyqGrid">
-          <article class="vtu-card" data-scheme="model" data-search="official vtu model question papers blueprint ug pg 2022 2025 2018 scheme">
-            <span class="card-badge badge-bestseller">Official VTU</span>
-            <h3>Official Model Question Papers</h3>
-            <p>Cross-check official exam blueprints, Bloom's taxonomy distribution, and updated marking schemes straight from VTU.</p>
-            <div class="vtu-link-group">
-              <a href="https://vtu.ac.in" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">Open vtu.ac.in</a>
-              <a href="https://vtuadda.com/" target="_blank" rel="noopener noreferrer" class="btn-details btn-sm">VTU Adda Sets</a>
-            </div>
-          </article>
-
-          <article class="vtu-card" data-scheme="2022" data-search="2022 scheme nep previous year question papers pyqfinder cse ece eee mech civil">
-            <span class="card-badge badge-kit">2022 Scheme</span>
-            <h3>2022 Scheme PYQs (All Branches)</h3>
-            <p>Semester-End Exam (SEE) question papers organized by course code and exam cycle (Dec/Jan &amp; Jun/Jul sessions).</p>
-            <div class="vtu-link-group">
-              <a href="https://vtuadda.com/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">VTU Adda PYQs</a>
-              <a href="https://vtusync.in" target="_blank" rel="noopener noreferrer" class="btn-details btn-sm">PYQFinder</a>
-            </div>
-          </article>
-
-          <article class="vtu-card" data-scheme="2025" data-search="2025 scheme latest model papers question papers physics chemistry cycle">
-            <span class="card-badge badge-project">2025 Scheme</span>
-            <h3>2025 Scheme Papers &amp; Syllabus</h3>
-            <p>Latest curriculum syllabus copies, model question papers, and study notes tailored for newly admitted VTU batches.</p>
-            <div class="vtu-link-group">
-              <a href="https://vtuadda.com/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">VTU Adda 2025</a>
-              <a href="https://vtu.ac.in" target="_blank" rel="noopener noreferrer" class="btn-details btn-sm">VTU Official</a>
-            </div>
-          </article>
-
-          <article class="vtu-card" data-scheme="2018" data-search="2018 scheme cbcs old question papers solved papers backlog">
-            <span class="card-badge badge-component">2018 Scheme</span>
-            <h3>2018 Scheme Archive &amp; Backlogs</h3>
-            <p>Complete CBCS previous year question paper archive for repeated important questions and backlog exam preparation.</p>
-            <div class="vtu-link-group">
-              <a href="https://vtucircle.com" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">VTU Circle Archive</a>
-              <a href="https://vtudeveloper.in" target="_blank" rel="noopener noreferrer" class="btn-details btn-sm">VTU Dev</a>
-            </div>
-          </article>
-
-          <article class="vtu-card" data-scheme="model" data-search="lab manuals question banks video notes solved model papers">
-            <span class="card-badge badge-major">Labs &amp; VIMP</span>
-            <h3>Lab Manuals, Video Notes &amp; VIMP</h3>
-            <p>Verified lab programs, viva questions, video lecture playlists, and high-yield module question banks for every branch.</p>
-            <div class="vtu-link-group">
-              <a href="https://vtuadda.com/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">VTU Adda Labs</a>
-              <a href="https://vtudeveloper.in" target="_blank" rel="noopener noreferrer" class="btn-details btn-sm">Solved Papers</a>
-            </div>
-          </article>
-
-          <article class="vtu-card vtu-card-cta" data-scheme="all" data-search="request specific pdf notes question paper whatsapp telegram">
-            <span class="card-badge badge-bestseller">Direct Help</span>
-            <h3>Can't Find a Subject Code or Paper?</h3>
-            <p>Send your subject code &amp; semester on WhatsApp or Telegram — we'll help you locate the exact notes or PYQ.</p>
-            <div class="vtu-link-group">
-              <a href="https://wa.me/918050667825?text=Hi%20AllInOne%20Engg%2C%20please%20share%20VTU%20notes%20or%20PYQ%20for%20subject%20code%3A%20" target="_blank" rel="noopener noreferrer" class="btn-wa-card btn-sm">WhatsApp: 8050667825</a>
-              <a href="https://t.me/+918050667825" target="_blank" rel="noopener noreferrer" class="btn-telegram-footer btn-sm">Telegram</a>
-            </div>
-          </article>
-        </div>
-
-        <p class="vtu-empty-msg" id="vtuEmptyMsg" hidden>No matching VTU notes or question papers found for your filter.</p>
-      </div>
-    </section>
-
-    <!-- SECTION 3: INTERACTIVE VTU SGPA CALCULATOR -->
-    <section class="vtu-section" id="sgpaSection" aria-labelledby="sgpaHeading">
-      <div class="container">
-        <div class="sgpa-card">
-          <div class="sgpa-head">
-            <div>
-              <span class="about-eyebrow">BUILT-IN STUDENT TOOL</span>
-              <h2 id="sgpaHeading">VTU SGPA Calculator (2022 / 2025 Scheme)</h2>
-              <p>Enter each subject's credits and total marks (out of 100) to calculate your exact SGPA &amp; percentage instantly.</p>
-            </div>
-            <div class="sgpa-result-box" aria-live="polite">
-              <span class="sgpa-res-label">Your SGPA</span>
-              <strong id="sgpaValue">0.00</strong>
-              <span class="sgpa-pct" id="sgpaPercent">0.0%</span>
-            </div>
-          </div>
-
-          <div class="sgpa-rows" id="sgpaRows"></div>
-
-          <div class="sgpa-actions">
-            <button type="button" class="btn-details btn-sm" id="addSgpaRowBtn">+ Add Subject</button>
-            <button type="button" class="btn-details btn-sm" id="resetSgpaBtn">Reset</button>
-            <span class="sgpa-note">VTU Scale: &ge;90=10 &bull; 80-89=9 &bull; 70-79=8 &bull; 60-69=7 &bull; 55-59=6 &bull; 50-54=5 &bull; 40-49=4 &bull; &lt;40=0</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: DAILY VTU UPDATES & OFFICIAL CIRCULARS -->
-    <section class="vtu-section vtu-updates-section" id="updatesSection" aria-labelledby="updatesHeading">
-      <div class="container">
-        <div class="vtu-section-header">
-          <div>
-            <span class="about-eyebrow">SECTION 4 &bull; DAILY OFFICIAL FEED</span>
-            <h2 id="updatesHeading">VTU Daily Updates, Circulars &amp; Notices</h2>
-            <p>Check important daily announcements straight from official VTU portals — exam timetables, revised dates, circulars, results, and revaluation alerts.</p>
-          </div>
-          <div class="updates-live-bar">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>Official VTU Sources &bull; Always cross-verify on <strong>vtu.ac.in</strong></span>
-          </div>
-        </div>
-
-        <div class="updates-grid">
-          <article class="update-card">
-            <div class="update-card-top">
-              <span class="card-badge badge-major">Circulars</span>
-              <span class="update-freq">Updated Daily</span>
-            </div>
-            <h3>Official Circulars &amp; Notifications</h3>
-            <p>Administrative notices, exam fee extensions, attendance rules, project submission circulars, and university announcements published daily by VTU.</p>
-            <a href="https://vtu.ac.in/en/circulars-notifications/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
-              View Live Circulars
-            </a>
-          </article>
-
-          <article class="update-card">
-            <div class="update-card-top">
-              <span class="card-badge badge-kit">Exams</span>
-              <span class="update-freq">Timetables &amp; Schedules</span>
-            </div>
-            <h3>Exam Timetables &amp; Revised Dates</h3>
-            <p>Dec/Jan &amp; June/July Semester-End Examination (SEE) timetables, lab exam guidelines, postponed paper notices, and hall-ticket instructions.</p>
-            <a href="https://vtu.ac.in/en/examination/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
-              Open Exam Section
-            </a>
-          </article>
-
-          <article class="update-card">
-            <div class="update-card-top">
-              <span class="card-badge badge-bestseller">Results</span>
-              <span class="update-freq">Live Portal</span>
-            </div>
-            <h3>VTU Results &amp; Revaluation</h3>
-            <p>Check regular UG/PG semester results, photocopy application dates, revaluation notifications, and updated grade cards using your USN.</p>
-            <a href="https://results.vtu.ac.in" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
-              Check results.vtu.ac.in
-            </a>
-          </article>
-
-          <article class="update-card">
-            <div class="update-card-top">
-              <span class="card-badge badge-project">Calendar</span>
-              <span class="update-freq">Academic Schedule</span>
-            </div>
-            <h3>Academic Calendar &amp; Syllabus</h3>
-            <p>Semester commencement dates, internal assessment (IA) windows, practical exam timelines, and official 2022/2025 scheme syllabus copies.</p>
-            <a href="https://vtu.ac.in" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
-              Open Academic Portal
-            </a>
-          </article>
-        </div>
-
-        <div class="updates-alert-banner">
-          <div>
-            <strong>Want Daily VTU Circulars &amp; Exam Alerts on Your Phone?</strong>
-            <span>Message us on WhatsApp or Telegram with your Branch &amp; Semester to receive important VTU updates directly.</span>
-          </div>
-          <div class="updates-alert-actions">
-            <a href="https://wa.me/918050667825?text=Hi%20AllInOne%20Engg%2C%20please%20add%20me%20for%20daily%20VTU%20updates%20and%20circulars." target="_blank" rel="noopener noreferrer" class="btn-wa-card btn-sm">
-              Join via WhatsApp
-            </a>
-            <a href="https://t.me/+918050667825" target="_blank" rel="noopener noreferrer" class="btn-telegram-footer btn-sm">
-              Telegram: 8050667825
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-col">
-        <h4>AllInOne Engg</h4>
-        <p>Engineering mini projects, major projects, DIY kits, components, and free VTU academic notes, PYQs &amp; daily updates for students across Karnataka.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Pages</h4>
-        <ul>
-          <li><a href="index.html" class="footer-link-btn" style="display:inline-block;">Projects &amp; Kits Store</a></li>
-          <li><a href="vtu.html" class="footer-link-btn" style="display:inline-block;">VTU Notes &amp; PYQs</a></li>
-          <li><a href="index.html#swamijiSection" class="footer-link-btn" style="display:inline-block;">Sri Siddharoodha Swamiji</a></li>
-          <li><a href="index.html#aboutSection" class="footer-link-btn" style="display:inline-block;">About Us &amp; Founder</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Quick VTU Links</h4>
-        <ul>
-          <li><a href="#notesSection" class="footer-link-btn" style="display:inline-block;">Branch Hubs (Notes)</a></li>
-          <li><a href="#pyqSection" class="footer-link-btn" style="display:inline-block;">PYQs &amp; Model Papers</a></li>
-          <li><a href="#sgpaSection" class="footer-link-btn" style="display:inline-block;">SGPA Calculator</a></li>
-          <li><a href="#updatesSection" class="footer-link-btn" style="display:inline-block;">Daily VTU Updates</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Contact Us</h4>
-        <ul class="footer-contact-list">
-          <li><strong>Phone / Call:</strong> <a href="tel:+918050667825">8050667825</a></li>
-          <li><strong>WhatsApp:</strong> <a href="https://wa.me/918050667825" target="_blank" rel="noopener noreferrer">+91 80506 67825</a></li>
-          <li><strong>Email:</strong> <a href="mailto:sudeepsh19@gmail.com">sudeepsh19@gmail.com</a></li>
-          <li><strong>Telegram:</strong> <a href="https://t.me/+918050667825" target="_blank" rel="noopener noreferrer">8050667825</a></li>
-        </ul>
+      <div class="triage-banner" id="triageBanner" hidden>
+        <span><strong>24h Exam Triage ON:</strong> Highlighting high-weightage modules, key formulas, repeated PYQs &amp; urgent deadlines.</span>
+        <button type="button" class="btn-xs" id="triageOffBtn">Turn Off</button>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <span>&copy; 2026 AllInOne Engg. Built for Engineering Students &amp; Makers.</span>
-        <span>Phone: 8050667825 &bull; Email: sudeepsh19@gmail.com &bull; Telegram: 8050667825</span>
+  </section>
+
+  <!-- Mobile Segmented Tabs -->
+  <nav class="mobile-tabs" aria-label="Workspace sections">
+    <button type="button" class="m-tab active" data-mtab="notes">Notes</button>
+    <button type="button" class="m-tab" data-mtab="updates">Updates</button>
+    <button type="button" class="m-tab" data-mtab="tools">Tools</button>
+  </nav>
+
+  <!-- SPLIT WORKSPACE: VTU UPDATES (Left ~38%) | VTU NOTES HUB (Right ~62%) -->
+  <main class="workspace">
+    <div class="container">
+      <div class="split-grid">
+        <!-- LEFT: VTU UPDATES -->
+        <section class="panel" id="updatesPanel" aria-labelledby="updatesTitle">
+          <div class="panel-head">
+            <h2 id="updatesTitle">VTU Updates <span class="count-pill" id="updatesCount">0</span></h2>
+            <a href="https://vtu.ac.in/en/circulars-notifications/" target="_blank" rel="noopener noreferrer" class="btn-xs">Official Feed &#8599;</a>
+          </div>
+          <div class="panel-body">
+            <div class="chips-row" id="updateFilterChips" role="group" aria-label="Filter updates">
+              <button type="button" class="chip active" data-ucat="All">All</button>
+              <button type="button" class="chip" data-ucat="Results">Results</button>
+              <button type="button" class="chip" data-ucat="TT">TT</button>
+              <button type="button" class="chip" data-ucat="Circular">Circular</button>
+              <button type="button" class="chip" data-ucat="Revaluation">Revaluation</button>
+              <button type="button" class="chip" data-ucat="Deadlines">Deadlines</button>
+            </div>
+            <div class="updates-list" id="updatesList"></div>
+          </div>
+        </section>
+
+        <!-- RIGHT: VTU NOTES HUB -->
+        <section class="panel" id="notesPanel" aria-labelledby="notesTitle">
+          <div class="panel-head">
+            <h2 id="notesTitle">VTU Notes Hub <span class="count-pill" id="notesCount">0</span></h2>
+            <span class="subj-meta" id="notesSubtitle">Module-wise M1&ndash;M5</span>
+          </div>
+          <div class="panel-body">
+            <div class="subjects-grid" id="subjectsList"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER: Unofficial vs Official Disclaimer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Unofficial Student Companion:</strong> VTU Pulse &amp; Notes is built by AllInOne Engg for quick study navigation. Always verify final circulars, exam timetables, and results on official portals (<a href="https://vtu.ac.in" target="_blank" rel="noopener noreferrer">vtu.ac.in</a> &bull; <a href="https://results.vtu.ac.in" target="_blank" rel="noopener noreferrer">results.vtu.ac.in</a>).
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Projects Store</a>
+        <a href="https://wa.me/918050667825" target="_blank" rel="noopener noreferrer">WhatsApp: 8050667825</a>
+        <a href="https://t.me/+918050667825" target="_blank" rel="noopener noreferrer">Telegram: 8050667825</a>
+        <button type="button" class="btn-xs" id="openTypesBtn">API Types</button>
       </div>
     </div>
   </footer>
 
+  <!-- BOTTOM UTILITY STRIP -->
+  <div class="utility-strip" role="region" aria-label="Student utility tools">
+    <div class="container utility-inner">
+      <div class="utility-btns">
+        <button type="button" class="util-btn" id="openSgpaBtn">&#129518; SGPA Calc</button>
+        <button type="button" class="util-btn" id="openTrackerBtn">&#9989; Syllabus Tracker (<span id="utilTrackerPct">0%</span>)</button>
+        <button type="button" class="util-btn" id="openLabVaultBtn">&#128295; Lab Vault</button>
+        <button type="button" class="util-btn" id="openQueueBtn">&#128274; Sync Queue</button>
+      </div>
+      <span class="util-meta">Shortcut: Ctrl+Shift+M for Admin Queue</span>
+    </div>
+  </div>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- PDF Preview / Download Modal -->
+  <div class="modal" id="pdfModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="pdfModalTitle">Module Preview</h3>
+          <p id="pdfModalMeta"></p>
+        </div>
+        <button type="button" class="close-btn" data-close>&times;</button>
+      </div>
+      <div class="modal-body" id="pdfModalBody"></div>
+    </div>
+  </div>
+
+  <!-- PYQ / Lab Drawer -->
+  <aside class="drawer" id="infoDrawer" role="dialog" aria-modal="true" hidden>
+    <div class="modal-head">
+      <div>
+        <h3 id="drawerTitle">Resources</h3>
+        <p id="drawerSub"></p>
+      </div>
+      <button type="button" class="close-btn" data-close>&times;</button>
+    </div>
+    <div class="modal-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Report Outdated / Broken Modal -->
+  <div class="modal" id="reportModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <div>
+          <h3>Report Outdated / Broken Link</h3>
+          <p id="reportSubjectMeta"></p>
+        </div>
+        <button type="button" class="close-btn" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="reportForm">
+          <div class="field">
+            <label for="reportIssueType">Issue Type</label>
+            <select id="reportIssueType">
+              <option value="Broken PDF Link">Broken PDF Link</option>
+              <option value="Outdated Syllabus / Scheme">Outdated Syllabus / Scheme</option>
+              <option value="Wrong Subject Code">Wrong Subject Code</option>
+              <option value="Missing Module">Missing Module</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reportNote">Details</label>
+            <textarea id="reportNote" rows="3" placeholder="Tell us which module or link has the issue..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Submit Report</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SGPA Calculator Modal -->
+  <div class="modal" id="sgpaModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>VTU SGPA Calculator</h3>
+          <p>2022 / 2025 / 2018 CBCS &amp; NEP grading scale</p>
+        </div>
+        <button type="button" class="close-btn" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="sgpa-summary">
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);">Estimated SGPA</div>
+            <strong id="sgpaVal">0.00</strong>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.78rem;color:var(--text-secondary);">Approx. Percentage</div>
+            <strong id="sgpaPct" style="font-size:1.15rem;color:var(--text);">0.0%</strong>
+          </div>
+        </div>
+        <div id="sgpaRows"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button type="button" class="btn-xs" id="sgpaAddRowBtn">+ Add Subject</button>
+          <button type="button" class="btn-xs" id="sgpaResetBtn">Reset</button>
+        </div>
+        <p style="margin:12px 0 0;font-size:0.75rem;color:var(--text-muted);">
+          Disclaimer: Estimate only. Always verify official SGPA/CGPA on <a href="https://results.vtu.ac.in" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">results.vtu.ac.in</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Syllabus Tracker Modal -->
+  <div class="modal" id="trackerModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>Syllabus Completion Tracker</h3>
+          <p>Progress auto-saves in your browser (localStorage)</p>
+        </div>
+        <button type="button" class="close-btn" data-close>&times;</button>
+      </div>
+      <div class="modal-body" id="trackerBody"></div>
+    </div>
+  </div>
+
+  <!-- Lab Vault Modal -->
+  <div class="modal" id="labVaultModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>Lab Vault — Experiments &amp; Viva Q&amp;A</h3>
+          <p id="labVaultMeta"></p>
+        </div>
+        <button type="button" class="close-btn" data-close>&times;</button>
+      </div>
+      <div class="modal-body" id="labVaultBody"></div>
+    </div>
+  </div>
+
+  <!-- Passcode Gate for Manual Queue -->
+  <div class="modal" id="queueAuthModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <div>
+          <h3>Admin Queue Access</h3>
+          <p>Enter passcode to manage manual entries &amp; official sync queue</p>
+        </div>
+        <button type="button" class="close-btn" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="queueAuthForm">
+          <div class="field">
+            <label for="queuePassInput">Passcode</label>
+            <input type="password" id="queuePassInput" placeholder="Enter owner passcode" required />
+            <div class="err-text" id="queueAuthErr"></div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Unlock Queue</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Updates + Official Sync Queue Modal -->
+  <div class="modal" id="queueModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div>
+          <h3>Manual Updates &amp; Official VTU Sync Queue</h3>
+          <p>Auto-classifies Update vs Note, checks duplicates, and publishes to localStorage</p>
+        </div>
+        <button type="button" class="close-btn" data-close>&times;</button>
+      </div>
+      <div class="modal-body queue-grid">
+        <div>
+          <h4 style="margin:0 0 10px;font-size:0.94rem;">Paste Forward / Manual Entry</h4>
+          <form id="manualEntryForm">
+            <div class="field">
+              <label for="meText">Paste WhatsApp/Telegram Forward or Title</label>
+              <textarea id="meText" rows="3" placeholder="e.g. VTU 4th Sem Timetable revised - last date 12 Jan 2027..." required></textarea>
+            </div>
+            <div class="field-row-2">
+              <div class="field">
+                <label for="meSource">Source Tag</label>
+                <select id="meSource">
+                  <option value="Official Link">Official Link</option>
+                  <option value="Community Forward">Community Forward</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="meDeadline">Deadline Date (optional)</label>
+                <input type="date" id="meDeadline" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="meUrl">Source URL (optional)</label>
+              <input type="url" id="meUrl" placeholder="https://vtu.ac.in/..." />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn-primary">Classify &amp; Add to Queue</button>
+              <button type="button" class="btn-xs" id="syncOfficialBtn">&#128260; Sync VTU Official Feed</button>
+            </div>
+            <div class="err-text" id="meFeedback" style="margin-top:6px;"></div>
+          </form>
+        </div>
+        <div>
+          <h4 style="margin:0 0 10px;font-size:0.94rem;">Pending Queue (<span id="queuePendingCount">0</span>)</h4>
+          <div id="queueList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TypeScript Payload Types Modal -->
+  <div class="modal" id="typesModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>TypeScript Payload Types</h3>
+          <p>Schema contract for VTU Pulse &amp; Notes API integration</p>
+        </div>
+        <button type="button" class="close-btn" data-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <pre class="code-pre">type VtuScheme = "2022" | "2025" | "2018";
+type VtuBranch = "CSE" | "ISE" | "ECE" | "ME" | "CV";
+type UpdateCategory = "Results" | "TT" | "Circular" | "Revaluation" | "Deadlines";
+type SourceType = "Official Link" | "Community Forward";
+
+interface VtuUpdate {
+  id: string;
+  title: string;
+  summary: string;
+  category: UpdateCategory;
+  timestamp: string;
+  pinned?: boolean;
+  urgent?: boolean;
+  sourceType: SourceType;
+  url: string;
+  branches: Array&lt;VtuBranch | "ALL"&gt;;
+  schemes: Array&lt;VtuScheme | "ALL"&gt;;
+  deadlineDate?: string; // ISO YYYY-MM-DD for .ics download
+}
+
+interface VtuSubject {
+  id: string;
+  code: string;
+  title: string;
+  scheme: VtuScheme;
+  branch: VtuBranch | "ALL";
+  sem: number;
+  credits: number;
+  lastUpdated: string;
+  totalPages: number;
+  totalSize: string;
+  modules: Array&lt;{
+    num: 1 | 2 | 3 | 4 | 5;
+    title: string;
+    pages: number;
+    sizeMb: number;
+    summary: string;
+    highWeightage?: boolean;
+    formulaHint: string;
+    repeatedPyq?: string;
+    pdfUrl: string;
+  }&gt;;
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
   <script>
     (function () {
-      var branchFilter = "all";
-      var schemeFilter = "all";
-      var searchInput = document.getElementById("vtuSearchInput");
-      var notesCards = document.querySelectorAll("#notesGrid .branch-card");
-      var pyqCards = document.querySelectorAll("#pyqGrid .vtu-card");
-      var emptyMsg = document.getElementById("vtuEmptyMsg");
+      "use strict";
 
-      function applyFilters() {
-        var q = (searchInput.value || "").trim().toLowerCase();
-        var visibleTotal = 0;
+      var LS_CUSTOM_UPDATES = "vtu_pulse_updates_v1";
+      var LS_CUSTOM_SUBJECTS = "vtu_pulse_subjects_v1";
+      var LS_QUEUE = "vtu_pulse_queue_v1";
+      var LS_TRACKER = "vtu_pulse_tracker_v1";
+      var LS_REPORTS = "vtu_pulse_reports_v1";
+      var SS_AUTH = "vtu_pulse_admin_v1";
+      var PASS_HASH = "c090ea8f"; // allinone2026
 
-        notesCards.forEach(function (card) {
-          var b = card.getAttribute("data-branch");
-          var hay = (card.getAttribute("data-search") + " " + card.textContent).toLowerCase();
-          var show = (branchFilter === "all" || b === branchFilter) && (!q || hay.indexOf(q) !== -1);
-          card.hidden = !show;
-          if (show) visibleTotal++;
+      // ---- Seed Updates ----
+      var SEED_UPDATES = [
+        {
+          id: "u-01",
+          title: "Dec/Jan SEE Final Examination Timetable Published (2022 & 2025 Scheme)",
+          summary: "Check revised morning/afternoon slot dates for Sem 1, 3, 5, and 7 examinations before hall ticket generation.",
+          category: "TT",
+          timestamp: "2h ago · Dec 27, 2026",
+          pinned: true,
+          urgent: true,
+          sourceType: "Official Link",
+          url: "https://vtu.ac.in/en/examination/",
+          branches: ["ALL"],
+          schemes: ["2022", "2025", "ALL"]
+        },
+        {
+          id: "u-02",
+          title: "Exam Fee Submission Deadline Extended (Without Penalty)",
+          summary: "Submit exam application forms through college portal before 5:00 PM on the deadline to avoid late fee charges.",
+          category: "Deadlines",
+          timestamp: "5h ago · Dec 27, 2026",
+          pinned: true,
+          urgent: true,
+          sourceType: "Official Link",
+          url: "https://vtu.ac.in/en/circulars-notifications/",
+          branches: ["ALL"],
+          schemes: ["ALL"],
+          deadlineDate: "2027-01-05"
+        },
+        {
+          id: "u-03",
+          title: "B.E. / B.Tech Revaluation & Photocopy Window Closing Soon",
+          summary: "Apply for answer script photocopy and revaluation via student portal for the recently announced semester results.",
+          category: "Revaluation",
+          timestamp: "1d ago · Dec 26, 2026",
+          pinned: false,
+          urgent: true,
+          sourceType: "Official Link",
+          url: "https://results.vtu.ac.in",
+          branches: ["ALL"],
+          schemes: ["2022", "2018", "ALL"],
+          deadlineDate: "2027-01-03"
+        },
+        {
+          id: "u-04",
+          title: "Even Semester Results Check Portal Active",
+          summary: "Regular and backlog grade cards can be verified using your USN on the official VTU results server.",
+          category: "Results",
+          timestamp: "2d ago · Dec 25, 2026",
+          pinned: false,
+          urgent: false,
+          sourceType: "Official Link",
+          url: "https://results.vtu.ac.in",
+          branches: ["ALL"],
+          schemes: ["ALL"]
+        },
+        {
+          id: "u-05",
+          title: "Updated Lab Manual & Mini-Project Review Circular",
+          summary: "Heads of Departments requested to complete internal lab viva marks upload prior to SEE practical schedule.",
+          category: "Circular",
+          timestamp: "3d ago · Dec 24, 2026",
+          pinned: false,
+          urgent: false,
+          sourceType: "Community Forward",
+          url: "https://vtu.ac.in/en/circulars-notifications/",
+          branches: ["CSE", "ISE", "ECE", "ME", "CV", "ALL"],
+          schemes: ["2022", "2025", "ALL"],
+          deadlineDate: "2027-01-12"
+        },
+        {
+          id: "u-06",
+          title: "2022 Scheme Model Question Papers — Bloom's Taxonomy Updated",
+          summary: "Reference blueprint papers highlighting module-wise CO mapping and 20-mark internal choice structure.",
+          category: "Circular",
+          timestamp: "5d ago · Dec 22, 2026",
+          pinned: false,
+          urgent: false,
+          sourceType: "Official Link",
+          url: "https://vtu.ac.in",
+          branches: ["ALL"],
+          schemes: ["2022", "ALL"]
+        }
+      ];
+
+      // ---- Seed Subjects with Module 1-5 Details ----
+      function makeModules(titles, summaries, hints, hotNums, pyqs) {
+        return titles.map(function (t, idx) {
+          var num = idx + 1;
+          return {
+            num: num,
+            title: t,
+            pages: 18 + (idx * 5) % 19,
+            sizeMb: Number((1.4 + idx * 0.45).toFixed(1)),
+            summary: summaries[idx] || "Complete lecture notes, derivations, and solved examples aligned with VTU syllabus.",
+            highWeightage: hotNums.indexOf(num) !== -1,
+            formulaHint: hints[idx] || "Revise definitions, block diagrams, and 2-3 solved university numericals.",
+            repeatedPyq: pyqs[idx] || "10-mark derivation / comparison question asked frequently in SEE.",
+            pdfUrl: "https://vtuadda.com/"
+          };
         });
-
-        pyqCards.forEach(function (card) {
-          var s = card.getAttribute("data-scheme");
-          var hay = (card.getAttribute("data-search") + " " + card.textContent).toLowerCase();
-          var show = (schemeFilter === "all" || s === "all" || s === schemeFilter) && (!q || hay.indexOf(q) !== -1);
-          card.hidden = !show;
-          if (show) visibleTotal++;
-        });
-
-        emptyMsg.hidden = visibleTotal > 0;
       }
 
-      document.getElementById("notesBranchPills").addEventListener("click", function (e) {
-        var btn = e.target.closest(".cat-pill");
-        if (!btn) return;
-        branchFilter = btn.getAttribute("data-branch");
-        this.querySelectorAll(".cat-pill").forEach(function (p) { p.classList.toggle("active", p === btn); });
-        applyFilters();
-      });
+      var SEED_SUBJECTS = [
+        {
+          id: "s-cse-401",
+          code: "BCS401",
+          title: "Analysis & Design of Algorithms",
+          scheme: "2022",
+          branch: "CSE",
+          sem: 4,
+          credits: 4,
+          lastUpdated: "Dec 22, 2026",
+          totalPages: 128,
+          totalSize: "11.4 MB",
+          modules: makeModules(
+            ["Asymptotic Notations & Recursion", "Divide and Conquer", "Greedy Method", "Dynamic Programming", "Backtracking & Branch-Bound"],
+            ["Time/space complexity, Master theorem, recurrence trees.", "Merge sort, Quick sort, Strassen matrix multiplication.", "Dijkstra, Kruskal, Prim, Knapsack fractional greedy.", "0/1 Knapsack, Floyd-Warshall, Bellman-Ford, TSP.", "N-Queens, Sum of Subsets, P/NP completeness basics."],
+            ["T(n)=aT(n/b)+f(n); check Master Theorem cases 1-3.", "Merge O(n log n) always; Quick avg O(n log n).", "Prim & Kruskal MST both O(E log V).", "dp[i][w] = max(dp[i-1][w], val+dp[i-1][w-wt]).", "Draw state-space tree cleanly for full marks."],
+            [1, 3, 4],
+            ["Master theorem + Merge sort trace (Dec 2024)", "Quick sort worst case (Jul 2024)", "Dijkstra shortest path trace (Dec 2025)", "0/1 Knapsack DP table (Jul 2025)", "N-Queens for n=4 (Dec 2024)"]
+          ),
+          pyqs: [
+            { session: "Dec 2025 / Jan 2026", marks: "100M", note: "Heavy focus on DP & Greedy tracing", url: "https://vtuadda.com/" },
+            { session: "Jun / Jul 2025", marks: "100M", note: "Master theorem + Prim's algorithm", url: "https://vtusync.in" },
+            { session: "Official Model Set 1", marks: "100M", note: "CO-mapped blueprint paper", url: "https://vtu.ac.in" }
+          ],
+          labs: [
+            { exp: "Exp 1", title: "Kruskal's & Prim's Minimum Spanning Tree", vivaQ: "When does Prim outperform Kruskal?" },
+            { exp: "Exp 2", title: "Dijkstra's Single-Source Shortest Path", vivaQ: "Why can't Dijkstra handle negative weights?" },
+            { exp: "Exp 3", title: "0/1 Knapsack using Dynamic Programming", vivaQ: "Greedy vs DP difference in Knapsack?" }
+          ]
+        },
+        {
+          id: "s-cse-402",
+          code: "BCS402",
+          title: "Microcontrollers & Embedded Systems",
+          scheme: "2022",
+          branch: "CSE",
+          sem: 4,
+          credits: 4,
+          lastUpdated: "Dec 20, 2026",
+          totalPages: 112,
+          totalSize: "9.8 MB",
+          modules: makeModules(
+            ["ARM Processor Fundamentals", "ARM Instruction Set", "Thumb Mode & C Optimization", "Exception & Interrupt Handling", "Embedded Firmware & RTOS"],
+            ["ARM7TDMI architecture, pipeline, CPSR registers.", "Data processing, branch, load-store addressing.", "16-bit Thumb encoding, inline assembly, loops.", "Vector table, FIQ vs IRQ latency, nesting.", "Boot sequence, scheduling, semaphores & mutex."],
+            ["3-stage pipeline: Fetch -> Decode -> Execute.", "Barrel shifter executes in single cycle.", "Count-down loops save compare instructions.", "FIQ has banked registers R8-R14 for speed.", "Mutex supports priority inheritance."],
+            [1, 2, 4],
+            ["CPSR flag bits diagram (Jul 2025)", "Load-Store multiple example (Dec 2024)", "Thumb vs ARM comparison (Jul 2024)", "IRQ/FIQ exception handling (Dec 2025)", "RTOS task states diagram (Jun 2025)"]
+          ),
+          pyqs: [
+            { session: "Dec 2025 / Jan 2026", marks: "100M", note: "ARM registers & interrupts repeated", url: "https://vtudeveloper.in" },
+            { session: "Jun / Jul 2025", marks: "100M", note: "Barrel shifter & Thumb mode", url: "https://vtuadda.com/" }
+          ],
+          labs: [
+            { exp: "Exp 1", title: "ALP for Arithmetic & Block Transfer", vivaQ: "Difference between RISC and CISC?" },
+            { exp: "Exp 2", title: "LED & Stepper Motor Interfacing", vivaQ: "Purpose of ULN2003 driver IC?" }
+          ]
+        },
+        {
+          id: "s-ise-403",
+          code: "BIS402",
+          title: "Database Management Systems",
+          scheme: "2022",
+          branch: "ISE",
+          sem: 4,
+          credits: 4,
+          lastUpdated: "Dec 18, 2026",
+          totalPages: 134,
+          totalSize: "12.1 MB",
+          modules: makeModules(
+            ["ER Modeling & Relational Schema", "Relational Algebra & SQL", "Normalization (1NF–BCNF)", "Transaction & Concurrency Control", "Indexing & Recovery"],
+            ["Keys, weak entities, cardinality, ER-to-table.", "Joins, nested queries, aggregate functions, views.", "Functional dependencies, canonical cover, 3NF/BCNF.", "ACID, conflict serializability, 2PL protocols.", "B+ trees, hashing, checkpoints, ARIES recovery."],
+            ["Total participation => foreign key with NOT NULL.", "GROUP BY filters with HAVING, not WHERE.", "BCNF: every determinant must be a superkey.", "Precedence graph cycle => NOT serializable.", "B+ tree keeps all keys at leaf level."],
+            [1, 3, 4],
+            ["ER diagram to schema (Dec 2025)", "5 SQL queries on Company DB (Jul 2025)", "BCNF decomposition steps (Dec 2024)", "Conflict serializability graph (Jul 2024)", "B+ tree insertion trace (Dec 2024)"]
+          ),
+          pyqs: [
+            { session: "Dec 2025 / Jan 2026", marks: "100M", note: "Company DB SQL + Normalization", url: "https://vtuadda.com/" },
+            { session: "Jun / Jul 2025", marks: "100M", note: "2PL & ACID properties", url: "https://vtucircle.com" }
+          ],
+          labs: [
+            { exp: "Exp 1", title: "Library Database SQL Schema & Joins", vivaQ: "DELETE vs TRUNCATE vs DROP?" },
+            { exp: "Exp 2", title: "Triggers & Stored Procedures", vivaQ: "Explain BEFORE vs AFTER trigger." }
+          ]
+        },
+        {
+          id: "s-ece-401",
+          code: "BEC401",
+          title: "Electromagnetics & Transmission Lines",
+          scheme: "2022",
+          branch: "ECE",
+          sem: 4,
+          credits: 4,
+          lastUpdated: "Dec 24, 2026",
+          totalPages: 142,
+          totalSize: "13.2 MB",
+          modules: makeModules(
+            ["Vector Analysis & Electrostatics", "Gauss Law & Electric Potential", "Magnetostatics & Ampere's Law", "Maxwell's Equations & Plane Waves", "Transmission Lines & Smith Chart"],
+            ["Gradient, divergence, curl, Coulomb's law.", "Flux density, Poisson & Laplace equations.", "Biot-Savart law, magnetic flux, Lorentz force.", "Faraday's law, displacement current, Poynting vector.", "VSWR, reflection coeff, impedance matching."],
+            ["div(D) = rho_v ; E = -grad(V).", "Gauss law works for symmetric charge distributions.", "curl(H) = J + dD/dt (Maxwell-Ampere).", "P = E x H ; skin depth delta = sqrt(2/(w*mu*sigma)).", "VSWR = (1+|Gamma|)/(1-|Gamma|)."],
+            [2, 4, 5],
+            ["Poisson & Laplace boundary problem (Dec 2025)", "Gauss law coaxial cable (Jul 2025)", "Biot-Savart infinite wire (Dec 2024)", "Derive Maxwell eqns + Poynting (Jul 2025)", "Smith chart stub matching (Dec 2025)"]
+          ),
+          pyqs: [
+            { session: "Dec 2025 / Jan 2026", marks: "100M", note: "Maxwell eqns & VSWR numericals", url: "https://vtudeveloper.in" },
+            { session: "Jun / Jul 2025", marks: "100M", note: "Electrostatics & Gauss law", url: "https://vtuadda.com/" }
+          ],
+          labs: [
+            { exp: "Exp 1", title: "Microstrip Line VSWR Measurement", vivaQ: "What is ideal VSWR value?" },
+            { exp: "Exp 2", title: "Antenna Radiation Pattern Plot", vivaQ: "Define directivity and gain." }
+          ]
+        },
+        {
+          id: "s-ece-402",
+          code: "BEC402",
+          title: "Principles of Communication Systems",
+          scheme: "2022",
+          branch: "ECE",
+          sem: 4,
+          credits: 4,
+          lastUpdated: "Dec 21, 2026",
+          totalPages: 118,
+          totalSize: "10.6 MB",
+          modules: makeModules(
+            ["Amplitude Modulation (AM)", "Angle Modulation (FM & PM)", "Noise in Analog Systems", "Sampling & Pulse Modulation", "Digital Modulation (ASK, FSK, PSK)"],
+            ["DSB-SC, SSB, VSB spectra and envelope detection.", "Narrowband/wideband FM, Carson's rule, PLL.", "Thermal/shot noise, SNR, pre-emphasis/de-emphasis.", "Nyquist theorem, PAM, PWM, PPM, PCM quantization.", "BPSK, QPSK constellations, BER performance."],
+            ["AM Power Pt = Pc(1 + mu^2/2).", "Carson BW = 2(delta_f + fm).", "F = 1 + No/(kTB) noise figure.", "fs >= 2*fmax to avoid aliasing.", "SQNR(dB) ≈ 6.02n + 1.76 dB."],
+            [1, 2, 4],
+            ["AM power & modulation index (Jul 2025)", "Carson rule FM BW numerical (Dec 2025)", "Pre-emphasis circuit diagram (Dec 2024)", "PCM bit rate & SQNR (Jul 2025)", "BPSK vs QPSK constellation (Dec 2024)"]
+          ),
+          pyqs: [
+            { session: "Dec 2025 / Jan 2026", marks: "100M", note: "AM/FM numericals + PCM", url: "https://vtugo.in" },
+            { session: "Jun / Jul 2025", marks: "100M", note: "Noise figure & Sampling", url: "https://vtudeveloper.in" }
+          ],
+          labs: [
+            { exp: "Exp 1", title: "AM Generation & Demodulation", vivaQ: "What causes over-modulation?" },
+            { exp: "Exp 2", title: "Time Division Multiplexing (TDM)", vivaQ: "State Nyquist sampling rate." }
+          ]
+        },
+        {
+          id: "s-me-401",
+          code: "BME401",
+          title: "Applied Thermodynamics",
+          scheme: "2022",
+          branch: "ME",
+          sem: 4,
+          credits: 4,
+          lastUpdated: "Dec 19, 2026",
+          totalPages: 120,
+          totalSize: "10.1 MB",
+          modules: makeModules(
+            ["Gas Power Cycles", "Vapour Power Cycles", "Reciprocating Compressors", "Refrigeration Cycles", "Psychrometry & Air Conditioning"],
+            ["Otto, Diesel, Dual cycles efficiency derivations.", "Rankine cycle, reheat & regeneration.", "Single/multi-stage compression, intercooling.", "COP, vapour compression & absorption cycles.", "Dry/wet bulb temp, psychrometric chart processes."],
+            ["Otto eff = 1 - 1/r^(gamma-1).", "Rankine Wnet = Wt - Wp.", "Optimal intercooler P2 = sqrt(P1*P3).", "COP_R = QL/Wnet ; COP_HP = COP_R + 1.", "RH = pv / psat."],
+            [1, 2, 4],
+            ["Diesel cycle efficiency derivation (Dec 2025)", "Reheat Rankine T-s diagram (Jul 2025)", "2-stage compressor work (Dec 2024)", "VCRS numerical on P-h chart (Jul 2025)", "Psychrometric cooling load (Dec 2024)"]
+          ),
+          pyqs: [
+            { session: "Dec 2025 / Jan 2026", marks: "100M", note: "Rankine & Otto derivations", url: "https://vtusync.in" },
+            { session: "Jun / Jul 2025", marks: "100M", note: "VCRS & Psychrometry", url: "https://vtuadda.com/" }
+          ],
+          labs: [
+            { exp: "Exp 1", title: "Morse Test on Multi-Cylinder Engine", vivaQ: "What is indicated power?" },
+            { exp: "Exp 2", title: "COP of Vapour Compression Test Rig", vivaQ: "Role of expansion valve?" }
+          ]
+        },
+        {
+          id: "s-cv-401",
+          code: "BCV401",
+          title: "Analysis of Structures",
+          scheme: "2022",
+          branch: "CV",
+          sem: 4,
+          credits: 4,
+          lastUpdated: "Dec 17, 2026",
+          totalPages: 116,
+          totalSize: "9.4 MB",
+          modules: makeModules(
+            ["Determinacy & Strain Energy", "Deflection of Beams & Trusses", "Arches & Suspension Cables", "Slope Deflection Method", "Moment Distribution Method"],
+            ["Static/kinematic indeterminacy, Castigliano's theorem.", "Unit load method, Macaulay's beam deflections.", "Three-hinged parabolic arches, H thrust.", "Fixed end moments, sway & non-sway frames.", "Carry-over & distribution factors (Hardy Cross)."],
+            ["Ds = r - 3 (plane frame) + internal hinges.", "Delta = dU/dP (Castigliano's 1st theorem).", "Three-hinged arch: H = M_beam / y_c.", "M_AB = MF_AB + 2EI/L(2thetaA + thetaB - 3delta/L).", "DF = k_i / sum(k)."],
+            [1, 4, 5],
+            ["Find Ds and Dk for frame (Dec 2025)", "Deflection by unit load (Jul 2025)", "3-hinged parabolic arch H (Dec 2024)", "Slope deflection continuous beam (Jul 2025)", "Moment distribution portal frame (Dec 2025)"]
+          ),
+          pyqs: [
+            { session: "Dec 2025 / Jan 2026", marks: "100M", note: "Hardy Cross & Slope deflection", url: "https://vtusync.in" },
+            { session: "Jun / Jul 2025", marks: "100M", note: "Arches & Deflection", url: "https://vtugo.in" }
+          ],
+          labs: [
+            { exp: "Exp 1", title: "Flexural Strength of Concrete Beam", vivaQ: "What is characteristic strength fck?" },
+            { exp: "Exp 2", title: "Compression Test on Cube Specimens", vivaQ: "Curing period for standard grade?" }
+          ]
+        },
+        {
+          id: "s-fy-101",
+          code: "BMATS101",
+          title: "Mathematics-I (Calculus & Linear Algebra)",
+          scheme: "2022",
+          branch: "ALL",
+          sem: 1,
+          credits: 4,
+          lastUpdated: "Dec 23, 2026",
+          totalPages: 140,
+          totalSize: "12.8 MB",
+          modules: makeModules(
+            ["Polar Curves & Curvature", "Partial Differentiation", "Ordinary Differential Equations", "Modular Arithmetic & Number Theory", "Matrices & Linear Algebra"],
+            ["Angle between radius vector & tangent, evolutes.", "Euler's theorem, Jacobians, maxima/minima.", "Bernoulli's equation, orthogonal trajectories.", "GCD, Euler totient, Fermat's & Wilson's theorems.", "Rank, Gauss elimination, eigenvalues & eigenvectors."],
+            ["tan(phi) = r * dtheta/dr.", "J = d(u,v)/d(x,y).", "Integrating Factor IF = e^(int P dx).", "a^(p-1) ≡ 1 (mod p).", "sum(lambda) = trace(A)."],
+            [1, 3, 5],
+            ["Radius of curvature polar form (Dec 2025)", "Jacobian chain rule (Jul 2025)", "Bernoulli ODE problem (Dec 2024)", "Solve linear congruence (Jul 2024)", "Gauss-Jordan / eigenvalues (Dec 2025)"]
+          ),
+          pyqs: [
+            { session: "Dec 2025 / Jan 2026", marks: "100M", note: "Polar curves & Eigenvalues", url: "https://vtuadda.com/" },
+            { session: "Official 2022/2025 Model", marks: "100M", note: "Full blueprint set", url: "https://vtu.ac.in" }
+          ],
+          labs: [
+            { exp: "Exp 1", title: "Python Plotting of Polar Curves", vivaQ: "What library plots 2D curves in Python?" },
+            { exp: "Exp 2", title: "Eigenvalues using NumPy", vivaQ: "Command to compute determinant?" }
+          ]
+        }
+      ];
 
-      function setScheme(val) {
-        schemeFilter = val;
-        document.querySelectorAll("#pyqSchemePills .cat-pill").forEach(function (p) {
-          p.classList.toggle("active", p.getAttribute("data-scheme") === val);
-        });
-        document.querySelectorAll("#schemeSwitchBar .scheme-chip").forEach(function (p) {
-          p.classList.toggle("active", p.getAttribute("data-scheme-select") === val);
-        });
-        applyFilters();
+      // ---- State & Storage Helpers ----
+      function loadJson(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      }
+      function saveJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+      function hashStr(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          h = (h ^ str.charCodeAt(i)) >>> 0;
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return ("00000000" + h.toString(16)).slice(-8);
+      }
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function toast(msg) {
+        var wrap = document.getElementById("toastWrap");
+        var el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2300);
       }
 
-      document.getElementById("pyqSchemePills").addEventListener("click", function (e) {
-        var btn = e.target.closest(".cat-pill");
-        if (!btn) return;
-        setScheme(btn.getAttribute("data-scheme"));
-      });
+      var state = {
+        scheme: "2022",
+        branch: "CSE",
+        sem: 4,
+        search: "",
+        updateCat: "All",
+        triage: false,
+        activeModule: {}, // subjectId -> 1..5
+        customUpdates: loadJson(LS_CUSTOM_UPDATES, []),
+        customSubjects: loadJson(LS_CUSTOM_SUBJECTS, []),
+        queue: loadJson(LS_QUEUE, []),
+        tracker: loadJson(LS_TRACKER, {}), // "subjId:modNum": true
+        reports: loadJson(LS_REPORTS, []),
+        mobileTab: "notes"
+      };
 
-      document.getElementById("schemeSwitchBar").addEventListener("click", function (e) {
-        var btn = e.target.closest(".scheme-chip");
-        if (!btn) return;
-        setScheme(btn.getAttribute("data-scheme-select"));
-        document.getElementById("pyqSection").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-
-      searchInput.addEventListener("input", applyFilters);
-
-      // Interactive VTU SGPA Calculator
-      var sgpaRowsEl = document.getElementById("sgpaRows");
-      var sgpaValueEl = document.getElementById("sgpaValue");
-      var sgpaPercentEl = document.getElementById("sgpaPercent");
-
-      function marksToGradePoint(m) {
-        if (m >= 90) return 10;
-        if (m >= 80) return 9;
-        if (m >= 70) return 8;
-        if (m >= 60) return 7;
-        if (m >= 55) return 6;
-        if (m >= 50) return 5;
-        if (m >= 40) return 4;
-        return 0;
+      // Sync from URL Query Params
+      function readUrlParams() {
+        var params = new URLSearchParams(window.location.search);
+        var sc = params.get("scheme");
+        var br = params.get("branch");
+        var sm = parseInt(params.get("sem"), 10);
+        if (sc === "2022" || sc === "2025" || sc === "2018") state.scheme = sc;
+        if (["CSE", "ISE", "ECE", "ME", "CV"].indexOf(br) !== -1) state.branch = br;
+        if (sm >= 1 && sm <= 8) state.sem = sm;
+      }
+      function writeUrlParams() {
+        var url = new URL(window.location.href);
+        url.searchParams.set("scheme", state.scheme);
+        url.searchParams.set("branch", state.branch);
+        url.searchParams.set("sem", String(state.sem));
+        history.replaceState(null, "", url.toString());
       }
 
-      function computeSgpa() {
-        var rows = sgpaRowsEl.querySelectorAll(".sgpa-row");
-        var totalCredits = 0;
-        var weighted = 0;
-        rows.forEach(function (row) {
-          var credits = parseFloat(row.querySelector(".sgpa-credits").value);
-          var marks = parseFloat(row.querySelector(".sgpa-marks").value);
-          var gpOut = row.querySelector(".sgpa-gp");
-          if (!isNaN(credits) && credits > 0 && !isNaN(marks) && marks >= 0 && marks <= 100) {
-            var gp = marksToGradePoint(marks);
-            gpOut.textContent = "GP: " + gp;
-            totalCredits += credits;
-            weighted += credits * gp;
-          } else {
-            gpOut.textContent = "GP: -";
+      function allUpdates() { return state.customUpdates.concat(SEED_UPDATES); }
+      function allSubjects() { return state.customSubjects.concat(SEED_SUBJECTS); }
+
+      function getVisibleSubjects() {
+        var q = state.search.trim().toLowerCase();
+        var exact = allSubjects().filter(function (s) {
+          var branchOk = s.branch === "ALL" || s.branch === state.branch;
+          var semOk = (state.sem <= 2 && s.sem <= 2) || s.sem === state.sem || (!q && branchOk);
+          if (q) {
+            var hay = (s.code + " " + s.title + " " + s.branch + " " + s.modules.map(function (m) { return m.title + " " + m.summary; }).join(" ")).toLowerCase();
+            return hay.indexOf(q) !== -1;
           }
+          return branchOk && semOk;
         });
-        var sgpa = totalCredits > 0 ? weighted / totalCredits : 0;
-        var pct = sgpa > 0 ? Math.max(0, (sgpa - 0.75) * 10) : 0;
-        sgpaValueEl.textContent = sgpa.toFixed(2);
-        sgpaPercentEl.textContent = pct.toFixed(1) + "%";
+        // If no exact branch+sem match during browse, show all for that branch (or all seed)
+        if (!exact.length && !q) {
+          return allSubjects();
+        }
+        return exact;
       }
 
-      function addSgpaRow(label, credits, marks) {
-        var row = document.createElement("div");
-        row.className = "sgpa-row";
-        row.innerHTML =
-          '<input type="text" class="sgpa-input sgpa-sub" value="' + (label || "") + '" placeholder="Subject name / code" />' +
-          '<input type="number" class="sgpa-input sgpa-credits" min="1" max="10" step="1" value="' + (credits || 4) + '" placeholder="Credits" aria-label="Credits" />' +
-          '<input type="number" class="sgpa-input sgpa-marks" min="0" max="100" step="1" value="' + (marks !== undefined ? marks : "") + '" placeholder="Marks (0-100)" aria-label="Marks" />' +
-          '<span class="sgpa-gp">GP: -</span>' +
-          '<button type="button" class="sgpa-remove" aria-label="Remove subject">&times;</button>';
-        sgpaRowsEl.appendChild(row);
-        computeSgpa();
+      function getVisibleUpdates() {
+        var q = state.search.trim().toLowerCase();
+        return allUpdates().filter(function (u) {
+          if (state.updateCat !== "All" && u.category !== state.updateCat) return false;
+          if (q) {
+            var hay = (u.title + " " + u.summary + " " + u.category + " " + u.sourceType).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
       }
 
-      function resetSgpa() {
+      // ---- .ics Calendar Download ----
+      function downloadIcs(update) {
+        var d = (update.deadlineDate || "2027-01-10").replace(/-/g, "");
+        var ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//AllInOne Engg//VTU Pulse & Notes//EN",
+          "BEGIN:VEVENT",
+          "UID:" + update.id + "@allinoneengg.in",
+          "DTSTART;VALUE=DATE:" + d,
+          "DTEND;VALUE=DATE:" + d,
+          "SUMMARY:VTU Deadline - " + update.title.replace(/[\r\n,]/g, " "),
+          "DESCRIPTION:" + update.summary.replace(/[\r\n,]/g, " ") + " | Official link: " + update.url,
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+        var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "vtu-deadline-" + update.id + ".ics";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast("Downloaded .ics calendar reminder!");
+      }
+
+      // ---- Progress Computation ----
+      function subjectCompletion(subj) {
+        var done = 0;
+        for (var i = 1; i <= 5; i++) {
+          if (state.tracker[subj.id + ":" + i]) done++;
+        }
+        return Math.round((done / 5) * 100);
+      }
+      function overallCompletion() {
+        var subs = allSubjects();
+        if (!subs.length) return 0;
+        var sum = 0;
+        subs.forEach(function (s) { sum += subjectCompletion(s); });
+        return Math.round(sum / subs.length);
+      }
+
+      // ---- Render Functions ----
+      function renderHeader() {
+        document.getElementById("selScheme").value = state.scheme;
+        document.getElementById("selBranch").value = state.branch;
+        document.getElementById("selSem").value = String(state.sem);
+        document.getElementById("heroScopeTitle").textContent =
+          "VTU " + state.scheme + " Scheme \u2022 " + state.branch + " \u2022 Semester " + state.sem;
+        document.getElementById("utilTrackerPct").textContent = overallCompletion() + "%";
+
+        var tBtn = document.getElementById("qjTriageBtn");
+        tBtn.classList.toggle("active", state.triage);
+        tBtn.setAttribute("aria-pressed", state.triage ? "true" : "false");
+        document.getElementById("triageBanner").hidden = !state.triage;
+      }
+
+      function renderUpdates() {
+        var list = getVisibleUpdates().slice().sort(function (a, b) {
+          return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+        });
+        document.getElementById("updatesCount").textContent = String(list.length);
+        var container = document.getElementById("updatesList");
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-box">No updates match this filter or search.</div>';
+          return;
+        }
+        container.innerHTML = list.map(function (u) {
+          var srcCls = u.sourceType === "Official Link" ? "tag-official" : "tag-community";
+          var hotCls = state.triage && (u.pinned || u.urgent || u.category === "Deadlines") ? " triage-hot" : "";
+          return (
+            '<article class="update-item' + (u.pinned ? " pinned" : "") + hotCls + '">' +
+              '<div class="update-meta">' +
+                (u.pinned ? '<span class="tag tag-pin">&#128204; Pinned</span>' : "") +
+                '<span class="tag tag-cat">' + esc(u.category) + '</span>' +
+                '<span class="tag ' + srcCls + '">' + esc(u.sourceType) + '</span>' +
+                '<span class="update-time">' + esc(u.timestamp) + '</span>' +
+              '</div>' +
+              '<h3>' + esc(u.title) + '</h3>' +
+              '<p>' + esc(u.summary) + '</p>' +
+              '<div class="update-actions">' +
+                '<a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer" class="btn-xs btn-xs-primary">Open Link &#8599;</a>' +
+                (u.deadlineDate
+                  ? '<button type="button" class="btn-xs btn-xs-ics" data-ics-id="' + esc(u.id) + '">&#128197; Add .ics (' + esc(u.deadlineDate) + ')</button>'
+                  : "") +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function renderSubjects() {
+        var list = getVisibleSubjects();
+        document.getElementById("notesCount").textContent = String(list.length);
+        document.getElementById("notesSubtitle").textContent =
+          state.branch + " \u2022 Sem " + state.sem + " \u2022 " + state.scheme + " Scheme";
+        var container = document.getElementById("subjectsList");
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-box">No subjects matched your search. Try clearing the search box.</div>';
+          return;
+        }
+        container.innerHTML = list.map(function (s) {
+          var activeNum = state.activeModule[s.id] || 1;
+          var activeMod = s.modules[activeNum - 1] || s.modules[0];
+          var pct = subjectCompletion(s);
+          var tabsHtml = s.modules.map(function (m) {
+            var isHot = state.triage && m.highWeightage;
+            return '<button type="button" class="mod-tab' + (m.num === activeNum ? " active" : "") + (isHot ? " hot" : "") + '" data-subj="' + esc(s.id) + '" data-mod="' + m.num + '">M' + m.num + '</button>';
+          }).join("");
+
+          return (
+            '<article class="subject-card">' +
+              '<div class="subject-head">' +
+                '<div>' +
+                  '<div class="subj-code-row">' +
+                    '<span class="subj-code">' + esc(s.code) + '</span>' +
+                    '<span class="tag tag-cat">' + esc(s.scheme) + ' Scheme</span>' +
+                    '<span class="subj-meta">Updated ' + esc(s.lastUpdated) + ' &bull; ' + s.totalPages + ' pgs &bull; ' + esc(s.totalSize) + '</span>' +
+                  '</div>' +
+                  '<h3>' + esc(s.title) + '</h3>' +
+                '</div>' +
+                '<span class="subj-pct-badge">' + pct + '% Tracked</span>' +
+              '</div>' +
+              '<div class="module-tabs" role="tablist">' + tabsHtml + '</div>' +
+              '<div class="mod-pane' + (state.triage && activeMod.highWeightage ? " triage-highlight" : "") + '">' +
+                '<div class="mod-pane-head">' +
+                  '<strong>Module ' + activeMod.num + ': ' + esc(activeMod.title) + '</strong>' +
+                  '<span>' + activeMod.pages + ' pgs &bull; ' + activeMod.sizeMb + ' MB</span>' +
+                '</div>' +
+                '<p>' + esc(activeMod.summary) + '</p>' +
+                (state.triage
+                  ? '<div class="triage-box"><strong>&#9889; 24h Triage:</strong> ' + esc(activeMod.formulaHint) + '<br/><strong>Repeated PYQ:</strong> ' + esc(activeMod.repeatedPyq) + '</div>'
+                  : "") +
+                '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+                  '<button type="button" class="btn-xs btn-xs-primary" data-pdf-subj="' + esc(s.id) + '" data-pdf-mod="' + activeMod.num + '">&#128196; PDF Preview / Download</button>' +
+                  '<label class="btn-xs" style="cursor:pointer;"><input type="checkbox" data-track-key="' + esc(s.id + ":" + activeMod.num) + '" ' + (state.tracker[s.id + ":" + activeMod.num] ? "checked" : "") + ' /> Done</label>' +
+                '</div>' +
+              '</div>' +
+              '<div class="subj-footer">' +
+                '<button type="button" class="btn-xs" data-pyq-subj="' + esc(s.id) + '">&#128221; PYQs (' + s.pyqs.length + ')</button>' +
+                '<button type="button" class="btn-xs" data-lab-subj="' + esc(s.id) + '">&#128295; Lab / Viva (' + s.labs.length + ')</button>' +
+                '<button type="button" class="btn-xs btn-report" data-report-subj="' + esc(s.id) + '">&#9873; Report Outdated/Broken</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderUpdates();
+        renderSubjects();
+        renderQueue();
+      }
+
+      // ---- Overlays ----
+      function closeAllOverlays() {
+        document.getElementById("backdrop").hidden = true;
+        document.querySelectorAll(".modal, .drawer").forEach(function (el) { el.hidden = true; });
+        document.body.style.overflow = "";
+      }
+      function openOverlay(id) {
+        closeAllOverlays();
+        document.getElementById("backdrop").hidden = false;
+        document.getElementById(id).hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+
+      // ---- PDF Preview Modal ----
+      function openPdfModal(subjId, modNum) {
+        var s = allSubjects().find(function (x) { return x.id === subjId; });
+        if (!s) return;
+        var m = s.modules[modNum - 1] || s.modules[0];
+        document.getElementById("pdfModalTitle").textContent = s.code + " — Module " + m.num + ": " + m.title;
+        document.getElementById("pdfModalMeta").textContent = s.scheme + " Scheme · " + m.pages + " pages · " + m.sizeMb + " MB";
+        document.getElementById("pdfModalBody").innerHTML =
+          '<div class="list-item">' +
+            '<h4>Module Overview</h4>' +
+            '<p>' + esc(m.summary) + '</p>' +
+          '</div>' +
+          '<div class="list-item" style="background:#fefce8;border-color:#fde68a;">' +
+            '<h4>Formula &amp; Quick Revision Hint</h4>' +
+            '<p>' + esc(m.formulaHint) + '</p>' +
+          '</div>' +
+          '<div class="list-item">' +
+            '<h4>Repeated University PYQ</h4>' +
+            '<p>' + esc(m.repeatedPyq) + '</p>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">' +
+            '<a href="' + esc(m.pdfUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Full Notes Portal &#8599;</a>' +
+            '<button type="button" class="btn-xs" id="dlNotesSummaryBtn">Download Quick Revision Sheet (.txt)</button>' +
+          '</div>';
+        document.getElementById("dlNotesSummaryBtn").onclick = function () {
+          var txt = s.code + " - " + s.title + "\nModule " + m.num + ": " + m.title + "\n\nSummary:\n" + m.summary + "\n\nKey Formula/Hint:\n" + m.formulaHint + "\n\nRepeated PYQ:\n" + m.repeatedPyq + "\n\nSource: " + m.pdfUrl + "\n";
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" }));
+          a.download = s.code + "-M" + m.num + "-revision.txt";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          toast("Downloaded revision sheet!");
+        };
+        openOverlay("pdfModal");
+      }
+
+      // ---- PYQ & Lab Drawer ----
+      function openPyqDrawer(subjId) {
+        var s = allSubjects().find(function (x) { return x.id === subjId; });
+        if (!s) return;
+        document.getElementById("drawerTitle").textContent = s.code + " — PYQs";
+        document.getElementById("drawerSub").textContent = s.title;
+        document.getElementById("drawerBody").innerHTML = s.pyqs.map(function (p) {
+          return '<div class="list-item"><h4>' + esc(p.session) + ' (' + esc(p.marks) + ')</h4><p style="margin-bottom:8px;">' + esc(p.note) + '</p><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" class="btn-xs btn-xs-primary">Open Paper &#8599;</a></div>';
+        }).join("");
+        openOverlay("infoDrawer");
+      }
+      function openLabDrawer(subjId) {
+        var s = allSubjects().find(function (x) { return x.id === subjId; });
+        if (!s) return;
+        document.getElementById("drawerTitle").textContent = s.code + " — Lab & Viva";
+        document.getElementById("drawerSub").textContent = s.title;
+        document.getElementById("drawerBody").innerHTML = s.labs.map(function (l) {
+          return '<div class="list-item"><h4>' + esc(l.exp) + ': ' + esc(l.title) + '</h4><p><strong>Viva Q:</strong> ' + esc(l.vivaQ) + '</p></div>';
+        }).join("");
+        openOverlay("infoDrawer");
+      }
+
+      // ---- Report Modal ----
+      var activeReportSubjId = "";
+      function openReportModal(subjId) {
+        var s = allSubjects().find(function (x) { return x.id === subjId; });
+        if (!s) return;
+        activeReportSubjId = subjId;
+        document.getElementById("reportSubjectMeta").textContent = s.code + " — " + s.title;
+        document.getElementById("reportForm").reset();
+        openOverlay("reportModal");
+      }
+
+      // ---- SGPA Calculator ----
+      var sgpaRowsEl = document.getElementById("sgpaRows");
+      function gpFromMarks(m) {
+        if (m >= 90) return 10; if (m >= 80) return 9; if (m >= 70) return 8;
+        if (m >= 60) return 7; if (m >= 55) return 6; if (m >= 50) return 5;
+        if (m >= 40) return 4; return 0;
+      }
+      function calcSgpa() {
+        var totC = 0, w = 0;
+        sgpaRowsEl.querySelectorAll(".sgpa-row").forEach(function (row) {
+          var c = parseFloat(row.querySelector(".c").value);
+          var m = parseFloat(row.querySelector(".m").value);
+          var gpEl = row.querySelector(".sgpa-gp");
+          if (!isNaN(c) && c > 0 && !isNaN(m) && m >= 0 && m <= 100) {
+            var gp = gpFromMarks(m);
+            gpEl.textContent = "GP " + gp;
+            totC += c;
+            w += c * gp;
+          } else { gpEl.textContent = "GP -"; }
+        });
+        var s = totC > 0 ? w / totC : 0;
+        document.getElementById("sgpaVal").textContent = s.toFixed(2);
+        document.getElementById("sgpaPct").textContent = (s > 0 ? Math.max(0, (s - 0.75) * 10) : 0).toFixed(1) + "%";
+      }
+      function addSgpaRow(name, cr, mk) {
+        var r = document.createElement("div");
+        r.className = "sgpa-row";
+        r.innerHTML =
+          '<input class="sgpa-sub" value="' + esc(name) + '" placeholder="Subject" />' +
+          '<input class="c" type="number" min="1" max="10" value="' + esc(cr) + '" />' +
+          '<input class="m" type="number" min="0" max="100" value="' + esc(mk) + '" placeholder="0-100" />' +
+          '<span class="sgpa-gp">GP -</span>' +
+          '<button type="button" class="btn-xs" data-rm-row>&times;</button>';
+        sgpaRowsEl.appendChild(r);
+        calcSgpa();
+      }
+      function resetSgpaRows() {
         sgpaRowsEl.innerHTML = "";
-        addSgpaRow("Subject 1", 4, 82);
+        addSgpaRow("Subject 1", 4, 84);
         addSgpaRow("Subject 2", 4, 76);
         addSgpaRow("Subject 3", 3, 88);
         addSgpaRow("Subject 4", 3, 72);
-        addSgpaRow("Lab / Elective", 1, 91);
+        addSgpaRow("Lab / Elective", 1, 92);
       }
 
-      sgpaRowsEl.addEventListener("input", computeSgpa);
-      sgpaRowsEl.addEventListener("click", function (e) {
-        if (e.target.classList.contains("sgpa-remove")) {
-          e.target.closest(".sgpa-row").remove();
-          computeSgpa();
+      // ---- Syllabus Tracker & Lab Vault ----
+      function renderTrackerModal() {
+        var html = allSubjects().map(function (s) {
+          var pct = subjectCompletion(s);
+          var checks = [1, 2, 3, 4, 5].map(function (n) {
+            var key = s.id + ":" + n;
+            return '<label><input type="checkbox" data-track-key="' + esc(key) + '" ' + (state.tracker[key] ? "checked" : "") + ' /> M' + n + '</label>';
+          }).join("");
+          return (
+            '<div class="tracker-card">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                '<strong><span class="subj-code">' + esc(s.code) + '</span> ' + esc(s.title) + '</strong>' +
+                '<span class="subj-pct-badge">' + pct + '%</span>' +
+              '</div>' +
+              '<div class="prog-track"><div class="prog-fill" style="width:' + pct + '%"></div></div>' +
+              '<div class="tracker-checks">' + checks + '</div>' +
+            '</div>'
+          );
+        }).join("");
+        document.getElementById("trackerBody").innerHTML = html;
+      }
+
+      function renderLabVaultModal() {
+        var subs = getVisibleSubjects();
+        document.getElementById("labVaultMeta").textContent = "Showing lab experiments & viva Q&A for " + state.branch + " (Sem " + state.sem + ")";
+        document.getElementById("labVaultBody").innerHTML = subs.map(function (s) {
+          var items = s.labs.map(function (l) {
+            return '<p style="margin:4px 0;"><strong>' + esc(l.exp) + ' — ' + esc(l.title) + ':</strong> ' + esc(l.vivaQ) + '</p>';
+          }).join("");
+          return '<div class="list-item"><h4><span class="subj-code">' + esc(s.code) + '</span> ' + esc(s.title) + '</h4>' + items + '</div>';
+        }).join("") || '<div class="empty-box">No labs found for current filter.</div>';
+      }
+
+      // ---- Manual Entry + Sync Queue ----
+      function classifyText(text) {
+        var t = text.toLowerCase();
+        var isNote = /\b(notes|module|pdf|syllabus|lab manual|question bank)\b/.test(t);
+        if (isNote) return { kind: "Note", category: "Notes" };
+        if (/result|grade card|usn/.test(t)) return { kind: "Update", category: "Results" };
+        if (/time\s*table|timetable|exam date|postponed/.test(t)) return { kind: "Update", category: "TT" };
+        if (/revaluation|photocopy/.test(t)) return { kind: "Update", category: "Revaluation" };
+        if (/deadline|last date|fee|extend/.test(t)) return { kind: "Update", category: "Deadlines" };
+        return { kind: "Update", category: "Circular" };
+      }
+      function isDuplicateTitle(title) {
+        var norm = title.trim().toLowerCase();
+        var existsU = allUpdates().some(function (u) { return u.title.trim().toLowerCase() === norm; });
+        var existsQ = state.queue.some(function (q) { return q.status === "pending" && q.title.trim().toLowerCase() === norm; });
+        return existsU || existsQ;
+      }
+      function renderQueue() {
+        var pending = state.queue.filter(function (q) { return q.status === "pending"; });
+        document.getElementById("queuePendingCount").textContent = String(pending.length);
+        var el = document.getElementById("queueList");
+        if (!pending.length) {
+          el.innerHTML = '<div class="empty-box">Queue is empty. Paste a forward or click Sync VTU Official Feed.</div>';
+          return;
+        }
+        el.innerHTML = pending.map(function (q) {
+          return (
+            '<div class="list-item">' +
+              '<div class="update-meta">' +
+                '<span class="tag tag-cat">' + esc(q.kind) + '</span>' +
+                '<span class="tag tag-official">' + esc(q.category) + '</span>' +
+                '<span class="tag tag-community">' + esc(q.sourceType) + '</span>' +
+              '</div>' +
+              '<h4>' + esc(q.title) + '</h4>' +
+              '<p style="margin-bottom:8px;">' + esc(q.body) + '</p>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+                '<select class="btn-xs" data-qtag-id="' + esc(q.id) + '">' +
+                  ["Results","TT","Circular","Revaluation","Deadlines","Notes"].map(function (c) {
+                    return '<option value="' + c + '"' + (q.category === c ? " selected" : "") + '>' + c + '</option>';
+                  }).join("") +
+                '</select>' +
+                '<button type="button" class="btn-xs btn-xs-primary" data-q-approve="' + esc(q.id) + '">Approve &amp; Publish</button>' +
+                '<button type="button" class="btn-xs" style="color:var(--red);" data-q-reject="' + esc(q.id) + '">Reject</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function requestQueueAccess() {
+        if (sessionStorage.getItem(SS_AUTH) === "1") {
+          renderQueue();
+          openOverlay("queueModal");
+        } else {
+          document.getElementById("queueAuthErr").textContent = "";
+          document.getElementById("queuePassInput").value = "";
+          openOverlay("queueAuthModal");
+        }
+      }
+
+      // ---- Wire Events ----
+      readUrlParams();
+      writeUrlParams();
+      resetSgpaRows();
+      renderAll();
+
+      ["selScheme", "selBranch", "selSem"].forEach(function (id) {
+        document.getElementById(id).addEventListener("change", function () {
+          state.scheme = document.getElementById("selScheme").value;
+          state.branch = document.getElementById("selBranch").value;
+          state.sem = parseInt(document.getElementById("selSem").value, 10) || 4;
+          writeUrlParams();
+          renderAll();
+        });
+      });
+
+      document.getElementById("globalSearch").addEventListener("input", function () {
+        state.search = this.value;
+        renderUpdates();
+        renderSubjects();
+      });
+
+      document.getElementById("qjNotesBtn").addEventListener("click", function () {
+        setMobileTab("notes");
+        document.getElementById("notesPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      document.getElementById("qjUpdatesBtn").addEventListener("click", function () {
+        setMobileTab("updates");
+        document.getElementById("updatesPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      document.getElementById("qjTriageBtn").addEventListener("click", function () {
+        state.triage = !state.triage;
+        renderAll();
+        toast(state.triage ? "24h Exam Triage ON" : "24h Exam Triage OFF");
+      });
+      document.getElementById("triageOffBtn").addEventListener("click", function () {
+        state.triage = false;
+        renderAll();
+      });
+
+      function setMobileTab(tab) {
+        state.mobileTab = tab;
+        document.querySelectorAll(".m-tab").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-mtab") === tab);
+        });
+        if (window.innerWidth <= 980) {
+          document.getElementById("updatesPanel").classList.toggle("m-hidden", tab !== "updates");
+          document.getElementById("notesPanel").classList.toggle("m-hidden", tab !== "notes");
+          if (tab === "tools") openOverlay("sgpaModal");
+        }
+      }
+      document.querySelectorAll(".m-tab").forEach(function (b) {
+        b.addEventListener("click", function () { setMobileTab(b.getAttribute("data-mtab")); });
+      });
+      setMobileTab("notes");
+
+      document.getElementById("updateFilterChips").addEventListener("click", function (e) {
+        var btn = e.target.closest(".chip");
+        if (!btn) return;
+        state.updateCat = btn.getAttribute("data-ucat");
+        this.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("active", c === btn); });
+        renderUpdates();
+      });
+
+      document.getElementById("updatesList").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-ics-id]");
+        if (!btn) return;
+        var u = allUpdates().find(function (x) { return x.id === btn.getAttribute("data-ics-id"); });
+        if (u) downloadIcs(u);
+      });
+
+      document.getElementById("subjectsList").addEventListener("click", function (e) {
+        var tab = e.target.closest(".mod-tab");
+        if (tab) {
+          state.activeModule[tab.getAttribute("data-subj")] = parseInt(tab.getAttribute("data-mod"), 10);
+          renderSubjects();
+          return;
+        }
+        var pdf = e.target.closest("[data-pdf-subj]");
+        if (pdf) { openPdfModal(pdf.getAttribute("data-pdf-subj"), parseInt(pdf.getAttribute("data-pdf-mod"), 10)); return; }
+        var pyq = e.target.closest("[data-pyq-subj]");
+        if (pyq) { openPyqDrawer(pyq.getAttribute("data-pyq-subj")); return; }
+        var lab = e.target.closest("[data-lab-subj]");
+        if (lab) { openLabDrawer(lab.getAttribute("data-lab-subj")); return; }
+        var rep = e.target.closest("[data-report-subj]");
+        if (rep) { openReportModal(rep.getAttribute("data-report-subj")); return; }
+      });
+
+      document.addEventListener("change", function (e) {
+        var cb = e.target.closest("[data-track-key]");
+        if (cb) {
+          var key = cb.getAttribute("data-track-key");
+          if (cb.checked) state.tracker[key] = true; else delete state.tracker[key];
+          saveJson(LS_TRACKER, state.tracker);
+          renderHeader();
+          renderSubjects();
+          if (!document.getElementById("trackerModal").hidden) renderTrackerModal();
+          return;
+        }
+        var qSel = e.target.closest("[data-qtag-id]");
+        if (qSel) {
+          var qi = state.queue.find(function (x) { return x.id === qSel.getAttribute("data-qtag-id"); });
+          if (qi) {
+            qi.category = qSel.value;
+            qi.kind = qSel.value === "Notes" ? "Note" : "Update";
+            saveJson(LS_QUEUE, state.queue);
+          }
         }
       });
-      document.getElementById("addSgpaRowBtn").addEventListener("click", function () {
-        addSgpaRow("Subject " + (sgpaRowsEl.children.length + 1), 3, "");
+
+      document.getElementById("reportForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.reports.push({
+          subjId: activeReportSubjId,
+          type: document.getElementById("reportIssueType").value,
+          note: document.getElementById("reportNote").value.trim(),
+          at: new Date().toISOString()
+        });
+        saveJson(LS_REPORTS, state.reports);
+        closeAllOverlays();
+        toast("Report saved! Thanks for flagging.");
       });
-      document.getElementById("resetSgpaBtn").addEventListener("click", resetSgpa);
-      resetSgpa();
+
+      document.getElementById("openSgpaBtn").addEventListener("click", function () { openOverlay("sgpaModal"); });
+      document.getElementById("openTrackerBtn").addEventListener("click", function () { renderTrackerModal(); openOverlay("trackerModal"); });
+      document.getElementById("openLabVaultBtn").addEventListener("click", function () { renderLabVaultModal(); openOverlay("labVaultModal"); });
+      document.getElementById("openQueueBtn").addEventListener("click", requestQueueAccess);
+      document.getElementById("openTypesBtn").addEventListener("click", function () { openOverlay("typesModal"); });
+
+      sgpaRowsEl.addEventListener("input", calcSgpa);
+      sgpaRowsEl.addEventListener("click", function (e) {
+        if (e.target.hasAttribute("data-rm-row")) { e.target.closest(".sgpa-row").remove(); calcSgpa(); }
+      });
+      document.getElementById("sgpaAddRowBtn").addEventListener("click", function () { addSgpaRow("Subject", 3, ""); });
+      document.getElementById("sgpaResetBtn").addEventListener("click", resetSgpaRows);
+
+      document.getElementById("queueAuthForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (hashStr(document.getElementById("queuePassInput").value) !== PASS_HASH) {
+          document.getElementById("queueAuthErr").textContent = "Incorrect passcode.";
+          return;
+        }
+        sessionStorage.setItem(SS_AUTH, "1");
+        renderQueue();
+        openOverlay("queueModal");
+        toast("Queue unlocked");
+      });
+
+      document.getElementById("manualEntryForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var raw = document.getElementById("meText").value.trim();
+        var fb = document.getElementById("meFeedback");
+        fb.textContent = "";
+        if (!raw) return;
+        var title = raw.split(/\r?\n/)[0].slice(0, 120);
+        if (isDuplicateTitle(title)) {
+          fb.textContent = "Duplicate detected — this entry already exists in feed or queue.";
+          return;
+        }
+        var cls = classifyText(raw);
+        state.queue.unshift({
+          id: "q-" + Date.now(),
+          kind: cls.kind,
+          category: cls.category,
+          title: title,
+          body: raw,
+          sourceType: document.getElementById("meSource").value,
+          url: document.getElementById("meUrl").value.trim() || "https://vtu.ac.in/en/circulars-notifications/",
+          branch: state.branch,
+          scheme: state.scheme,
+          deadlineDate: document.getElementById("meDeadline").value || "",
+          createdAt: "Just now",
+          status: "pending"
+        });
+        saveJson(LS_QUEUE, state.queue);
+        document.getElementById("manualEntryForm").reset();
+        renderQueue();
+        toast("Auto-classified as " + cls.kind + " (" + cls.category + ") and queued!");
+      });
+
+      document.getElementById("syncOfficialBtn").addEventListener("click", function () {
+        var sample = {
+          id: "sync-1",
+          kind: "Update",
+          category: "Circular",
+          title: "VTU Official Sync: Revised Practical Exam Guidelines Released",
+          body: "Simulated official feed item fetched from vtu.ac.in/en/circulars-notifications/.",
+          sourceType: "Official Link",
+          url: "https://vtu.ac.in/en/circulars-notifications/",
+          branch: "ALL",
+          scheme: "ALL",
+          deadlineDate: "2027-01-18",
+          createdAt: "Synced just now",
+          status: "pending"
+        };
+        if (isDuplicateTitle(sample.title)) {
+          toast("Already synced — no new duplicate items added.");
+          return;
+        }
+        state.queue.unshift(sample);
+        saveJson(LS_QUEUE, state.queue);
+        renderQueue();
+        toast("Synced 1 official item into review queue!");
+      });
+
+      document.getElementById("queueList").addEventListener("click", function (e) {
+        var appBtn = e.target.closest("[data-q-approve]");
+        if (appBtn) {
+          var q = state.queue.find(function (x) { return x.id === appBtn.getAttribute("data-q-approve"); });
+          if (!q) return;
+          q.status = "approved";
+          if (q.kind === "Note") {
+            state.customSubjects.unshift({
+              id: "cs-" + Date.now(),
+              code: "CUSTOM",
+              title: q.title,
+              scheme: q.scheme === "ALL" ? state.scheme : q.scheme,
+              branch: q.branch === "ALL" ? state.branch : q.branch,
+              sem: state.sem,
+              credits: 3,
+              lastUpdated: "Just now",
+              totalPages: 24,
+              totalSize: "2.1 MB",
+              modules: makeModules(["Module 1", "Module 2", "Module 3", "Module 4", "Module 5"], [q.body, q.body, q.body, q.body, q.body], ["Review key points."], [1], ["Community forwarded note"]),
+              pyqs: [{ session: "Reference Link", marks: "-", note: q.body, url: q.url }],
+              labs: [{ exp: "Ref", title: q.title, vivaQ: "Review attached link." }]
+            });
+            saveJson(LS_CUSTOM_SUBJECTS, state.customSubjects);
+          } else {
+            state.customUpdates.unshift({
+              id: "cu-" + Date.now(),
+              title: q.title,
+              summary: q.body,
+              category: q.category === "Notes" ? "Circular" : q.category,
+              timestamp: "Just now",
+              pinned: false,
+              urgent: q.category === "Deadlines",
+              sourceType: q.sourceType,
+              url: q.url,
+              branches: [q.branch || "ALL"],
+              schemes: [q.scheme || "ALL"],
+              deadlineDate: q.deadlineDate || undefined
+            });
+            saveJson(LS_CUSTOM_UPDATES, state.customUpdates);
+          }
+          saveJson(LS_QUEUE, state.queue);
+          renderAll();
+          toast("Approved & published live!");
+          return;
+        }
+        var rejBtn = e.target.closest("[data-q-reject]");
+        if (rejBtn) {
+          var rq = state.queue.find(function (x) { return x.id === rejBtn.getAttribute("data-q-reject"); });
+          if (!rq) return;
+          rq.status = "rejected";
+          saveJson(LS_QUEUE, state.queue);
+          renderQueue();
+          toast("Item rejected.");
+        }
+      });
+
+      document.getElementById("backdrop").addEventListener("click", closeAllOverlays);
+      document.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", closeAllOverlays);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeAllOverlays();
+        if (e.ctrlKey && e.shiftKey && e.key && e.key.toLowerCase() === "m") {
+          e.preventDefault();
+          requestQueueAccess();
+        }
+      });
     })();
   </script>
 </body>

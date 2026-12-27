@@ -3597,3 +3597,145 @@ a {
     margin-left: 0;
   }
 }
+
+/* =========================================
+   Landing Page Choice Gateway Overlay
+========================================= */
+.landing-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: radial-gradient(circle at top, rgba(30, 58, 138, 0.92), rgba(15, 23, 42, 0.96));
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.landing-gate-card {
+  width: 100%;
+  max-width: 780px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 32px 28px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.landing-gate-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.landing-gate-brand strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.landing-gate-brand span {
+  display: block;
+  font-size: 0.72rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.landing-gate-card h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.landing-gate-sub {
+  margin: 0 0 22px;
+  font-size: 0.92rem;
+  color: #64748b;
+}
+
+.landing-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.landing-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 22px 16px;
+  border-radius: 14px;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.landing-choice:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+}
+
+.choice-ready:hover { border-color: #2563eb; background: #eff6ff; }
+.choice-diy:hover { border-color: #16a34a; background: #f0fdf4; }
+.choice-vtu:hover { border-color: #4f46e5; background: #eef2ff; }
+
+.lc-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.landing-choice strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.landing-choice span {
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.38;
+}
+
+.landing-skip-btn {
+  background: transparent;
+  border: none;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  text-decoration: underline;
+}
+
+.landing-skip-btn:hover {
+  color: #0f172a;
+}
+
+@media (max-width: 720px) {
+  .landing-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-gate-card {
+    padding: 24px 18px 18px;
+  }
+}
