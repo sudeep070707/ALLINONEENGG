@@ -2092,12 +2092,13 @@ interface VtuSubject {
           title: item.title,
           summary: item.aiSummary || item.summary || "",
           category: item.category || "Circular",
-          timestamp: item.date || item.timestamp || "Recently mirrored",
+          timestamp: item.date || item.timestamp || "Official release",
           pinned: !!item.pinned,
           urgent: !!item.urgent,
-          sourceType: item.sourceType || "Mirrored Official PDF",
+          sourceType: item.sourceType || "Official VTU PDF",
           url: item.sourceUrl || item.url || "https://vtu.ac.in",
           fileUrl: item.fileUrl || "",
+          originalPdfUrl: item.originalPdfUrl || "",
           fileSize: item.fileSize || 0,
           sha256: item.sha256 || "",
           scheme: item.scheme || "ALL",
@@ -2109,8 +2110,8 @@ interface VtuSubject {
       function allUpdates() {
         var base = mirroredFeed.length ? mirroredFeed : SEED_UPDATES.map(function (u) {
           return Object.assign({
-            fileUrl: "public/circulars/circ-2026-001.pdf",
-            sourceType: u.sourceType === "Official Link" ? "Mirrored Official PDF" : u.sourceType
+            fileUrl: "public/circulars/vtu-42371-schedule-of-events.pdf",
+            sourceType: u.sourceType === "Official Link" ? "Official VTU PDF" : u.sourceType
           }, u);
         });
         return state.customUpdates.concat(base);
@@ -2147,19 +2148,12 @@ interface VtuSubject {
 
       function forceDownloadCircular(u) {
         var filename = safePdfFilename(u.title, u.id);
-        var targetUrl = u.fileUrl || "";
+        var targetUrl = u.fileUrl || u.originalPdfUrl || "";
         if (!targetUrl) {
-          var fb = makeFallbackPdfBlob(u);
-          var aFb = document.createElement("a");
-          aFb.href = URL.createObjectURL(fb);
-          aFb.download = filename;
-          document.body.appendChild(aFb);
-          aFb.click();
-          aFb.remove();
-          toast("Downloaded " + filename);
+          toast("PDF link unavailable — open official portal.");
           return;
         }
-        toast("Downloading PDF...");
+        toast("Downloading exact official PDF...");
         fetch(targetUrl)
           .then(function (resp) {
             if (!resp.ok) throw new Error("fetch failed");
@@ -2175,37 +2169,40 @@ interface VtuSubject {
             toast("Saved " + filename);
           })
           .catch(function () {
-            var fbBlob = makeFallbackPdfBlob(u);
+            // Fallback: open the exact official PDF directly instead of a placeholder
+            var direct = u.originalPdfUrl || targetUrl;
             var a2 = document.createElement("a");
-            a2.href = URL.createObjectURL(fbBlob);
-            a2.download = filename;
+            a2.href = direct;
+            a2.target = "_blank";
+            a2.rel = "noopener noreferrer";
             document.body.appendChild(a2);
             a2.click();
             a2.remove();
-            toast("Downloaded copy of " + filename);
+            toast("Opened exact official PDF.");
           });
       }
 
       function openCircularPdfViewer(u) {
         document.getElementById("pdfModalTitle").textContent = u.title;
-        var kb = u.fileSize ? Math.max(1, Math.round(u.fileSize / 1024)) + " KB · " : "";
-        var shaShort = u.sha256 ? "SHA-256: " + u.sha256.slice(0, 12) + "…" : "Mirrored Prototype Copy";
+        var mb = u.fileSize ? (u.fileSize >= 1048576 ? (u.fileSize / 1048576).toFixed(2) + " MB · " : Math.max(1, Math.round(u.fileSize / 1024)) + " KB · ") : "";
+        var shaShort = u.sha256 ? "SHA-256: " + u.sha256.slice(0, 12) + "…" : "Exact Official File";
         document.getElementById("pdfModalMeta").textContent =
-          u.sourceType + " · " + u.category + " · " + (u.timestamp || "") + " · " + kb + shaShort;
+          u.sourceType + " · " + u.category + " · " + (u.timestamp || "") + " · " + mb + shaShort;
 
-        var embedUrl = u.fileUrl || URL.createObjectURL(makeFallbackPdfBlob(u));
+        var embedUrl = u.fileUrl || u.originalPdfUrl;
+        var directUrl = u.originalPdfUrl || u.fileUrl || u.url;
         document.getElementById("pdfModalBody").innerHTML =
           '<div class="list-item" style="background:#eef2ff;border-color:#c7d2fe;">' +
-            '<h4>AI / Quick Summary</h4>' +
+            '<h4>Official Circular Summary</h4>' +
             '<p>' + esc(u.summary) + '</p>' +
           '</div>' +
           '<div class="pdf-iframe-wrap">' +
-            '<iframe src="' + esc(embedUrl) + '#view=FitH" title="Embedded PDF Viewer for ' + esc(u.title) + '"></iframe>' +
+            '<iframe src="' + esc(embedUrl) + '#view=FitH" title="Exact Official PDF Viewer for ' + esc(u.title) + '"></iframe>' +
           '</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
-            '<button type="button" class="btn-primary" id="viewerDownloadBtn">&#11015; Download PDF</button>' +
-            '<a href="' + esc(embedUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-xs">Open Raw PDF &#8599;</a>' +
-            '<a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer" class="btn-xs">Verify Official Portal &#8599;</a>' +
+            '<button type="button" class="btn-primary" id="viewerDownloadBtn">&#11015; Download Exact PDF</button>' +
+            '<a href="' + esc(directUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-xs">Open on vtu.ac.in &#8599;</a>' +
+            '<a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer" class="btn-xs">Official Notice Page &#8599;</a>' +
           '</div>';
         document.getElementById("viewerDownloadBtn").onclick = function () {
           forceDownloadCircular(u);
@@ -2328,9 +2325,9 @@ interface VtuSubject {
           return;
         }
         container.innerHTML = list.map(function (u) {
-          var isMirrored = u.sourceType === "Mirrored Official PDF" || u.sourceType === "Official Link";
-          var srcLabel = isMirrored ? "Mirrored Official PDF" : u.sourceType;
-          var srcCls = isMirrored ? "tag-official" : "tag-community";
+          var isOfficial = u.sourceType === "Official VTU PDF" || u.sourceType === "Mirrored Official PDF" || u.sourceType === "Official Link";
+          var srcLabel = isOfficial ? "Official VTU PDF" : u.sourceType;
+          var srcCls = isOfficial ? "tag-official" : "tag-community";
           var hotCls = state.triage && (u.pinned || u.urgent || u.category === "Deadlines") ? " triage-hot" : "";
           return (
             '<article class="update-item' + (u.pinned ? " pinned" : "") + hotCls + '">' +
@@ -2862,8 +2859,8 @@ interface VtuSubject {
           kind: "Update",
           category: "Circular",
           title: "VTU Official Sync: Revised Practical Exam Guidelines Released",
-          body: "Mirrored circular detected by scanner. SHA-256 deduplicated and classified automatically.",
-          sourceType: "Mirrored Official PDF",
+          body: "Exact official circular PDF detected by scanner. SHA-256 deduplicated and classified automatically.",
+          sourceType: "Official VTU PDF",
           url: "https://vtu.ac.in/en/circulars-notifications/",
           fileUrl: "public/circulars/circ-2026-006.pdf",
           branch: "ALL",

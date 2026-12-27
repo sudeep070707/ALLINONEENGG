@@ -31,6 +31,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CIRCULARS_DIR = ROOT / "public" / "circulars"
 FEED_PATH = CIRCULARS_DIR / "feed.json"
 
+WP_API_URL = "https://vtu.ac.in/en/wp-json/wp/v2/posts?per_page=20&_fields=id,date,title,link,content"
+
 LISTING_URLS = [
     "https://vtu.ac.in/en/circulars-notifications/",
     "https://vtu.ac.in/en/examination/",
@@ -123,7 +125,7 @@ def classify_deterministic(title: str) -> dict:
         "category": cat,
         "scheme": scheme,
         "sem": "ALL",
-        "aiSummary": f"Mirrored official VTU {cat.lower()} notice: {title[:140]}",
+        "aiSummary": f"Official VTU {cat.lower()} notice: {title[:140]}",
     }
 
 
@@ -192,15 +194,51 @@ def maybe_upload_supabase(file_bytes: bytes, object_name: str) -> str | None:
     return None
 
 
+def extract_wp_api_items() -> list[dict]:
+    """Fetches exact official VTU circular posts & PDF URLs via WP REST API."""
+    results: list[dict] = []
+    if not is_allowed_by_robots(WP_API_URL):
+        print(f"[skip] Disallowed by robots.txt: {WP_API_URL}")
+        return results
+    try:
+        print(f"[scan] Fetching WP API {WP_API_URL}")
+        raw = json.loads(fetch_bytes(WP_API_URL).decode("utf-8", errors="ignore"))
+        time.sleep(REQUEST_DELAY_SEC)
+    except Exception as exc:
+        print(f"[warn] WP API fetch failed: {exc}")
+        return results
+
+    pdf_re = re.compile(r'https?://[^"\'\s<>]+\.pdf(?:\?[^"\'\s<>]*)?', re.I)
+    for post in raw if isinstance(raw, list) else []:
+        rendered_content = (post.get("content") or {}).get("rendered") or ""
+        urls = list(dict.fromkeys(html.unescape(u) for u in pdf_re.findall(rendered_content)))
+        if not urls:
+            continue
+        raw_title = (post.get("title") or {}).get("rendered") or "VTU Circular"
+        clean_title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw_title))).strip()[:180]
+        post_date = str(post.get("date") or "")[:10] or dt.date.today().isoformat()
+        post_link = str(post.get("link") or urls[0])
+        for pdf_url in urls:
+            results.append({
+                "post_id": post.get("id"),
+                "title": clean_title,
+                "date": post_date,
+                "source_url": post_link,
+                "pdf_url": pdf_url,
+            })
+    return results
+
+
 def main() -> None:
     CIRCULARS_DIR.mkdir(parents=True, exist_ok=True)
     feed = load_feed()
     existing_hashes = {item.get("sha256") for item in feed if item.get("sha256")}
-    existing_sources = {item.get("sourceUrl") for item in feed if item.get("sourceUrl")}
+    existing_pdfs = {item.get("originalPdfUrl") or item.get("sourceUrl") for item in feed if item.get("originalPdfUrl") or item.get("sourceUrl")}
     added = 0
 
+    candidates: list[dict] = extract_wp_api_items()
     for listing_url in LISTING_URLS:
-        if added >= MAX_NEW_PER_RUN:
+        if len(candidates) >= 30:
             break
         if not is_allowed_by_robots(listing_url):
             print(f"[skip] Disallowed by robots.txt: {listing_url}")
@@ -214,57 +252,71 @@ def main() -> None:
             continue
 
         for title, pdf_url in extract_pdf_links(page_html, listing_url):
-            if added >= MAX_NEW_PER_RUN:
-                break
-            meta_hash = sha256_hex((title + pdf_url).encode("utf-8"))
-            if pdf_url in existing_sources or meta_hash in existing_hashes:
+            candidates.append({
+                "post_id": None,
+                "title": title,
+                "date": dt.date.today().isoformat(),
+                "source_url": pdf_url,
+                "pdf_url": pdf_url,
+            })
+
+    for cand in candidates:
+        if added >= MAX_NEW_PER_RUN:
+            break
+        title = cand["title"]
+        pdf_url = cand["pdf_url"]
+        source_url = cand["source_url"]
+        meta_hash = sha256_hex((title + pdf_url).encode("utf-8"))
+        if pdf_url in existing_pdfs or meta_hash in existing_hashes:
+            continue
+        try:
+            print(f"[dl] {title[:70]} -> {pdf_url}")
+            pdf_bytes = fetch_bytes(pdf_url, timeout=30)
+            time.sleep(REQUEST_DELAY_SEC)
+            if not pdf_bytes.startswith(b"%PDF"):
+                print(f"[skip] Not a PDF response: {pdf_url}")
                 continue
-            try:
-                print(f"[dl] {title[:70]} -> {pdf_url}")
-                pdf_bytes = fetch_bytes(pdf_url, timeout=30)
-                time.sleep(REQUEST_DELAY_SEC)
-                if not pdf_bytes.startswith(b"%PDF"):
-                    print(f"[skip] Not a PDF response: {pdf_url}")
-                    continue
-                content_hash = sha256_hex(pdf_bytes)
-                if content_hash in existing_hashes:
-                    continue
+            content_hash = sha256_hex(pdf_bytes)
+            if content_hash in existing_hashes:
+                continue
 
-                filename = f"{content_hash[:16]}.pdf"
-                local_path = CIRCULARS_DIR / filename
-                local_path.write_bytes(pdf_bytes)
+            prefix = f"vtu-{cand['post_id']}" if cand.get("post_id") else f"circ-{content_hash[:10]}"
+            filename = f"{prefix}-{content_hash[:8]}.pdf"
+            local_path = CIRCULARS_DIR / filename
+            local_path.write_bytes(pdf_bytes)
 
-                remote_url = maybe_upload_supabase(pdf_bytes, filename)
-                file_url = remote_url or f"public/circulars/{filename}"
-                meta = classify_with_optional_llm(title, pdf_url)
+            remote_url = maybe_upload_supabase(pdf_bytes, filename)
+            file_url = remote_url or f"public/circulars/{filename}"
+            meta = classify_with_optional_llm(title, source_url)
 
-                entry = {
-                    "id": f"circ-{content_hash[:10]}",
-                    "title": title,
-                    "date": dt.date.today().isoformat(),
-                    "category": meta["category"],
-                    "scheme": meta["scheme"],
-                    "sem": meta["sem"],
-                    "aiSummary": meta["aiSummary"],
-                    "fileUrl": file_url,
-                    "fileSize": len(pdf_bytes),
-                    "sha256": content_hash,
-                    "sourceUrl": pdf_url,
-                    "sourceType": "Mirrored Official PDF",
-                    "pinned": False,
-                    "urgent": meta["category"] in ("Deadlines", "TT"),
-                    "deadlineDate": "",
-                }
-                feed.insert(0, entry)
-                existing_hashes.add(content_hash)
-                existing_hashes.add(meta_hash)
-                existing_sources.add(pdf_url)
-                added += 1
-            except Exception as exc:
-                print(f"[warn] Skipped {pdf_url}: {exc}")
+            entry = {
+                "id": prefix,
+                "title": title,
+                "date": cand["date"],
+                "category": meta["category"],
+                "scheme": meta["scheme"],
+                "sem": meta["sem"],
+                "aiSummary": meta["aiSummary"],
+                "fileUrl": file_url,
+                "originalPdfUrl": pdf_url,
+                "fileSize": len(pdf_bytes),
+                "sha256": content_hash,
+                "sourceUrl": source_url,
+                "sourceType": "Official VTU PDF",
+                "pinned": False,
+                "urgent": meta["category"] in ("Deadlines", "TT"),
+                "deadlineDate": "",
+            }
+            feed.insert(0, entry)
+            existing_hashes.add(content_hash)
+            existing_hashes.add(meta_hash)
+            existing_pdfs.add(pdf_url)
+            added += 1
+        except Exception as exc:
+            print(f"[warn] Skipped {pdf_url}: {exc}")
 
     save_feed(feed)
-    print(f"[done] Added {added} new mirrored circular(s). Total in feed.json: {len(feed)}")
+    print(f"[done] Added {added} new exact official VTU circular(s). Total in feed.json: {len(feed)}")
 
 
 if __name__ == "__main__":
