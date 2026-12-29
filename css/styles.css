@@ -3739,3 +3739,44 @@ a {
     padding: 24px 18px 18px;
   }
 }
+
+/* Compact Floating Notes Switcher */
+.floating-notes-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #2874F0;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(40, 116, 240, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.floating-notes-btn:hover {
+  background: #1b5ed1;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(40, 116, 240, 0.4);
+}
+
+.floating-notes-btn:focus-visible {
+  outline: 2px solid #FFE500;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .floating-notes-btn {
+    top: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+}
