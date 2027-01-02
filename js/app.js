@@ -461,8 +461,9 @@
       var tagsHtml = p.tags.slice(0, 3).map(function (t) {
         return '<span class="tag-chip">' + escapeHtml(t) + "</span>";
       }).join("");
+      var off = discountPercent(p.price, p.mrp);
       var waOrderText = encodeURIComponent(
-        "Hi AllInOne Engg, I want to enquire / order: " + p.name + " (" + p.type + "). Please share price and availability."
+        "Hi AllInOne Engg, I want to enquire / order: " + p.name + " (" + p.type + ") — " + formatINR(p.price) + ". Please share availability."
       );
       var waOrderUrl = "https://wa.me/" + Data.WHATSAPP_NUMBER + "?text=" + waOrderText;
 
@@ -483,6 +484,11 @@
             '<h3 class="card-title" data-action="view" data-id="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + "</h3>" +
             '<p class="card-desc">' + escapeHtml(p.shortDesc) + "</p>" +
             '<div class="card-tags">' + tagsHtml + "</div>" +
+            '<div class="card-price-row">' +
+              '<span class="price-current">' + formatINR(p.price) + "</span>" +
+              (p.mrp && p.mrp > p.price ? '<span class="price-mrp">' + formatINR(p.mrp) + "</span>" : "") +
+              (off > 0 ? '<span class="price-off">' + off + "% off</span>" : "") +
+            "</div>" +
             '<div class="card-actions">' +
               '<button type="button" class="btn-details" data-action="view" data-id="' + escapeHtml(p.id) + '">View Details</button>' +
               '<button type="button" class="btn-enquiry-card" data-action="enquiry" data-id="' + escapeHtml(p.id) + '">Send Enquiry</button>' +
@@ -687,7 +693,7 @@
     }).join("");
 
     var waQuestion = encodeURIComponent(
-      "Hi AllInOne Engg, I want to enquire / order: " + p.name + " (" + p.type + "). Please share price and delivery details."
+      "Hi AllInOne Engg, I want to enquire / order: " + p.name + " (" + p.type + ") — " + formatINR(p.price) + ". Please share delivery details."
     );
 
     dom.productModalBody.innerHTML =
@@ -701,7 +707,9 @@
           '<h3 id="modalTitle">' + escapeHtml(p.name) + "</h3>" +
           '<p class="detail-desc">' + escapeHtml(p.shortDesc) + "</p>" +
           '<div class="detail-price-box">' +
-            '<span class="enquiry-price-pill">Pricing on Enquiry / WhatsApp</span>' +
+            '<span class="price-current">' + formatINR(p.price) + "</span>" +
+            (p.mrp && p.mrp > p.price ? '<span class="price-mrp">' + formatINR(p.mrp) + "</span>" : "") +
+            (off > 0 ? '<span class="price-off">' + off + "% off</span>" : "") +
           "</div>" +
           '<div class="detail-section">' +
             "<h4>Bill of Materials / Included in Package</h4>" +
