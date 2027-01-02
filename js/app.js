@@ -489,6 +489,7 @@
               (p.mrp && p.mrp > p.price ? '<span class="price-mrp">' + formatINR(p.mrp) + "</span>" : "") +
               (off > 0 ? '<span class="price-off">' + off + "% off</span>" : "") +
             "</div>" +
+            '<div class="free-delivery-tag">&#128666; Free Delivery Across India</div>' +
             '<div class="card-actions">' +
               '<button type="button" class="btn-details" data-action="view" data-id="' + escapeHtml(p.id) + '">View Details</button>' +
               '<button type="button" class="btn-enquiry-card" data-action="enquiry" data-id="' + escapeHtml(p.id) + '">Send Enquiry</button>' +
@@ -710,6 +711,7 @@
             '<span class="price-current">' + formatINR(p.price) + "</span>" +
             (p.mrp && p.mrp > p.price ? '<span class="price-mrp">' + formatINR(p.mrp) + "</span>" : "") +
             (off > 0 ? '<span class="price-off">' + off + "% off</span>" : "") +
+            '<span class="free-delivery-tag detail-free-delivery">&#128666; Free Delivery Across India</span>' +
           "</div>" +
           '<div class="detail-section">' +
             "<h4>Bill of Materials / Included in Package</h4>" +
